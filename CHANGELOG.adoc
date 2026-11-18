@@ -1,5 +1,11 @@
 = Changelog
 
+== 2026-11-18 — Paragraphs fill their column
+
+* Intro copy, essays, and demo lessons use the width of the section or page they sit in.
+* Figures, code blocks, and tables in essays follow that same column.
+* link:changelog-details/2026-11-18%20-%20paragraphs-fill-their-column.adoc[Details]
+
 == 2026-10-27 — CSS styles chain demo
 
 * Demo `/demos/css-styles-chain/`: properties on the clicked element, each with a chain of important losses, the winner, and ordinary or inherited losses.

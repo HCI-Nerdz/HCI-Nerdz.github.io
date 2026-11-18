@@ -1,0 +1,6 @@
+= 2026-11-18 — Paragraphs fill their column
+
+* Homepage ledes and the “What we care about” introduction were capped near 40–42rem inside a 68rem column, so the paragraph stopped while the heading and the list kept going.
+* Essay body paragraphs, lists, figures, code blocks, and tables had the same split. They now use the article column.
+* Demo introductions and lesson lists that repeated that cap now follow their page width.
+* Facsimile UI inside a demo (the Context Edge activity pane) still sets its own measure. That text is the product mock, not the page column.

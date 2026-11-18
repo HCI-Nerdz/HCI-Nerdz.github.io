@@ -768,7 +768,6 @@ html[data-theme="dark"] .hero-eye {
 
 .lede {
   margin: 0 0 1.5rem;
-  max-width: 40rem;
   color: var(--paper-muted);
 }
 
@@ -776,7 +775,6 @@ html[data-theme="dark"] .hero-eye {
   display: grid;
   gap: 0.9rem;
   margin: 0 0 1.5rem;
-  max-width: 42rem;
   color: var(--paper-muted);
   font-size: 1.05rem;
   line-height: 1.55;
@@ -902,14 +900,9 @@ html[data-theme="dark"] .hero-eye {
   margin-top: 2rem;
 }
 
-.article .body p,
-.article .body li {
-  max-width: 42rem;
-}
-
 .article .body img {
   display: block;
-  max-width: min(100%, 52rem);
+  max-width: 100%;
   height: auto;
   margin: 1.25rem 0;
   border: 1px solid var(--line);
@@ -933,7 +926,7 @@ html[data-theme="dark"] .hero-eye {
 }
 
 .article .body pre {
-  max-width: min(100%, 52rem);
+  max-width: 100%;
   margin: 1.25rem 0;
   padding: 1rem 1.1rem;
   overflow-x: auto;
@@ -956,7 +949,7 @@ html[data-theme="dark"] .hero-eye {
 
 .article .body table {
   width: 100%;
-  max-width: min(100%, 52rem);
+  max-width: 100%;
   margin: 1.25rem 0;
   border-collapse: collapse;
   font-size: 0.98rem;
