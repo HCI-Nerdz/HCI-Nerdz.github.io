@@ -21,7 +21,7 @@ Interfaces inherit the same bias. Group tools by *what they do together for a go
 
 ## Day-1 naming and mental models
 
-Antora's naming confusion, marketplace install snippets, and "Files" keyword registration for alternative explorers are all the same class of bug: the product refuses the mental model people bring on day one, then blames the user for not learning the priesthood.
+Antora's naming confusion, marketplace install snippets, and "Files" keyword registration for alternative explorers are all versions of the same mistake: the product refuses the mental model people bring on day one, then blames the user for not learning the priesthood.
 
 HCI Nerdz's job is to side with the mental model when the priesthood is inverted.
 

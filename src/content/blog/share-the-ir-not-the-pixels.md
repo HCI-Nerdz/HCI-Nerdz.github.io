@@ -1,13 +1,13 @@
 ---
 title: "Sharing the IR, not the pixels: a strategy for multi-ecosystem UI prototypes"
-description: "For interaction-heavy prototypes, share meaning and behavior — domain IR plus a headless controller — and hand-write thin views per ecosystem. Do not aim to auto-convert full UI."
+description: "Trying to export the same buttons and layout tree to React, Solid, Vue, and Web Components usually produces awkward UI. It works better to share the data model and interaction rules, then hand-write a thin view for each framework."
 pubDate: 2026-08-02
 tags: ["prototype-strategy", "pipeline", "architecture", "portability"]
 ---
 
 Most "write once, render everywhere" pitches fail because they target the wrong layer.
 
-They try to export *pixels* — layout trees, component skins, framework-specific event wiring — across React, Solid, Vue, and Web Components. That layer is where ecosystems diverge fastest. It is also where accessibility, theme contracts, and host conventions live. Auto-converting it produces uncanny UI: technically mounted, cognitively wrong.
+They try to export *pixels* — layout trees, component skins, framework-specific event wiring — across React, Solid, Vue, and Web Components. That layer is where ecosystems diverge fastest. It is also where accessibility, theme contracts, and host conventions live. Auto-converting it produces UI that mounts and runs, yet feels slightly off in every host.
 
 HCI Nerdz prototypes should share something narrower and more durable:
 
@@ -51,7 +51,7 @@ Renderers translate view-model + controller events into a concrete surface:
 - **DOM first** — lists, buttons, landmarks, live regions. Best default for clarity, accessibility, and theme inheritance.
 - **Canvas / zoomable plane later** — when nesting goes deep: sub-pipelines inside parallel groups inside another pipeline. Zoom and pan change the interaction paradigm; they are not a cosmetic skin on the same DOM list.
 
-The same IR and controller can back both. The renderer swap is intentional, not a compile target fantasy.
+The same IR and controller can back both, with each renderer written deliberately for its surface.
 
 ### 4. Thin framework wrappers
 

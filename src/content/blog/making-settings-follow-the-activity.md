@@ -1,12 +1,10 @@
 ---
 title: "Making settings follow the activity"
-description: "Settings far from the work force you to rebuild context. Context-bound settings show only what applies to the current activity — beside it, not across town."
+description: "In most web apps and admin consoles, changing a setting means leaving the screen you were working on and hunting through a deep Settings tree. A settings pane bound to your current activity puts only the controls that apply right now beside the work."
 pubDate: 2026-08-10
 draft: false
 tags: ["settings", "context", "product-representation", "progressive-disclosure", "adaptive-ui", "admin-console"]
 ---
-
-Settings that live far from the thing you are changing force you to rebuild context from scratch. **Make settings follow the activity**: a dependent pane that shows only what applies right now.
 
 One of the biggest problems with apps — and web apps in particular — is that you cannot tell what a setting will *do*, because the settings surface has to recreate the mental context you already held while working. That tax is at its worst in systems like Google Admin Console and cloud consoles: deep trees, walls of toggles, and a long walk back to the thing you were actually changing.
 
@@ -48,7 +46,7 @@ In practice:
 2. **Context bus** carries those events — in-process store, message pass, or shared memory / IPC when shells split.
 3. **Settings surface** subscribes, matches each setting's *applicability predicate*, and renders only the bound set — still backed by the global catalog.
 
-The catalog does not disappear. Global search, audit, and power-user jumps still need a full map. What changes is the *default altitude*: settings arrive as a dependent view of live work, not as a pilgrimage.
+The catalog does not disappear. Global search, audit, and power-user jumps still need a full map. What changes is the default entry point: settings show up beside the work they affect, instead of forcing a detour to another section of the app.
 
 Reactivity between processes is not optional decoration. If the activity moves and the settings pane stays frozen on the previous object, you have reinvented a modal with worse manners.
 
@@ -75,7 +73,7 @@ Adaptive placement can punish spatial memory if causality is opaque. Name the bi
 
 ## Where to go next
 
-The idea is the bind: settings as a dependent process that follows activity state. Recipes, non-goals, and a live desk live in the docs and demo — not only in this framing.
+Full recipes, non-goals, and an interactive version of the layout are in the docs and demo below.
 
 - **Docs** — [Context-bound settings](https://hci-nerdz.github.io/docs/hci-nerdz/context-bound-settings/)
 - **Demo** — [Context-bound settings desk](/demos/context-bound-settings/)

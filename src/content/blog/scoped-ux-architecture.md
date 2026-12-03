@@ -1,6 +1,6 @@
 ---
 title: "Many small tools under one roof: scoped UX architecture"
-description: "When an app coordinates many capabilities, give each tool a hard job boundary and a shared shell — then use feedforward inside those tools, not as a synonym for the architecture."
+description: "When an app tries to do ten jobs, screens gradually absorb buttons from neighboring features until no workflow has a clear start or finish. Giving each tool a narrow boundary inside one shared shell keeps those jobs separate without making users relearn the interface."
 pubDate: 2026-08-01
 tags: ["scoped-ux", "architecture", "feedforward", "cognitive-load"]
 ---
@@ -19,7 +19,7 @@ Structure a multi-tool product as a **scoped UX architecture**:
 
 In plain language: *many small tools, each with a clear job, under one roof*.
 
-This is strategic structure. It is not a color palette, and it is not a single interaction trick.
+This is an architectural rule about how tools divide up work, rather than a visual theme or a single widget pattern.
 
 ## Framework, architecture, UI — pick the noun carefully
 
@@ -42,7 +42,7 @@ You use a scoped architecture to keep tools small enough that feedforward can te
 
 ## Why constraint is kindness
 
-Constraint-driven design is not austerity theater. It is product representation for multi-tool apps:
+Keeping each tool narrow is how a multi-tool app stays understandable:
 
 1. **Isolation** — a Create Invoice tool that also half-manages contacts teaches the wrong model.
 2. **Transfer** — when every tool shares the same insert, confirm, and back patterns, the second tool is cheaper than the first.

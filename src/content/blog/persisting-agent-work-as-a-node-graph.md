@@ -1,16 +1,16 @@
 ---
 title: "Persisting agent work as a node graph"
-description: "Linear chat lies about parallel agent work. Persist a node graph on disk; spawn children when topic forks; parent and child record each other's address."
+description: "A single scrolling chat thread cannot represent twelve concurrent repo tasks or the side discussions that branch off them. Saving each task and tangent as its own linked node on disk keeps the real structure intact."
 pubDate: 2026-08-28
 draft: false
 tags: ["ai-assistants", "actor-model", "agentic-ui", "nodes", "attention", "cursor"]
 ---
 
-Agent harnesses run many jobs at once, but the product still looks like one scrolling chat. When topics drift, the right move is to **persist a node graph** — spawn a child context on disk — not to pretend every line still belongs to one thread.
+When an agent harness runs several jobs at once, forcing every update into one scrolling chat hides what is happening. As soon as a task branches or a topic drifts, the harness should spawn a child context on disk and link it in a graph.
 
-You connect every org to Cursor. The bot reports **9 of 12 running** — then reports it again. And again. A Done card for **Merge docs#3** slides past, duplicated. A paragraph about Bitwarden permissions you already read twice sits between two unrelated repo updates.
+Run a multi-repo batch in Cursor and the transcript quickly jams together: **9 of 12 running**, repeated over and over, duplicated Done cards for **Merge docs#3**, and a paragraph about Bitwarden permissions wedged between two unrelated repo updates.
 
-That is not one conversation. It is many actors pretending to be one scroll.
+That is a set of separate workers being forced through one scroll.
 
 ![Serialized multi-repo updates in one chat scroll](/demos/actor-model-agentic-ui/serialized-wall.png)
 

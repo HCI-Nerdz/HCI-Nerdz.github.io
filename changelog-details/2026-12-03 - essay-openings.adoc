@@ -1,0 +1,5 @@
+= 2026-12-03 — Essay openings
+
+* Twenty-one essays under `src/content/blog/` had a briefing sentence, a costume opening, or a slogan closer rewritten into the situation the reader is already in.
+* Titles, slugs, links, and images stayed. Seven essays were left as they were.
+* The Decisions in 4D summary now says the question disappears after you answer it. The layout claim stays in the body.

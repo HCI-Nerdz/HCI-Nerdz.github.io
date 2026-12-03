@@ -1,13 +1,13 @@
 ---
 title: "Navigating by content"
-description: "On menu-style docs for multi-platform install guides — one decision at a time, nested continuations, shareable paths, and an Antora extension that makes it real."
+description: "An install guide should not force readers to filter out three operating systems they are not using. Showing one choice at a time and expanding the matching steps in place lets the content act as the navigation."
 pubDate: 2026-08-02
 tags: ["progressive-disclosure", "documentation", "antora", "attention", "product-representation"]
 ---
 
 Most install guides fail the same way.
 
-Either they dump every OS, package manager, and container variant onto one page — a kitchen sink the reader must filter by hand — or they splinter the Docker path into a tangent article and hope people notice the “oh by the way” link in the intro. Both are product-representation bugs. The capability exists; the surface lies about how the job is structured.
+Either they dump every OS, package manager, and container variant onto one page — a kitchen sink the reader must filter by hand — or they splinter the Docker path into a tangent article and hope people notice the “oh by the way” link in the intro. Both layouts make the reader sort out a decision tree by hand instead of letting the page follow their choices.
 
 ## The claim
 

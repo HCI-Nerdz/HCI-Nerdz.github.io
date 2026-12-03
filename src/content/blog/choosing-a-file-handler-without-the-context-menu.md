@@ -15,7 +15,7 @@ That is a missing interrupt, not a missing menu item.
 
 ## The gap is cross-platform
 
-Stock paths still work. They are just the wrong altitude for a frequent, momentary decision:
+The built-in ways to get there still work, but they take too many steps for a quick, one-off choice:
 
 - **Windows:** `Shift+F10` (or the Menu key), then **Open with**; or Properties → Change…
 - **macOS:** Control-click → **Open With**; Control+Option+click for **Always Open With**; Command+I for the inspector
@@ -36,15 +36,15 @@ Either binding should open the system app picker for the selected file — tempo
 
 ## Product representation again
 
-Association databases already list multiple capable apps. The first-class open gesture pretends there is only one. That is the same class of bug as [hiding a real option the engine already knows](/blog/when-the-ui-hides-what-counts/): knowledge exists behind the glass; the interrupt never arrives at the fingertip.
+Association databases already list multiple capable apps. The first-class open gesture pretends there is only one. It is the same problem as [hiding a real option the engine already knows](/blog/when-the-ui-hides-what-counts/): the OS already knows which apps can open the file, yet there is no direct click gesture to ask for them.
 
-Intuition over backwards convention applies. Teaching everyone a deeper context-menu path forever is temporary theater. A one-gesture interrupt compounds across every file type, every day, on every desktop that still treats double-click as an unstoppable commitment.
+Making everyone dig through a context menu forever is permanent friction, while learning a one-gesture shortcut pays off across every file type.
 
 ## Where to go next
 
-The idea is the interrupt. Recipes for AutoHotkey on Windows, Finder/third-party patterns on macOS, and Linux wrappers or input hooks live in the docs — not here.
+Recipes for AutoHotkey on Windows, Finder and third-party tools on macOS, and Linux wrappers or input hooks are in the docs.
 
 - **Docs** — [Open-with interrupt](https://hci-nerdz.github.io/docs/hci-nerdz/open-with-interrupt/)
 - **Sibling pattern** — [When example files lose their type](/blog/when-example-files-lose-their-type/) (association clarity once you *do* open)
 
-OS vendors and file-manager maintainers can ship this as a first-class binding. Until then, the interrupt is small enough to prototype, clear enough to argue for, and ready enough to belong in the repertoire.
+OS vendors and file-manager maintainers could ship this as a built-in binding. Until they do, those workarounds are enough to try it on your own machine.

@@ -1,26 +1,26 @@
 ---
 title: "Decisions in 4D"
-description: "Width and height are the page. Depth is a window in front of another. Time is the decision that is still on the page after you make it."
+description: "Answer a step in a form and the question disappears. The choice you just made should stay on the page with the next one."
 pubDate: 2026-12-03
 tags: ["decision-flow", "time", "progressive-disclosure", "layout"]
 ---
 
-You are halfway through an install guide. You told it Linux. The question disappears, and the next page has no memory that you might still want macOS.
+In most multi-step forms and install guides, a question disappears the moment you answer it. Pick Linux and move on, and the OS question is gone—if you want to compare the macOS steps or change your mind, you have to backtrack or start over.
 
-That missing question is a direction. Screens already have width and height. A window opened in front of another, or a square you step into on a map, is depth. Time is the step you are on, the step you already answered, and the step that should stay faint until you confirm it.
+That missing question is its own direction in a layout. Screens already give us width and height, and a window opened in front of another—or a square you step into on a map—gives us depth. Time is the fourth axis: the step you are on, the step you already answered, and the suggested next step staying faint until you confirm it.
 
 ## A screenshot is one moment
 
-Design reviews happen on still pictures. A picture can show the column, the row, and even a shallow floor of cards tipped back. It cannot show that the second question only exists because of the first, or that changing the first one rewrites everything under it.
+Design reviews happen on still pictures. A picture can show a column, a row, and even a shallow floor of cards tipped back. What it cannot show is that the second question only exists because of the first, or that changing the first one rewrites everything under it.
 
-So the sequence gets called "the flow" and scheduled for later. Later arrives as a new URL. The last answer is gone. The person holds the path in their head, which is the same work the page just refused to do.
+So the sequence gets labeled "the flow" and pushed off until later, when it usually turns into a chain of separate pages. Each click loads a new URL and drops the last answer. Now the person has to remember the path they took because the page threw it away.
 
 ## The tree and the room it is shown in
 
-A decision tree drawn as a tree is an honest diagram and a poor room. On a phone, a page, or a desk, the same tree has to become a place you can stand. A column stacks the next question under the last one. A row places it to the right. A map makes each choice a square you open without leaving. A shallow floor tips those squares back so the one you open comes forward.
+A decision tree works well as a diagram, but people do not use diagrams—they use a layout on a phone, a web page, or a desktop. The same tree can be laid out in several ways: a column stacks the next question under the last one, a row places it to the right, a map turns each choice into a square you open without leaving, and a shallow floor tips those squares back so the open one comes forward.
 
-Those are drawings of one tree. The tree also has an order. This question, then the next, and the earlier answer still sitting there when you reach back. The order is the fourth direction. Leave it out and every spatial drawing becomes a slide that forgets the slide before it.
+All four are layouts of one tree, and the tree also has an order: this question, then the next, with the earlier answer still sitting there when you reach back. That order is the fourth direction. Leave it out and every spatial layout turns back into a slide that forgets the slide before it.
 
 ## Why say 4D
 
-Four dimensions is a shove toward that sequence. It names time in the same breath as width, height, and depth, so a layout conversation has to admit the part a screenshot crops away. The [Decision Flow](/demos/instruction-flow/) demo is the short version: one install path, shown in those rooms, with a suggested path left faded until each step is confirmed. This essay is the longer one.
+Calling it 4D keeps sequence inside the layout conversation. Put time next to width, height, and depth, and you cannot quietly crop the previous answer out of the screenshot. The [Decision Flow](/demos/instruction-flow/) demo shows one install path in those layouts, with a suggested path left faded until each step is confirmed.

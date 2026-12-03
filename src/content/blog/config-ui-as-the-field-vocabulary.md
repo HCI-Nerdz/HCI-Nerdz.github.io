@@ -1,16 +1,14 @@
 ---
 title: "Config UI as the field vocabulary"
-description: "A settings UI is not chrome on a text file. It is the shared list of legal fields — including the ones the author never wrote."
+description: "Opening a config file only tells you which keys were saved, not which keys the program actually accepts. A real config UI should display the full list of valid fields, including the ones still at their defaults."
 pubDate: 2026-08-17
 draft: false
 tags: ["settings", "config", "schema", "field-discovery", "product-representation", "dconf"]
 ---
 
-A config file shows what was saved. A **config UI should show the vocabulary** — every legal field, including ones never written to disk yet.
+Open a `terraform.tfvars` file and you might see two keys: `region` and `environment`. The rest of the module's inputs — the ones reused across every stack you have ever copied — live in `variables.tf`, in the provider schema, or in last quarter's example that someone deleted. The file shows what was saved. It stays silent about what you are *allowed* to save.
 
-Ada opens `terraform.tfvars`. Two keys: `region` and `environment`. The rest of the module's inputs — the ones reused across every stack she has ever copied — live in `variables.tf`, in the provider schema, in last quarter's example that someone deleted. The file reflects what she saved. It is silent about what she is *allowed* to save.
-
-That silence is not a personality trait of Terraform. It is the natural state of INI, YAML, TOML, SDLang, `cfg`, JSON. Syntax is not vocabulary. A form needs the second document: types, enums, defaults, a one-line *why*. Without it, a generic "config GUI" can only replay the two keys she already knew.
+The same problem shows up in INI, YAML, TOML, SDLang, `cfg`, and JSON files. Syntax is not vocabulary. A form needs the second document: types, enums, defaults, and a one-line *why*. Without it, a generic "config GUI" can only replay the two keys already in the file.
 
 ![Sparse config text on the left; schema-backed settings rows including unused fields on the right](/images/uniconfig/config-vocabulary-split.png)
 
@@ -20,13 +18,13 @@ That silence is not a personality trait of Terraform. It is the natural state of
 
 GNOME already answers it for apps that opt in. Ship a `.gschema.xml`; `dconf-editor` renders keys the application never wrote to disk. KDE's KConfigXT is the same contract in XML. Windows ADMX templates generate Policy UI from a catalog. Developers get SchemaStore plus hover text inside the editor — discovery as autocomplete, not as a Control Panel.
 
-None of those products will open Ada's tfvars *and* her `.gitconfig` *and* a `dub.sdl` with the same widgets, then remember the path after she touches it. Elektra tried the hierarchical mount. Augeas tried `/files/etc`. Schema-to-form toys (JSON Schema form builders) try the on-the-fly slice. The durable design is all three: **storage plugins, a schema catalog, one panel**.
+None of those products will open a `terraform.tfvars` file *and* a `.gitconfig` *and* a `dub.sdl` with the same widgets, then remember the path after you touch it. Elektra tried the hierarchical mount. Augeas tried `/files/etc`. Schema-to-form toys (JSON Schema form builders) try the on-the-fly slice. The durable design is all three: **storage plugins, a schema catalog, one panel**.
 
 ![Three planes: file formats at the bottom, schema catalog in the middle, generic panel on top](/images/uniconfig/config-three-planes.png)
 
 ## Schema minus instance
 
-The useful default altitude is not the raw buffer. It is the schema minus the instance — unset optional fields sitting there in muted type, with an include toggle, so Ada can discover `user.email` the same way dconf-editor shows keys GNOME apps left at default.
+The useful default view is the schema minus what is already in the file — unset optional fields sitting there in muted type, with an include toggle, so you can discover `user.email` the same way dconf-editor shows keys GNOME apps left at default.
 
 Arbitrary maps (`tags = { anything: anything }`) remain hostile. HCL *programs* are not settings documents. Those need domain adapters; they should not poison the INI path. SDLang is a decent profile carrier because metadata does not have to hide in a comment convention JSON never grew.
 

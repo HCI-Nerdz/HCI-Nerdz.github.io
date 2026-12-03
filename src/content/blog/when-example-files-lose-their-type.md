@@ -9,7 +9,7 @@ Programmers leave gifts for the next reader: `appsettings.json.example`, `.env.e
 
 Windows File Explorer disagrees. It takes the segment after the last dot, looks up a ProgID, and shrugs. Double-click the example and you get a dead type, a generic “how do you want to open this?” prompt, or nothing useful. The editor that already owns `.json` never gets the call.
 
-That is not a missing third-party codec. It is a missing association *kind*.
+Windows is missing an association *kind* for this.
 
 See the live [today vs pass-through comparison](/demos/pass-through-extensions/) on the peel demo — real Explorer screenshots inside dark-mode HTML panels (not a cream infographic with a printed palette).
 
@@ -50,7 +50,7 @@ Compression tails (`.gz`, `.bz2`, `.xz`) are not pass-through. Different problem
 
 ## Product representation again
 
-The filesystem already encodes the type in the stem. Humans already read it. Only the shell throws it away at the last mile. That is the same class of bug as [hiding Commenter when search already knows](/blog/when-the-ui-hides-what-counts/): the engine (here, the name) knows; the first-class surface refuses to ask.
+The filename already carries the real type, and people read it immediately; only Explorer drops it before looking up an app. It is the same problem as [hiding Commenter when search already knows](/blog/when-the-ui-hides-what-counts/): the information is already there, and the UI ignores it.
 
 Intuition over backwards convention applies. Migrating association metadata is temporary. Living with “every example file is unopenable” is permanent and compounding across every repo on every Windows machine.
 

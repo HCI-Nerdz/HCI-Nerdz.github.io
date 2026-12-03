@@ -1,6 +1,6 @@
 ---
 title: "Broken links after a URL rename"
-description: "Rename a docs URL for clarity, and every README that baked the old string becomes a broken link — the cleanup is still yours."
+description: "Fixing a confusing docs path breaks every README, nav file, and citation that copied the old URL verbatim."
 pubDate: 2026-08-11
 draft: false
 tags: ["devx", "naming", "docs", "reference-integrity", "labels-versus-wires", "url"]

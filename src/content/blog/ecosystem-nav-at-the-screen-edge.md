@@ -1,14 +1,14 @@
 ---
 title: "Ecosystem nav at the screen edge"
-description: "Suite apps stuff new platforms into the header until you lose which world you are in. Context Edge moves that travel to thin rails on the shell — wireframe maps, stable overlays, optional path color."
+description: "Large cloud consoles and app suites keep stuffing more products into the top bar until the header stops telling you which product you are looking at. Context Edge moves cross-product navigation to thin rails along the screen edge, paired with a wireframe map and per-platform color washes."
 pubDate: 2026-08-10
 draft: false
 tags: ["navigation", "context", "ecosystem", "progressive-disclosure", "desktop", "product-representation"]
 ---
 
-You open a cloud console to resize a VM. Before you get there, the top of the window already hosts Compute, Storage, Networking, IAM, Billing, Monitoring, and something called “Marketplace,” all fighting the page title for the same strip of pixels. Mid-task you click Storage — fine — then realize you are no longer sure which product owns the chrome under your cursor. The header did not fail at density. It failed at *whose room you are in*.
+Open a cloud console and the top bar is already packed with Compute, Storage, Networking, IAM, Billing, Monitoring, and Marketplace, all fighting the page title for the same strip of pixels. Click into Storage mid-task and it gets hard to tell which product even owns the controls in front of you.
 
-**Context Edge** is the fix I want for that class of product: keep the activity plane, and put *ecosystem* travel on the shell’s top and left edges — thin rails that expand on hover, open a wireframe map on click, and wash each platform with a stable overlay so the room itself carries identity.
+**Context Edge** is the fix I want for multi-product suites: keep the activity plane, and put *ecosystem* travel on the shell’s top and left edges — thin rails that expand on hover, open a wireframe map on click, and wash each platform with a stable overlay so the room itself carries identity.
 
 ## The header stopped being a place
 

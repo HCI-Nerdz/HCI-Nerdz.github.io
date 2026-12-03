@@ -23,7 +23,7 @@ Literate programming notes in DevCentr ([Literate Programming](https://docs.devc
 
 ## Web complexity tax
 
-[Understanding Web Dev for Systems Developers](https://ryanjohnson.website/understanding-web-dev-for-systems-developers/) maps why the web stack feels like a violation of KISS: language pile-ups, framework inversion of control, and terminology that obscures what the machine is doing. That essay is systems-developer orientation. The HCI lesson is adjacent: every extra language and tool on the critical path is a cognitive tax paid by humans who only wanted to ship a surface.
+[Understanding Web Dev for Systems Developers](https://ryanjohnson.website/understanding-web-dev-for-systems-developers/) maps why the web stack feels like a violation of KISS: language pile-ups, framework inversion of control, and terminology that obscures what the machine is doing. That essay is systems-developer orientation. The HCI lesson is similar: every extra language and tool on the critical path adds cognitive work for people who only wanted to publish a page.
 
 ## Practical rule
 

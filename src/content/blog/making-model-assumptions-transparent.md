@@ -8,11 +8,11 @@ tags: ["ai-assistants", "grounded-tokens", "provenance", "product-representation
 
 When an AI assistant writes a repo slug, a path, a version number, or a config key, you usually cannot tell whether it **looked that up** or **filled a plausible blank**. The harness may know. The transcript does not. Every span arrives with the same typographic confidence.
 
-That is a trust problem before it is a tokenizer problem. If the surface hides *how* a claim was produced, you cannot judge whether to believe it until something breaks.
+If the UI hides *how* a claim was produced, you cannot judge whether to believe it until something breaks.
 
 ## A familiar failure
 
-You ask the agent to update your Bitwarden fork onto `main`. It announces it is retrying **AMDphreak/clients**. Still failing on **AMDphreak/clients**. Checking whether the fork is actually there.
+In one real session updating a Bitwarden fork onto `main`, the agent announced it was retrying **AMDphreak/clients**. Still failing on **AMDphreak/clients**. Checking whether the fork is actually there.
 
 Only after wasted turns does it admit the fork is **AMDphreak/bitwarden-clients**, not **AMDphreak/clients**.
 
@@ -38,7 +38,7 @@ On a real desktop, dangerous controls look different from safe ones. Red delete 
 
 Agent chat inverted that. The harness knows tool calls, retries, and HTTP status codes. The transcript renders every token as plain prose with equal weight. You become the diff engine: mine each slug wondering whether GitHub was consulted or the model free-associated from upstream naming.
 
-That mining tax is the same product-representation failure [attention is not inventory](/blog/attention-is-not-inventory/) and [when the UI hides what counts](/blog/when-the-ui-hides-what-counts/) describe elsewhere. Capability exists; the surface lies about what was exercised.
+Having to audit every slug by hand is the same problem described in [attention is not inventory](/blog/attention-is-not-inventory/) and [when the UI hides what counts](/blog/when-the-ui-hides-what-counts/): the harness already knows what it verified, and the chat UI hides that fact.
 
 ## Visual language
 

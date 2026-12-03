@@ -84,7 +84,7 @@ What probably must stay native:
 - Platform accessibility idioms beyond ARIA baselines
 - Marketing copy, empty states, delight
 
-Portable UI is a **negotiation**, not a victory condition.
+Portability works best when you decide upfront which parts are shared and which parts stay native to the host.
 
 ## A possible map (incomplete)
 

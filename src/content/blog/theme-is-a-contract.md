@@ -17,7 +17,7 @@ The rule HCI Nerdz pushes:
 - Emit CSS variables with fallbacks for diagrams so one asset survives theme switches
 - Treat preview as part of the editor, not a marketing iframe
 
-That posture shows up in Mermaid CSS-var work under OpenShellOrg and in Valentus / Antora supplemental theming under [antora-supplemental](https://github.com/antora-supplemental) — partner altitude for docs publishing UX.
+That approach shows up in Mermaid CSS-var work under OpenShellOrg and in Valentus / Antora supplemental theming under [antora-supplemental](https://github.com/antora-supplemental) for docs publishing.
 
 ## Motion has a theme contract too
 

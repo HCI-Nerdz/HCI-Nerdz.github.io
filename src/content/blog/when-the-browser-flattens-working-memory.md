@@ -1,6 +1,6 @@
 ---
 title: "When the browser flattens working memory"
-description: "Professional desktop software separates the model from controls about the model. The web collapsed that into one viewport — not because the platform forbids windows, but because SPAs optimized for mobile parity. Spatial web windows restore the cue."
+description: "Desktop tools like CAD and photo editors let you pull palettes and inspectors into their own small windows beside the canvas. Web apps cram every control back into the same browser tab, even though the browser already has APIs for small floating windows."
 pubDate: 2026-08-19
 draft: false
 tags: ["spatial-ui", "web-platform", "working-memory", "wasm", "desktop", "multi-window"]
@@ -36,7 +36,7 @@ The irony is the platform already has lite windows:
 * **Chromeless popups** — auxiliary task windows without address fields when opened from an installed PWA.
 * **Window Controls Overlay** — the app claims the surface to the OS edge; only native min/max/close remain.
 
-The gap is not API absence. It is **browser chrome policy**: tab bar coupled to the OS window stack, no parent-relative always-on-top, background throttling when focus moves to a palette, responsive layouts keyed to pixel width instead of intent.
+The missing piece is **browser chrome policy**: the tab bar is coupled to the OS window stack, there is no parent-relative always-on-top, focus moving to a palette triggers background throttling, and responsive layouts look at pixel width instead of intent.
 
 ## Intent, not width
 
@@ -48,7 +48,7 @@ The fix is explicit **display intent**: desktop mode keeps palettes as lite wind
 
 ## What developers need
 
-If you ship UI-heavy or WASM-powered web apps, you are a stakeholder:
+For UI-heavy or WASM-powered web apps, the split looks like this:
 
 * Run the engine in the viewport (or `OffscreenCanvas` in a worker).
 * Render inspectors as DOM in lite windows — not inside the GPU pipeline.
@@ -69,7 +69,7 @@ That requires cooperation from the browser, not only from app code. Stock Chromi
 
 ## Where to go next
 
-The claim is spatial decoupling as HCI — lite windows as cognitive scaffolding, not a nostalgia trip for MDI widgets.
+Separating palettes into lite windows gives controls their own frame again, instead of making working memory track them inside one flat tab.
 
 - **Docs** — [Spatial web windows](https://hci-nerdz.github.io/docs/hci-nerdz/spatial-web-windows/)
 - **Demo** — [Spatial web windows desk](/demos/spatial-web-windows/)

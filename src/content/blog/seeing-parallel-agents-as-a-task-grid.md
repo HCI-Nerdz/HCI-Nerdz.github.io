@@ -1,14 +1,12 @@
 ---
 title: "Seeing parallel agents as a task grid"
-description: "Twelve concurrent repo jobs should not serialize into one scroll. A task grid with status lights and fork chats shows parallel work as parallel."
+description: "When twelve repo jobs run at once, a single chat scroll buries their status under repeated updates. A task grid with status lights and per-job forks shows parallel work as parallel."
 pubDate: 2026-08-28
 draft: false
 tags: ["ai-assistants", "project-inbox", "attention", "scoped-ux", "actor-model", "cursor"]
 ---
 
-When many agent jobs run at once, a single chat scroll lies about the work. You need a **task grid** — status per job, click into a fork — so parallel work looks parallel.
-
-You connect every org to Cursor. The bot reports **9 of 12 running**, blocked on `openshellorg/prohelp#1`, `libmir/asdf#30`, and `atilaneves/unit-thr…`. Then it reports **9 of 12 running** again. And again. A Done card for **Merge docs#3 onto main** slides past. Then the same Done card. Somewhere above that, a paragraph about Bitwarden permissions you already read twice.
+Run a batch of repo jobs in Cursor at the same time and watch the transcript: the bot reports **9 of 12 running**, blocked on `openshellorg/prohelp#1`, `libmir/asdf#30`, and `atilaneves/unit-thr…`. Then it reports **9 of 12 running** again. And again. A Done card for **Merge docs#3 onto main** slides past. Then the same Done card. Somewhere above that, a paragraph about Bitwarden permissions you already read twice.
 
 The work is parallel. The transcript is a single conveyor belt.
 
@@ -16,11 +14,11 @@ The work is parallel. The transcript is a single conveyor belt.
 
 ## The inbox that is not email
 
-**Project inbox** is a task grid for agent harnesses — not a message list, a **progress monitor**.
+**Project inbox** is a task grid and progress monitor for agent harnesses, rather than another chronological message list.
 
 Each card is one parallel job: title, status dot, one-line summary. Cards live in their own scroll region above (or beside) the coordinator chat. Click a card and you get the fork — only the lines that pertain to that job — without mining the main scroll.
 
-Forks are cosmetic. On disk there is still one append-only thread; the harness **routes** lines to cards by topic. That keeps storage simple while fixing the surface lie: concurrent work should look concurrent.
+Forks are cosmetic. On disk there is still one append-only thread; the harness **routes** lines to cards by topic. That keeps storage simple while letting concurrent jobs show up side by side.
 
 ## Why artifacts were not enough
 
