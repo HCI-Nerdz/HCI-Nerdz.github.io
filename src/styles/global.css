@@ -33,6 +33,7 @@
 html {
   color-scheme: light dark;
   background: var(--ink);
+  overflow-x: clip;
   scroll-behavior: smooth;
 }
 
@@ -558,12 +559,37 @@ html:not([data-theme='dark']) .theme-icon-moon {
 }
 
 @media (max-width: 640px) {
+  .nav-inline {
+    display: none;
+  }
+
   .nav-inline [data-collapse="primary"] {
     display: none;
   }
 
   .nav-drawer [data-collapse="primary"] {
     display: flex;
+  }
+}
+
+@media (max-width: 420px) {
+  .site-header {
+    gap: 0.5rem;
+    padding: 0.75rem;
+  }
+
+  .brand {
+    gap: 0.45rem;
+    font-size: 0.95rem;
+  }
+
+  .brand img {
+    width: 1.7rem;
+    height: 1.7rem;
+  }
+
+  .nav-chrome {
+    gap: 0.25rem;
   }
 }
 
@@ -1090,11 +1116,12 @@ html[data-theme="dark"] .hero-eye {
    The upper oval adds light where it crosses the lower one.
    Each oval's color is 136rem across (twice the column) and about twice as
    tall as the first lamps, so a slow drift barely changes the section. The
-   paint is wider than that oval and the color is gone before the paint ends. */
-@property --lamp-x {
-  syntax: "<percentage>";
+   pseudo-elements stay viewport-wide (100vw) so the gradients paint as
+   backgrounds without widening the mobile layout viewport. */
+@property --lamp-dx {
+  syntax: "<length>";
   inherits: false;
-  initial-value: 50%;
+  initial-value: 0rem;
 }
 
 @property --lamp-h {
@@ -1126,21 +1153,21 @@ main.shell > .section:has(#principles-heading) ~ .section::before {
   top: -42rem;
   bottom: 0;
   left: 50%;
-  width: 280rem;
+  width: 100vw;
   transform: translateX(-50%);
-  --lamp-x: 38%;
+  --lamp-dx: -33.6rem;
   --lamp-h: 36rem;
   background-image:
     linear-gradient(var(--line), var(--line)),
     radial-gradient(
-      ellipse calc(136rem / 0.72) var(--lamp-h) at var(--lamp-x) 40.5rem,
+      ellipse calc(136rem / 0.72) var(--lamp-h) at calc(50% + var(--lamp-dx)) 40.5rem,
       var(--glow-a) 0%,
       color-mix(in srgb, var(--glow-a) 34%, transparent) 16%,
       transparent 72%
     ),
     linear-gradient(var(--section-band), var(--section-band));
-  background-size: 100vw 1px, auto, 100vw calc(100% - 42rem);
-  background-position: center 42rem, 0 0, center 42rem;
+  background-size: 100% 1px, 100% 100%, 100% calc(100% - 42rem);
+  background-position: 0 42rem, 0 0, 0 42rem;
   animation: section-glow-a 36s ease-in-out infinite alternate;
 }
 
@@ -1148,13 +1175,13 @@ main.shell > .section:has(#principles-heading) ~ .section::after {
   z-index: -1;
   top: -1.5rem;
   left: 50%;
-  width: 280rem;
+  width: 100vw;
   height: 80rem;
   transform: translate(-50%, -50%);
-  --lamp-x: 62%;
+  --lamp-dx: 33.6rem;
   --lamp-h: 32rem;
   background-image: radial-gradient(
-    ellipse calc(136rem / 0.72) var(--lamp-h) at var(--lamp-x) 50%,
+    ellipse calc(136rem / 0.72) var(--lamp-h) at calc(50% + var(--lamp-dx)) 50%,
     var(--glow-b) 0%,
     color-mix(in srgb, var(--glow-b) 34%, transparent) 16%,
     transparent 72%
@@ -1189,22 +1216,22 @@ main.shell > .section:has(#demos-heading)::after {
 
 @keyframes section-glow-a {
   from {
-    --lamp-x: 34%;
+    --lamp-dx: -44.8rem;
     --lamp-h: 32rem;
   }
   to {
-    --lamp-x: 48%;
+    --lamp-dx: -5.6rem;
     --lamp-h: 42rem;
   }
 }
 
 @keyframes section-glow-b {
   from {
-    --lamp-x: 66%;
+    --lamp-dx: 44.8rem;
     --lamp-h: 28rem;
   }
   to {
-    --lamp-x: 52%;
+    --lamp-dx: 5.6rem;
     --lamp-h: 38rem;
   }
 }
@@ -1212,7 +1239,7 @@ main.shell > .section:has(#demos-heading)::after {
 @media (prefers-reduced-motion: reduce) {
   main.shell > .section:has(#principles-heading) ~ .section::before {
     animation: none;
-    --lamp-x: 50%;
+    --lamp-dx: 0rem;
     --lamp-h: 38rem;
   }
 
@@ -1727,12 +1754,24 @@ main.shell > .section .feed li {
   font-weight: 450;
 }
 
+.article .body a {
+  overflow-wrap: anywhere;
+}
+
 .article .body table {
   width: 100%;
   max-width: 100%;
   margin: 1.25rem 0;
   border-collapse: collapse;
   font-size: 0.98rem;
+}
+
+@media (max-width: 640px) {
+  .article .body table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
 }
 
 .article .body th,
