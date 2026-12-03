@@ -1,0 +1,5 @@
+= 2026-12-03 — Agent Canvas address
+
+* The catalog and `/demos/agent-canvas/` both go to `/agent-canvas/`.
+* Production already served that directory. Dev, with `trailingSlash: 'always'`, did not serve `public/agent-canvas/index.html` there.
+* The dev server now rewrites a public directory that contains `index.html` onto that file.

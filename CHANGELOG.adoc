@@ -1,5 +1,10 @@
 = Changelog
 
+== 2026-12-03 — Agent Canvas address
+
+* `/agent-canvas/` opens the static demo in dev. The directory was 404ing even though `public/agent-canvas/index.html` was there.
+* link:changelog-details/2026-12-03%20-%20agent-canvas-address.adoc[Details]
+
 == 2026-12-03 — Demo index
 
 * A page that only links out to a demo uses an Index in the column, not the Demo band. The words are underlined and carry a pop-out mark. The click opens a window, and a new tab if that window is blocked.
