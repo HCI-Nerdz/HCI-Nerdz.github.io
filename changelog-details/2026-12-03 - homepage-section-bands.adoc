@@ -2,6 +2,6 @@
 
 Sections below Principles on the home page each carry a light full-width tint from the same hues as the principle cards. The hero and Principles are unchanged, and the demo previews stay visible through the wash.
 
-Each band also has two ovals, 136rem wide, clipped to that band so they do not wash the section above. They are centered on the horizontal middle of the transition line and drift sideways, so the band shows the underlight. The moving paint is only the top 32rem, and only the upper oval moves. The other oval stays centered on the transition line and is painted with the band. The band color is the old translucent wash mixed onto the page base, and it runs to the viewport edges. Light mode keeps the same pair of hues at a lower strength than dark mode.
+Each band also has two ovals, 136rem wide, clipped to that band so they do not wash the section above. They sit on the transition line and drift sideways, so the band shows the underlight. The moving paint is only the top 32rem, and both ovals move inside that strip. The band color is the old translucent wash mixed onto the page base, and it runs to the viewport edges. Light mode keeps the same pair of hues at a lower strength than dark mode.
 
 The `@property` rules that register those lengths use a fixed pixel initial value. A `rem` initial value is not computationally independent, so the browser ignored the rules.
