@@ -4,6 +4,7 @@ description: "Why treat the string you typed as the thing itself? Pretty URLs st
 pubDate: 2026-08-11
 draft: false
 tags: ["architecture", "ndn", "cas", "devx", "labels-versus-wires", "connectome-fs", "url"]
+image: ../../assets/article-thumbs/an-alternative-to-urls.svg
 ---
 
 Why would anyone need **an alternative to URLs**?

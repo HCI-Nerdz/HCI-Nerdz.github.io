@@ -4,6 +4,7 @@ description: "Persisted node graph for agent harnesses — typed actors, spawn-o
 pubDate: 2026-08-28
 draft: false
 tags: ["ai-assistants", "repertoire", "demos", "docs", "actor-model", "agentic-ui"]
+image: ../../assets/article-thumbs/actor-model-agentic-ui-added-to-repertoire.svg
 ---
 
 In my brainstorms about how agent harnesses should work, I noticed how similar agentic work is to the Actor model of computing, and so I borrowed lessons and ideas from it. Actor model involves individual compute nodes called Actors, similar to how people work in real life, where one person has their own stuff and works on their own stuff, then sends a message about the stuff or a copy of the stuff to someone else. In order to apply this idea in an agentic environment, we have to think of each agent as an actor that performs its own thinking and can let other actors see what it's thinking. We create a **graph** of nodes on disk.

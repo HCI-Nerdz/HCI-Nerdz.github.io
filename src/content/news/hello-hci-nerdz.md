@@ -2,6 +2,7 @@
 title: "Hello, HCI Nerdz"
 description: "The org is live — discoverable surfaces, lower cognitive tax, and a clean split from shell/CLI work."
 pubDate: 2026-08-01
+image: ../../assets/article-thumbs/hello-hci-nerdz.svg
 ---
 
 HCI Nerdz is the home for **human–computer interaction** work that is graphical, spatial, and product-facing — UI chrome, discoverability, theme integrity, dialogs, desktop metaphors, and what an interface teaches about capability.

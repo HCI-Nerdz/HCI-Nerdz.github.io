@@ -2,6 +2,7 @@
 title: "Pass-through extensions added to the repertoire"
 description: "Meta-suffixes like .example and .template should peel to the inner file type — essay, interactive demo, docs, and a Windows settings app."
 pubDate: 2026-08-02
+image: ../../assets/article-thumbs/pass-through-extensions-join-repertoire.svg
 ---
 
 **Pass-through extensions** join the published repertoire: meta-suffixes (`.example`, `.template`, `.dist`, `.old`, and friends) that should inherit open, edit, and icon behavior from the type underneath — instead of stranding Explorer on a dead last-suffix ProgID.

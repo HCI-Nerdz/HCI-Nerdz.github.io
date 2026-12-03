@@ -4,6 +4,7 @@ description: "When twelve repo jobs run at once, a single chat scroll buries the
 pubDate: 2026-08-28
 draft: false
 tags: ["ai-assistants", "project-inbox", "attention", "scoped-ux", "actor-model", "cursor"]
+image: ../../assets/article-thumbs/seeing-parallel-agents-as-a-task-grid.svg
 ---
 
 Run a batch of repo jobs in Cursor at the same time and watch the transcript: the bot reports **9 of 12 running**, blocked on `openshellorg/prohelp#1`, `libmir/asdf#30`, and `atilaneves/unit-thr…`. Then it reports **9 of 12 running** again. And again. A Done card for **Merge docs#3 onto main** slides past. Then the same Done card. Somewhere above that, a paragraph about Bitwarden permissions you already read twice.

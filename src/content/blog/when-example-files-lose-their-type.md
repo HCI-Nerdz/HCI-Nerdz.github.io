@@ -3,6 +3,7 @@ title: "When example files lose their type"
 description: "Meta-suffixes like .example and .template are badges on a real file type — Explorer’s last-suffix rule throws the type away, and Windows never grew a pass-through association kind."
 pubDate: 2026-08-02
 tags: ["file-explorer", "product-representation", "windows", "associations", "pass-through"]
+image: ../../assets/article-thumbs/when-example-files-lose-their-type.svg
 ---
 
 Programmers leave gifts for the next reader: `appsettings.json.example`, `.env.example`, `nginx.conf.template`, `php.ini.dist`. The content is JSON, env, conf, ini. The trailing token is a *badge* — “this is an example of that type,” not “this is a new species of document called EXAMPLE.”

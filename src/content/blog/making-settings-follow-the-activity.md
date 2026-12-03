@@ -4,6 +4,7 @@ description: "In most web apps and admin consoles, changing a setting means leav
 pubDate: 2026-08-10
 draft: false
 tags: ["settings", "context", "product-representation", "progressive-disclosure", "adaptive-ui", "admin-console"]
+image: ../../assets/article-thumbs/making-settings-follow-the-activity.svg
 ---
 
 One of the biggest problems with apps — and web apps in particular — is that you cannot tell what a setting will *do*, because the settings surface has to recreate the mental context you already held while working. That tax is at its worst in systems like Google Admin Console and cloud consoles: deep trees, walls of toggles, and a long walk back to the thing you were actually changing.

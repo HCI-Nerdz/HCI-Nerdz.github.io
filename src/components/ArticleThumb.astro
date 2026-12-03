@@ -1,0 +1,14 @@
+---
+import type { ImageMetadata } from 'astro';
+import placeholder from '../assets/article-thumbs/placeholder.svg';
+
+interface Props {
+  image?: ImageMetadata;
+}
+
+const { image } = Astro.props;
+const file = image ?? placeholder;
+const src = typeof file === 'string' ? file : file.src;
+---
+
+<img class="article-thumb" src={src} alt="" width="160" height="160" decoding="async" />

@@ -4,6 +4,7 @@ description: "Multi-window desktop web UX — lite palettes, intent routing, Sha
 pubDate: 2026-08-19
 draft: false
 tags: ["spatial-ui", "repertoire", "demos", "docs", "web-platform"]
+image: ../../assets/article-thumbs/spatial-web-windows-added-to-repertoire.svg
 ---
 
 Spatial web windows entered the repertoire: physically separated lite palettes wired to a shared viewport — the remote-control pattern for professional web apps, without reimplementing windowing inside a canvas.

@@ -3,6 +3,7 @@ title: "Many small tools under one roof: scoped UX architecture"
 description: "When an app tries to do ten jobs, screens gradually absorb buttons from neighboring features until no workflow has a clear start or finish. Giving each tool a narrow boundary inside one shared shell keeps those jobs separate without making users relearn the interface."
 pubDate: 2026-08-01
 tags: ["scoped-ux", "architecture", "feedforward", "cognitive-load"]
+image: ../../assets/article-thumbs/scoped-ux-architecture.svg
 ---
 
 Large apps often die the same death: every panel becomes a junk drawer.

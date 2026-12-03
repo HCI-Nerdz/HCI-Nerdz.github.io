@@ -4,6 +4,7 @@ description: "GitHub only gives you organizations and repositories, then uses th
 pubDate: 2026-08-09
 draft: false
 tags: ["schema", "github", "information-architecture", "product-representation"]
+image: ../../assets/article-thumbs/grouping-forge-assets-under-a-brand.svg
 ---
 
 Most people group work in layers: **ecosystem brand → product family → repository → working set**. GitHub stops at user/org → repository, then bolts on a feature named **Projects** that means boards and tables — not “a project” in the ordinary sense of a coordinated body of work with many assets. Without that middle layer, assets end up scattered under the wrong roofs.

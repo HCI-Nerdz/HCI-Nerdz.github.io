@@ -3,6 +3,7 @@ title: "When the UI hides what counts"
 description: "If the engine already knows and the first-class UI does not ask, the product is lying about involvement — that is an HCI bug, not a power-user gap."
 pubDate: 2026-08-01
 tags: ["discoverability", "surfaces", "product-representation"]
+image: ../../assets/article-thumbs/when-the-ui-hides-what-counts.svg
 ---
 
 Most "missing features" I file are not missing. The engine already knows. Search already works. The config file already has the truth. What is missing is the **surface** that teaches ordinary users that the capability exists.

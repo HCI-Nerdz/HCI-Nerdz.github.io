@@ -2,6 +2,7 @@
 title: "Audio lexicon added to the repertoire"
 description: "A literacy UI for pro-audio filters — meaning, history, audition, and export — now linked from demos and the homepage."
 pubDate: 2026-08-08
+image: ../../assets/article-thumbs/audio-lexicon-added-to-repertoire.svg
 ---
 
 **audio-lexicon** is live: a shared catalog of mixing and processing terms with a tree on the left, plain-language history on the right, visualization, live controls, and A/B audition on royalty-free audio.

@@ -4,6 +4,7 @@ description: "Fixing a confusing docs path breaks every README, nav file, and ci
 pubDate: 2026-08-11
 draft: false
 tags: ["devx", "naming", "docs", "reference-integrity", "labels-versus-wires", "url"]
+image: ../../assets/article-thumbs/broken-links-after-a-url-rename.svg
 ---
 
 Rename a docs URL for clarity, and **broken links** show up everywhere that baked `https://…/old-path` as if it were an API — READMEs, Antora nav, blog citations, CI configs.

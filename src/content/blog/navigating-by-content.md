@@ -3,6 +3,7 @@ title: "Instruction flows: branching install guides in place"
 description: "An install guide should not force readers to filter out three operating systems they are not using. Showing one choice at a time and expanding the matching steps in place lets the content act as the navigation."
 pubDate: 2026-08-02
 tags: ["progressive-disclosure", "documentation", "antora", "attention", "product-representation"]
+image: ../../assets/article-thumbs/navigating-by-content.svg
 ---
 
 Most install guides fail the same way.

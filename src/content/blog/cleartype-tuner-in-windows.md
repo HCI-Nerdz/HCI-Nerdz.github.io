@@ -3,6 +3,7 @@ title: "ClearType Tuner in Windows"
 description: "ClearType is a text clarity system in Windows that uses subpixel rendering to improve text sharpness for reading."
 pubDate: 2026-08-05
 tags: ["windows", "cleartype", "typography", "displays", "product-representation", "directwrite"]
+image: ../../assets/article-thumbs/cleartype-tuner-in-windows.svg
 ---
 
 Most of the time you spend at a computer is spent reading. Email, code, docs, chat, the web—glyphs on a glowing rectangle, hour after hour. When those glyphs look soft, muddy, or edged with false color, the cost is not aesthetic. It is cognitive tax: more effort to parse the same sentence, more fatigue by afternoon, less trust that what you see is what the designer intended.

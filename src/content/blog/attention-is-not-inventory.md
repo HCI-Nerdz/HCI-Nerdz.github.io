@@ -3,6 +3,7 @@ title: "Attention is not inventory"
 description: "Software that spends your attention for you is disrespectful. HCI should treat cognitive budget as a hard constraint — not a growth funnel."
 pubDate: 2026-08-01
 tags: ["attention", "ethics", "cognitive-load"]
+image: ../../assets/article-thumbs/attention-is-not-inventory.svg
 ---
 
 In [Vision](https://ryanjohnson.website/vision/), the argument is blunt: much of the industry survives by hijacking attention through dopaminergic reward pathways, then selling usage habits to whoever wants to steer market decisions. That is not a side effect. It is the product model.

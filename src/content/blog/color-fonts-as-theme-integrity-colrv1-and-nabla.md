@@ -4,6 +4,7 @@ description: "COLRv1 adds gradients, blending modes, and compositing to the earl
 pubDate: 2026-08-18
 draft: false
 tags: ["color-fonts", "COLR", "nabla", "typography", "web"]
+image: ../../assets/article-thumbs/color-fonts-as-theme-integrity-colrv1-and-nabla.svg
 ---
 
 When a UI makes a promise about its palette, the typography renderer should keep that promise.

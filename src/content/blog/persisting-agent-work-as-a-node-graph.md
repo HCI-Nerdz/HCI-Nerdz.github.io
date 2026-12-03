@@ -4,6 +4,7 @@ description: "A single scrolling chat thread cannot represent twelve concurrent 
 pubDate: 2026-08-28
 draft: false
 tags: ["ai-assistants", "actor-model", "agentic-ui", "nodes", "attention", "cursor"]
+image: ../../assets/article-thumbs/persisting-agent-work-as-a-node-graph.svg
 ---
 
 When an agent harness runs several jobs at once, forcing every update into one scrolling chat hides what is happening. As soon as a task branches or a topic drifts, the harness should spawn a child context on disk and link it in a graph.

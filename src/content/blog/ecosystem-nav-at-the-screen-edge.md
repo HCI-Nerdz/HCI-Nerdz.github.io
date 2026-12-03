@@ -4,6 +4,7 @@ description: "Large cloud consoles and app suites keep stuffing more products in
 pubDate: 2026-08-10
 draft: false
 tags: ["navigation", "context", "ecosystem", "progressive-disclosure", "desktop", "product-representation"]
+image: ../../assets/article-thumbs/ecosystem-nav-at-the-screen-edge.svg
 ---
 
 Open a cloud console and the top bar is already packed with Compute, Storage, Networking, IAM, Billing, Monitoring, and Marketplace, all fighting the page title for the same strip of pixels. Click into Storage mid-task and it gets hard to tell which product even owns the controls in front of you.

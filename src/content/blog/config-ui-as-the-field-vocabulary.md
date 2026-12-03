@@ -4,6 +4,7 @@ description: "Opening a config file only tells you which keys were saved, not wh
 pubDate: 2026-08-17
 draft: false
 tags: ["settings", "config", "schema", "field-discovery", "product-representation", "dconf"]
+image: ../../assets/article-thumbs/config-ui-as-the-field-vocabulary.svg
 ---
 
 Open a `terraform.tfvars` file and you might see two keys: `region` and `environment`. The rest of the module's inputs — the ones reused across every stack you have ever copied — live in `variables.tf`, in the provider schema, or in last quarter's example that someone deleted. The file shows what was saved. It stays silent about what you are *allowed* to save.

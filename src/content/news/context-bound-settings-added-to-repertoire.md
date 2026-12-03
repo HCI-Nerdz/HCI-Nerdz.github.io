@@ -4,6 +4,7 @@ description: "Settings as a dependent process: a pane that follows activity stat
 pubDate: 2026-08-10
 draft: false
 tags: ["settings", "repertoire", "demos", "docs"]
+image: ../../assets/article-thumbs/context-bound-settings-added-to-repertoire.svg
 ---
 
 Context-bound settings entered the repertoire: configuration as a **dependent process** beside the activity UI, not a storage room across town.

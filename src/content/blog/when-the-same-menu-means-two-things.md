@@ -3,6 +3,7 @@ title: "When the same menu means two things"
 description: "A sidebar item that opens a team page in one context and a project page in another is a mode. Spatial memory still fires, and it lands on the wrong function."
 pubDate: 2026-10-23
 tags: ["modes", "spatial-memory", "navigation", "consistency"]
+image: ../../assets/article-thumbs/when-the-same-menu-means-two-things.svg
 ---
 
 If a menu item stays in the same place but does a different job depending on a filter you set somewhere else, it is a mode. HCI has spent forty years explaining why modes cause errors, and the spatial-memory research explains why this kind of mode hurts people who find things by where they are.

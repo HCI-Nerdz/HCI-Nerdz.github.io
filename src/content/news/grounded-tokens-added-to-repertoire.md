@@ -4,6 +4,7 @@ description: "Visual provenance for AI assistant output - heuristic dashed warm 
 pubDate: 2026-08-28
 draft: false
 tags: ["ai-assistants", "repertoire", "demos", "docs", "grounded-tokens"]
+image: ../../assets/article-thumbs/grounded-tokens-added-to-repertoire.svg
 ---
 
 Grounded tokens entered the repertoire: salient assistant spans carry **how they were produced** inline, so guesses read as guesses before they cost turns.

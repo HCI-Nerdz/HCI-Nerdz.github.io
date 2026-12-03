@@ -4,6 +4,7 @@ description: "Interactive facsimile of Open Terminal layout modes and shell-cont
 pubDate: 2026-08-28
 draft: false
 tags: ["terminals", "repertoire", "demos", "spatial-windowing"]
+image: ../../assets/article-thumbs/shell-context-demo-added-to-repertoire.svg
 ---
 
 Shell context and Open Terminal layout modes now have a live facsimile desk: pick a variant and walk through how the idea fits a real workflow — from prompt tokens while you type, to project-grouped sessions beside a DevCentr grid, to contained tiling zones you can spawn and delete.

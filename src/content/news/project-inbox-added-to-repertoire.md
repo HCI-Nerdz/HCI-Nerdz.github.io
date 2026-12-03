@@ -4,6 +4,7 @@ description: "Parallel agent tasks in a scrollable grid with cosmetic fork chats
 pubDate: 2026-08-28
 draft: false
 tags: ["ai-assistants", "repertoire", "demos", "docs", "project-inbox", "dev-centr"]
+image: ../../assets/article-thumbs/project-inbox-added-to-repertoire.svg
 ---
 
 Project inbox entered the repertoire: subagent work gets a glanceable task grid instead of a serialized status wall in one chat scroll.

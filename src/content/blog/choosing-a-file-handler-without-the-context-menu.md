@@ -3,6 +3,7 @@ title: "Choosing a file handler without the context menu"
 description: "Default open is a one-way handoff. Desktops still lack a first-class gesture that asks which app should run — Ctrl+double-click and middle-click on files are unused candidates for an open-with interrupt."
 pubDate: 2026-08-04
 tags: ["file-explorer", "open-with", "windows", "desktop", "gestures", "product-representation"]
+image: ../../assets/article-thumbs/choosing-a-file-handler-without-the-context-menu.svg
 ---
 
 **Open-with interrupt** is the missing click: stop default file-handler handoff and ask which app should open *this* file *now* — without digging through the context menu or Properties.

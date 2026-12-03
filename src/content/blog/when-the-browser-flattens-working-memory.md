@@ -4,6 +4,7 @@ description: "Desktop tools like CAD and photo editors let you pull palettes and
 pubDate: 2026-08-19
 draft: false
 tags: ["spatial-ui", "web-platform", "working-memory", "wasm", "desktop", "multi-window"]
+image: ../../assets/article-thumbs/when-the-browser-flattens-working-memory.svg
 ---
 
 Logins pop up a window, finish, and signal back. OAuth flows depend on that pattern. Core product UI almost never does — not because popups cannot manipulate data or talk to the opener, but because we stopped building that way.

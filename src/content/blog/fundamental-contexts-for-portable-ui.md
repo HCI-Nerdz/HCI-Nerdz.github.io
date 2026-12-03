@@ -3,6 +3,7 @@ title: "Fundamental contexts for portable UI"
 description: "Maybe portability is not one mega-spec but a small set of fundamental contexts — structure, placement, events, 2D/3D surfaces, zoom — composed on purpose."
 pubDate: 2026-08-02
 tags: ["portability", "architecture", "discussion", "prototype-strategy"]
+image: ../../assets/article-thumbs/fundamental-contexts-for-portable-ui.svg
 ---
 
 This is exploratory — a mapped brainstorm, not a finished spec.

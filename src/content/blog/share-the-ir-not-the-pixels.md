@@ -3,6 +3,7 @@ title: "Sharing the IR, not the pixels: a strategy for multi-ecosystem UI protot
 description: "Trying to export the same buttons and layout tree to React, Solid, Vue, and Web Components usually produces awkward UI. It works better to share the data model and interaction rules, then hand-write a thin view for each framework."
 pubDate: 2026-08-02
 tags: ["prototype-strategy", "pipeline", "architecture", "portability"]
+image: ../../assets/article-thumbs/share-the-ir-not-the-pixels.svg
 ---
 
 Most "write once, render everywhere" pitches fail because they target the wrong layer.

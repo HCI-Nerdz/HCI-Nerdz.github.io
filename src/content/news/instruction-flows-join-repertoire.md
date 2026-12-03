@@ -2,6 +2,7 @@
 title: "Instruction flows added to the repertoire"
 description: "Menu-style install guides join the catalog — essay, interactive demo, Antora extension, and docs topic."
 pubDate: 2026-08-02
+image: ../../assets/article-thumbs/instruction-flows-join-repertoire.svg
 ---
 
 **Instruction flows** join the published repertoire: a pattern for choose-your-own-adventure install and setup guides that behave like old CLI menu games — one decision at a time, then only the steps that follow.

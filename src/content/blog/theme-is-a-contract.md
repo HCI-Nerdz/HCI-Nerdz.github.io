@@ -3,6 +3,7 @@ title: "Theme as a contract"
 description: "Previews, diagrams, and chrome that refuse the host theme are not aesthetic preferences — they break immersion and trust."
 pubDate: 2026-08-01
 tags: ["theme", "preview", "accessibility"]
+image: ../../assets/article-thumbs/theme-is-a-contract.svg
 ---
 
 If you work in a dark editor and the preview pane paints a light brochure, the tool is telling you the preview is someone else's product bolted on. That is not a polish issue. It is a contract violation between host and guest.

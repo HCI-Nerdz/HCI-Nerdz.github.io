@@ -4,6 +4,7 @@ description: "Essays, docs, and a demo on broken links after URL renames — and
 pubDate: 2026-08-11
 draft: false
 tags: ["repertoire", "devx", "naming", "docs", "demos"]
+image: ../../assets/article-thumbs/navigating-by-content-added-to-repertoire.svg
 ---
 
 **An alternative to URLs** joined the repertoire: why a docs rename leaves broken links behind, and what to do when the pretty path should not be the only address systems use.

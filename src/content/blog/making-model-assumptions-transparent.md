@@ -4,6 +4,7 @@ description: "Assistant chat treats guesses and researched facts as the same con
 pubDate: 2026-08-28
 draft: false
 tags: ["ai-assistants", "grounded-tokens", "provenance", "product-representation", "attention", "cursor", "trust"]
+image: ../../assets/article-thumbs/making-model-assumptions-transparent.svg
 ---
 
 When an AI assistant writes a repo slug, a path, a version number, or a config key, you usually cannot tell whether it **looked that up** or **filled a plausible blank**. The harness may know. The transcript does not. Every span arrives with the same typographic confidence.

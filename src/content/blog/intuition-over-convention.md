@@ -3,6 +3,7 @@ title: "Human intuition over backwards convention"
 description: "Consistency with the past has value — but it is not absolute. When a convention inverts human meaning, fix it."
 pubDate: 2026-08-01
 tags: ["intuition", "convention", "semantics"]
+image: ../../assets/article-thumbs/intuition-over-convention.svg
 ---
 
 Industry convention is often treated as sacred. That is lazy HCI.

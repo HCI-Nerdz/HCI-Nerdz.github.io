@@ -3,6 +3,7 @@ title: "When 'non-technical' products lie"
 description: "Marketing a tool as friendly while forcing archaeology through CSS hierarchies and secret modes is an HCI failure — not a documentation gap."
 pubDate: 2026-08-01
 tags: ["accessibility", "workflows", "heirloom"]
+image: ../../assets/article-thumbs/when-nontechnical-products-lie.svg
 ---
 
 Calling a product "for non-technical users" is a promise about cognitive load. If the workflow then requires CSS hierarchy archaeology, plugin spelunking, and tribal knowledge to publish a page, the promise is false.

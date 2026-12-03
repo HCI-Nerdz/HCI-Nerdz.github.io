@@ -4,6 +4,7 @@ description: "Essay and docs for a first-class gesture that stops default file o
 pubDate: 2026-08-04
 draft: false
 tags: ["file-explorer", "open-with", "repertoire", "docs", "desktop"]
+image: ../../assets/article-thumbs/open-with-interrupt-added-to-repertoire.svg
 ---
 
 Open-with interrupt entered the repertoire: a proposed first-class gesture that stops default file-handler handoff and asks which app should open *this* file *now*.

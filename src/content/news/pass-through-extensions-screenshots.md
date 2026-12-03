@@ -2,6 +2,7 @@
 title: "Pass-through extensions: screenshots and a settings app"
 description: "HTML today-vs-peel comparison on the demo, plus product photos of the WPF configurator — and the PowerToys ask."
 pubDate: 2026-08-03
+image: ../../assets/article-thumbs/pass-through-extensions-screenshots.svg
 ---
 
 The [pass-through extensions](/blog/when-example-files-lose-their-type/) pattern now has a dark-mode-native comparison and a configurable Windows app.
