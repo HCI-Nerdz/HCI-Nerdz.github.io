@@ -1,0 +1,5 @@
+= 2026-12-03 — Demo preview height
+
+* A demo preview on the home page fills the width of its card. The height follows that width.
+* On the demos index, the preview is still the full width of its card, and the frame height is fixed at 10rem. The picture covers that frame.
+* A family card, such as Context Edge, uses that same fixed height on each tile in the demos index. On the home page those tiles still follow their own width.

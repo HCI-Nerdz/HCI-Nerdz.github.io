@@ -1,0 +1,6 @@
+= 2026-12-03 — List filters and the hero eye
+
+* The filter is on `/blog/`, `/news/`, `/demos/`, and the demo list on the home page. The short “latest” lists on the home page stay as they are.
+* The visible label is a search icon. Screen readers still hear Filter.
+* Solo catalog previews use the full card width. A missing screenshot stays an empty frame.
+* The hero i is the lowercase glyph, scaled to the x-height, with the eyeball in the place of the dot.

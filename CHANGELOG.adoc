@@ -1,5 +1,65 @@
 = Changelog
 
+== 2026-12-03 — Header button borders
+
+* Language, theme, and menu buttons in the top bar use a clearer hairline in light and dark.
+* link:changelog-details/2026-12-03%20-%20header-button-borders.adoc[Details]
+
+== 2026-12-03 — Homepage cards and scrolling glow
+
+* The page background spots scroll with the page. Domains, News, Blog, and Demos keep a full-width tint. Each band’s dividing line runs to the viewport edges. Two wide ovals in a pair of palette colors meet on the section boundary and ease against each other; the crossing mixes to a lighter third color. Reduced motion keeps a single still oval.
+* Domain, news, and blog items on the home page are sharp cards with two hairline borders. Demo cards keep their shape; the fill is an opaque surface so a section tint does not show through.
+* link:changelog-details/2026-12-03%20-%20homepage-cards-and-scrolling-glow.adoc[Details]
+
+== 2026-12-03 — Homepage section bands
+
+* Sections after Principles on the home page each have a soft full-width tint. The hero and Principles stay as they were, and the demo previews stay visible through the wash.
+* Each of those bands carries two 136rem ovals centered just above the section boundary. The color fades out inside the paint, the ovals are taller so their drift stays soft, and light mode is quieter than dark mode.
+* link:changelog-details/2026-12-03%20-%20homepage-section-bands.adoc[Details]
+
+== 2026-12-03 — News before blog
+
+* News sits above Blog in the header, the home page buttons, and the home page sections. Demos is last in each of those lists. Docs and Philosophy stay between Blog and Demos.
+* link:changelog-details/2026-12-03%20-%20news-before-blog.adoc[Details]
+
+== 2026-12-03 — Article thumbnails
+
+* Blog posts and news items can carry a main photo. The lists on `/blog/` and `/news/`, and the latest essays and news on the home page, show that picture beside the title.
+* An entry with no photo uses one shared placeholder. The picture is not repeated in the article.
+* link:changelog-details/2026-12-03%20-%20article-thumbnails.adoc[Details]
+
+== 2026-12-03 — Demo preview height
+
+* Homepage demo previews fill the card. The demos index keeps that full width and uses a fixed preview height.
+* link:changelog-details/2026-12-03%20-%20demo-preview-height.adoc[Details]
+
+== 2026-12-03 — Hero letters and section headings
+
+* The HCI letters use Sixtyfour Convergence. Bleed eases off as each letter fades in, H then C then i, and the eye slides up into the gap under the i. Horizontal alignment keeps cycling. Reduced motion leaves the letters still and the eye in place.
+* Homepage section headings use Bricolage Grotesque Light. Nerdz, the tagline, the note, and buttons use Google Sans Flex.
+* The note reads: Shell UI/UX and CLI standards live at openshellorg.
+* Titles as orientation is no longer a public essay. The prose is in link:changelog-details/history/2026-08-03-titles-as-orientation.md[these notes].
+* link:changelog-details/2026-12-03%20-%20hero-letters-and-section-headings.adoc[Details]
+
+== 2026-12-03 — Principle cards
+
+* The home page principles are cards. A click opens the description under that row.
+* The section heading is Principles. Each icon is larger and sits on its own color plate at 20% strength.
+* link:changelog-details/2026-12-03%20-%20principle-cards.adoc[Details]
+
+== 2026-12-03 — Google Sans Flex on body text
+
+* Text other than buttons and the hero is set in Google Sans Flex. Buttons and the hero stay Source Sans 3.
+* link:changelog-details/2026-12-03%20-%20helvetica-body.adoc[Details]
+
+== 2026-12-03 — List filters and the hero eye
+
+* Blog, news, the demos catalog, and the homepage demo list each have a filter above the list. Every word has to match.
+* The filter shows a search icon. The word Filter stays available to screen readers.
+* A demo preview fills the width of its card.
+* The hero I is a lowercase i. The eyeball sits where the dot was.
+* link:changelog-details/2026-12-03%20-%20list-filters-and-hero-eye.adoc[Details]
+
 == 2026-12-03 — Essay titles
 
 * Seven essay titles were replaced. The addresses stayed the same.

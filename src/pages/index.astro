@@ -2,8 +2,20 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GitHubLink from '../components/GitHubLink.astro';
 import DemoCard from '../components/DemoCard.astro';
-import { allDemos } from '../lib/demos';
+import ArticleThumb from '../components/ArticleThumb.astro';
+import EntrySearch from '../components/EntrySearch.astro';
+import { allDemos, type Demo } from '../lib/demos';
 import { getCollection } from 'astro:content';
+
+function demoSearch(demo: Demo) {
+  return [
+    demo.title,
+    demo.summary,
+    demo.id,
+    ...(demo.shots ?? []).map((shot) => shot.label),
+    ...(demo.related ?? []).map((link) => link.label),
+  ].join(' ');
+}
 
 const news = (await getCollection('news', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
@@ -23,9 +35,9 @@ const featuredDemos = allDemos();
         <h1 class="hero-logotype" id="hero-logotype" aria-label="HCI Nerdz">
           <span class="hero-wordmark">
             <span class="hci-word" id="hci-word">
-              <span class="hci-letter hci-h" data-char="H" data-edpt="140" data-phase="0" aria-hidden="true">H</span>
-              <span class="hci-letter hci-c" data-char="C" data-edpt="88" data-phase="0.9" aria-hidden="true">C</span>
-            <span class="hci-letter hci-i" data-char="I" data-edpt="118" data-phase="1.7" aria-hidden="true"
+              <span class="hci-letter hci-h" aria-hidden="true">H</span>
+              <span class="hci-letter hci-c" aria-hidden="true">C</span>
+              <span class="hci-letter hci-i" aria-hidden="true"
               ><span class="hero-eye" id="hero-eye"
                 ><svg class="hero-eye-svg" viewBox="0 0 64 40" aria-hidden="true">
                   <defs>
@@ -53,7 +65,7 @@ const featuredDemos = allDemos();
                   </g>
                   <path class="eye-lid" d="M4 20 C12 6 22 4 32 4 C42 4 52 6 60 20 Z" />
                 </svg></span
-              >I</span
+              ><span class="hci-i-stem">i</span></span
             >
             </span>
             <span class="nerdz-word" id="nerdz-word" aria-hidden="true">
@@ -69,14 +81,11 @@ const featuredDemos = allDemos();
         </span>
       </p>
       <div class="cta">
-        <a class="secondary" href="/blog/">
-          <span data-i18n="nav.blog">Blog</span>
-        </a>
-        <a class="secondary" href="/demos/">
-          <span data-i18n="nav.demos">Demos</span>
-        </a>
         <a class="secondary" href="/news/">
           <span data-i18n="nav.news">News</span>
+        </a>
+        <a class="secondary" href="/blog/">
+          <span data-i18n="nav.blog">Blog</span>
         </a>
         <a class="secondary" href="https://hci-nerdz.github.io/docs/">
           <span data-i18n="nav.docs">Docs</span>
@@ -84,35 +93,72 @@ const featuredDemos = allDemos();
         <a class="secondary" href="/philosophy/">
           <span data-i18n="nav.philosophy">Philosophy</span>
         </a>
+        <a class="secondary" href="/demos/">
+          <span data-i18n="nav.demos">Demos</span>
+        </a>
         <GitHubLink class="secondary cta-github" />
       </div>
       <p class="note">
-        <span data-i18n="hero.note_prefix">Shell and CLI standards live at our sibling org,</span>
-        <a href="https://opensh.org/">
-          <span data-i18n="hero.note_org">openshellorg.</span>
-        </a>
+        <span data-i18n="hero.note_prefix">Shell UI/UX and CLI standards live at</span>
+        <a href="https://opensh.org/"><span data-i18n="hero.note_org">openshellorg</span></a>.
       </p>
     </section>
 
     <script>
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const letters = Array.from(document.querySelectorAll<HTMLElement>('.hci-letter'));
+      const word = document.getElementById('hci-word');
       const eye = document.getElementById('hero-eye');
       const look = document.getElementById('hero-eye-look');
 
-      const bases = letters.map((el) => Number(el.dataset.edpt) || 100);
-      const phases = letters.map((el) => Number(el.dataset.phase) || 0);
+      const css = word ? getComputedStyle(word) : null;
+      const readMs = (name: string, fallback: number) => {
+        const raw = css?.getPropertyValue(name).trim() ?? '';
+        const n = Number.parseFloat(raw);
+        if (!Number.isFinite(n)) return fallback;
+        return raw.endsWith('ms') ? n : n * 1000;
+      };
+      const readNum = (name: string, fallback: number) => {
+        const n = Number.parseFloat(css?.getPropertyValue(name) ?? '');
+        return Number.isFinite(n) ? n : fallback;
+      };
+      const enterMs = readMs('--hci-enter', 1350);
+      const staggerMs = readMs('--hci-stagger', 280);
+      const yela = readNum('--hci-yela', 80);
+      const bledMax = readNum('--hci-bled-max', 100);
+      const xelaAmp = readNum('--hci-xela-amp', 72);
+      const xelaPeriod = readMs('--hci-xela-period', 10000);
+      const variation = (bled: number, xela: number) =>
+        `"BLED" ${bled.toFixed(2)}, "YELA" ${yela}, "XELA" ${xela.toFixed(2)}`;
+      const easeOut = (t: number) => {
+        const x = Math.min(1, Math.max(0, t));
+        return 1 - (1 - x) ** 3;
+      };
 
-      if (!prefersReduced && letters.length) {
-        const amp = 42;
-        const speed = 0.002;
+      if (prefersReduced) {
+        for (const el of letters) {
+          el.style.opacity = '1';
+          el.style.fontVariationSettings = variation(0, 0);
+        }
+      } else if (letters.length) {
         const start = performance.now();
         const tick = (now: number) => {
           const t = now - start;
+          const xela = Math.sin((t / xelaPeriod) * Math.PI * 2) * xelaAmp;
           letters.forEach((el, i) => {
-            const wave = Math.sin(t * speed + phases[i] + i * 0.8);
-            const edpt = Math.max(0, Math.min(200, bases[i] + amp * wave));
-            el.style.fontVariationSettings = `"EDPT" ${edpt.toFixed(1)}, "EHLT" 12`;
+            const local = t - i * staggerMs;
+            let opacity = 0;
+            let bled = bledMax;
+            if (local >= enterMs) {
+              opacity = 1;
+              bled = 0;
+            } else if (local > 0) {
+              const p = easeOut(local / enterMs);
+              opacity = p;
+              bled = bledMax * (1 - p);
+            }
+            el.style.opacity = opacity.toFixed(3);
+            el.style.fontVariationSettings = variation(bled, xela);
           });
           requestAnimationFrame(tick);
         };
@@ -161,7 +207,7 @@ const featuredDemos = allDemos();
     </script>
 
     <section class="section" aria-labelledby="principles-heading">
-      <h2 id="principles-heading" data-i18n="principles.heading">What we care about</h2>
+      <h2 id="principles-heading" data-i18n="principles.heading">Principles</h2>
       <div class="principles-copy">
         <p data-i18n="principles.intro">
           We advocate for and invest in demonstrating discoverable surfaces that lower cognitive
@@ -172,35 +218,193 @@ const featuredDemos = allDemos();
           surprise.
         </p>
       </div>
-      <ul class="principles">
-        <li>
-          <strong>Discoverability</strong>
-          People should find what the product can do without memorizing a priesthood.
+      <ul class="principles" data-principles>
+        <li class="principle">
+          <button
+            type="button"
+            class="principle-card"
+            id="principle-discoverability"
+            aria-expanded="false"
+            aria-controls="principle-detail"
+          >
+            <span class="principle-mark">
+              <svg class="principle-icon" viewBox="0 0 32 32" aria-hidden="true">
+                <circle cx="16" cy="16" r="9.25"></circle>
+                <path class="fill" d="M16 8.4 18.7 16.2 16 14.7 13.3 16.2 Z"></path>
+                <path d="M16 23.6 13.3 15.8 16 17.3 18.7 15.8 Z"></path>
+              </svg>
+            </span>
+            <span class="principle-name">Discoverability</span>
+          </button>
+          <span class="principle-source" hidden
+            >People should find what the product can do without memorizing a priesthood.</span
+          >
         </li>
-        <li>
-          <strong>UIs that promote good habits</strong>
-          When a convention fights how people already think, fix it — even if the industry is used
-          to it.
+        <li class="principle">
+          <button
+            type="button"
+            class="principle-card"
+            id="principle-habits"
+            aria-expanded="false"
+            aria-controls="principle-detail"
+          >
+            <span class="principle-mark">
+              <svg class="principle-icon" viewBox="0 0 32 32" aria-hidden="true">
+                <rect x="7" y="7" width="18" height="18" rx="4.5"></rect>
+                <path d="M11.2 16.4 14.3 19.4 20.9 12.6"></path>
+              </svg>
+            </span>
+            <span class="principle-name">UIs that promote good habits</span>
+          </button>
+          <span class="principle-source" hidden
+            >When a convention fights how people already think, fix it — even if the industry is used
+            to it.</span
+          >
         </li>
-        <li>
-          <strong>Search, don't sort</strong>
-          Put search and filters above the list you are working in — not off to the side, and not
-          behind a query language people have to learn.
+        <li class="principle">
+          <button
+            type="button"
+            class="principle-card"
+            id="principle-search"
+            aria-expanded="false"
+            aria-controls="principle-detail"
+          >
+            <span class="principle-mark">
+              <svg class="principle-icon" viewBox="0 0 32 32" aria-hidden="true">
+                <circle cx="14" cy="14" r="6.25"></circle>
+                <path d="M18.7 18.7 24.4 24.4"></path>
+              </svg>
+            </span>
+            <span class="principle-name">Search, don't sort</span>
+          </button>
+          <span class="principle-source" hidden
+            >Put search and filters above the list you are working in — not off to the side, and not
+            behind a query language people have to learn.</span
+          >
         </li>
-        <li>
-          <strong>Respect user attention</strong>
-          Tools should be minimally invasive. Heirloom software over dopamine products.
+        <li class="principle">
+          <button
+            type="button"
+            class="principle-card"
+            id="principle-attention"
+            aria-expanded="false"
+            aria-controls="principle-detail"
+          >
+            <span class="principle-mark">
+              <svg class="principle-icon" viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M9 13.2h14l2.4 3.8L16 25.6 6.6 17Z"></path>
+                <path d="M9 13.2 16 25.6 23 13.2M6.6 17h18.8"></path>
+              </svg>
+            </span>
+            <span class="principle-name">Respect user attention</span>
+          </button>
+          <span class="principle-source" hidden
+            >Tools should be minimally invasive. Heirloom software over dopamine products.</span
+          >
         </li>
-        <li>
-          <strong>Scoped UX</strong>
-          Many narrowly scoped tools under one roof, used together for a workflow — each tool keeps
-          a clear job.
+        <li class="principle">
+          <button
+            type="button"
+            class="principle-card"
+            id="principle-scoped"
+            aria-expanded="false"
+            aria-controls="principle-detail"
+          >
+            <span class="principle-mark">
+              <svg class="principle-icon" viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M6 14.6 16 6.8l10 7.8"></path>
+                <rect x="7.2" y="15.4" width="4.8" height="9" rx="0.8"></rect>
+                <rect x="13.6" y="15.4" width="4.8" height="9" rx="0.8"></rect>
+                <rect x="20" y="15.4" width="4.8" height="9" rx="0.8"></rect>
+              </svg>
+            </span>
+            <span class="principle-name">Scoped UX</span>
+          </button>
+          <span class="principle-source" hidden
+            >Many narrowly scoped tools under one roof, used together for a workflow — each tool keeps
+            a clear job.</span
+          >
         </li>
-        <li>
-          <strong>Transferable knowledge</strong>
-          Reuse the same core patterns across tools so learning the first one makes the next cheaper.
+        <li class="principle">
+          <button
+            type="button"
+            class="principle-card"
+            id="principle-transfer"
+            aria-expanded="false"
+            aria-controls="principle-detail"
+          >
+            <span class="principle-mark">
+              <svg class="principle-icon" viewBox="0 0 32 32" aria-hidden="true">
+                <circle cx="8.2" cy="16" r="3.6"></circle>
+                <circle cx="23.8" cy="16" r="3.6"></circle>
+                <path d="M12 16h6.2"></path>
+                <path d="M16.2 13.3 19.2 16l-3 2.7"></path>
+              </svg>
+            </span>
+            <span class="principle-name">Transferable knowledge</span>
+          </button>
+          <span class="principle-source" hidden
+            >Reuse the same core patterns across tools so learning the first one makes the next cheaper.</span
+          >
+        </li>
+        <li class="principle-detail" id="principle-detail" role="region" hidden>
+          <p aria-live="polite"></p>
         </li>
       </ul>
+      <script>
+        const list = document.querySelector('[data-principles]');
+        if (list) {
+          const detail = list.querySelector('#principle-detail');
+          const detailText = detail?.querySelector('p');
+          const buttons = [...list.querySelectorAll('.principle-card')];
+          let openButton = null;
+
+          const rowAnchor = (card) => {
+            const top = card.getBoundingClientRect().top;
+            let anchor = card;
+            for (const item of list.querySelectorAll(':scope > .principle')) {
+              if (Math.abs(item.getBoundingClientRect().top - top) <= 2) anchor = item;
+            }
+            return anchor;
+          };
+
+          const setOpen = (button) => {
+            for (const candidate of buttons) {
+              candidate.setAttribute('aria-expanded', candidate === button ? 'true' : 'false');
+            }
+            openButton = button;
+            if (!button || !detail || !detailText) {
+              detail?.setAttribute('hidden', '');
+              detail?.removeAttribute('aria-labelledby');
+              return;
+            }
+            const card = button.closest('.principle');
+            if (!card) return;
+            const source = card.querySelector('.principle-source');
+            const text = (source?.textContent ?? '').replace(/\s+/g, ' ').trim();
+            detail.setAttribute('aria-labelledby', button.id);
+            const anchor = rowAnchor(card);
+            if (detail.previousElementSibling !== anchor) anchor.after(detail);
+            detail.removeAttribute('hidden');
+            detailText.textContent = text;
+          };
+
+          list.addEventListener('click', (event) => {
+            const button = event.target.closest('.principle-card');
+            if (!button || !list.contains(button)) return;
+            setOpen(button === openButton ? null : button);
+          });
+
+          const observer = new ResizeObserver(() => {
+            if (!openButton || !detail || detail.hasAttribute('hidden')) return;
+            const card = openButton.closest('.principle');
+            if (!card) return;
+            const anchor = rowAnchor(card);
+            if (detail.previousElementSibling !== anchor) anchor.after(detail);
+          });
+          observer.observe(list);
+        }
+      </script>
     </section>
 
     <section class="section" aria-labelledby="domains-heading">
@@ -211,42 +415,87 @@ const featuredDemos = allDemos();
       </p>
       <ul class="domains">
         <li>
-          <a href="/demos/#navigation"><strong>Navigation</strong></a>
-          <span>Edge maps, layered routes, step-by-step paths.</span>
+          <a class="domain-card" href="/demos/#navigation">
+            <strong>Navigation</strong>
+            <span>Edge maps, layered routes, step-by-step paths.</span>
+          </a>
         </li>
         <li>
-          <a href="/demos/#windowing-spatial"><strong>Windowing &amp; spatial UI</strong></a>
-          <span>Lite palettes, torn-off tools, multi-window desks.</span>
+          <a class="domain-card" href="/demos/#windowing-spatial">
+            <strong>Windowing &amp; spatial UI</strong>
+            <span>Lite palettes, torn-off tools, multi-window desks.</span>
+          </a>
         </li>
         <li>
-          <a href="/demos/#settings-context"><strong>Settings &amp; context</strong></a>
-          <span>Bound panes and scoped tools beside the work.</span>
+          <a class="domain-card" href="/demos/#settings-context">
+            <strong>Settings &amp; context</strong>
+            <span>Bound panes and scoped tools beside the work.</span>
+          </a>
         </li>
         <li>
-          <a href="/demos/#search-filters"><strong>Search &amp; filters</strong></a>
-          <span>Discoverable filter literacy, not syntax-only doors.</span>
+          <a class="domain-card" href="/demos/#search-filters">
+            <strong>Search &amp; filters</strong>
+            <span>Discoverable filter literacy, not syntax-only doors.</span>
+          </a>
         </li>
         <li>
-          <a href="/demos/#information-architecture"><strong>Information architecture</strong></a>
-          <span>Labels, types, identity, and sequence maps.</span>
+          <a class="domain-card" href="/demos/#information-architecture">
+            <strong>Information architecture</strong>
+            <span>Labels, types, identity, and sequence maps.</span>
+          </a>
         </li>
         <li>
-          <a href="/demos/#inbox-attention"><strong>Inbox &amp; attention</strong></a>
-          <span>Glanceable canvases and agent task grids.</span>
+          <a class="domain-card" href="/demos/#inbox-attention">
+            <strong>Inbox &amp; attention</strong>
+            <span>Glanceable canvases and agent task grids.</span>
+          </a>
         </li>
         <li>
-          <a href="/demos/#feedback-trust"><strong>Feedback &amp; trust</strong></a>
-          <span>Provenance marks and severity that reads true.</span>
+          <a class="domain-card" href="/demos/#feedback-trust">
+            <strong>Feedback &amp; trust</strong>
+            <span>Provenance marks and severity that reads true.</span>
+          </a>
         </li>
         <li>
-          <a href="/demos/#theming-visual-contracts"><strong>Theming &amp; visual contracts</strong></a>
-          <span>Previews and chrome that inherit the host.</span>
+          <a class="domain-card" href="/demos/#theming-visual-contracts">
+            <strong>Theming &amp; visual contracts</strong>
+            <span>Previews and chrome that inherit the host.</span>
+          </a>
         </li>
         <li>
-          <a href="/demos/#selection-dialogs"><strong>Selection &amp; dialogs</strong></a>
-          <span>Unified open/save and pickers — still on the roadmap.</span>
+          <a class="domain-card" href="/demos/#selection-dialogs">
+            <strong>Selection &amp; dialogs</strong>
+            <span>Unified open/save and pickers — still on the roadmap.</span>
+          </a>
         </li>
       </ul>
+    </section>
+
+    <section class="section" aria-labelledby="news-heading">
+      <h2 id="news-heading">News</h2>
+      <p class="lede">Org updates as HCI Nerdz takes shape — not essays.</p>
+      <ol class="feed">
+        {
+          latestNews.map((post) => (
+            <li>
+              <ArticleThumb image={post.data.image} />
+              <time datetime={post.data.pubDate.toISOString().slice(0, 10)}>
+                {post.data.pubDate.toLocaleDateString('en-US', {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric',
+                  timeZone: 'UTC',
+                })}
+              </time>
+              <a class="title" href={`/news/${post.slug}/`}>
+                {post.data.title}
+              </a>
+              <p>{post.data.description}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p><a href="/news/">All news →</a></p>
     </section>
 
     <section class="section" aria-labelledby="blog-heading">
@@ -256,6 +505,7 @@ const featuredDemos = allDemos();
         {
           latestBlog.map((post) => (
             <li>
+              <ArticleThumb image={post.data.image} />
               <time datetime={post.data.pubDate.toISOString().slice(0, 10)}>
                 {post.data.pubDate.toLocaleDateString('en-US', {
                   year: 'numeric',
@@ -282,35 +532,19 @@ const featuredDemos = allDemos();
         information architecture, and more.
       </p>
       <p><a href="/demos/">All demos by category →</a></p>
-      <div class="viz-grid">
-        {featuredDemos.map((demo) => <DemoCard demo={demo} />)}
+      <div data-entry-region data-entry-url>
+        <EntrySearch id="home-demo-filter" label="Filter" placeholder="Demo name or topic" />
+        <p class="entry-search-empty" data-entry-empty hidden>No demos match.</p>
+        <div class="viz-grid" data-entry-list>
+          {
+            featuredDemos.map((demo) => (
+              <div data-entry data-search={demoSearch(demo)}>
+                <DemoCard demo={demo} />
+              </div>
+            ))
+          }
+        </div>
       </div>
-    </section>
-
-    <section class="section" aria-labelledby="news-heading">
-      <h2 id="news-heading">News</h2>
-      <p class="lede">Org updates as HCI Nerdz takes shape — not essays.</p>
-      <ol class="feed">
-        {
-          latestNews.map((post) => (
-            <li>
-              <time datetime={post.data.pubDate.toISOString().slice(0, 10)}>
-                {post.data.pubDate.toLocaleDateString('en-US', {
-                  year: 'numeric',
-                  month: 'long',
-                  day: 'numeric',
-                  timeZone: 'UTC',
-                })}
-              </time>
-              <a class="title" href={`/news/${post.slug}/`}>
-                {post.data.title}
-              </a>
-              <p>{post.data.description}</p>
-            </li>
-          ))
-        }
-      </ol>
-      <p><a href="/news/">All news →</a></p>
     </section>
   </main>
 </BaseLayout>

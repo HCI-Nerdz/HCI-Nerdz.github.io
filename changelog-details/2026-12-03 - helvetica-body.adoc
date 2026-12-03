@@ -1,0 +1,4 @@
+= 2026-12-03 — Google Sans Flex on body text
+
+* Body text, navigation, headings, and principle names use Google Sans Flex, self-hosted. Asking for Helvetica on this Windows browser would have drawn Arial. TeX Gyre Heros was only a stand-in and is no longer the body face.
+* Buttons, button-styled controls, the hero tagline, the note under the hero, and the Nerdz line stay Source Sans 3.

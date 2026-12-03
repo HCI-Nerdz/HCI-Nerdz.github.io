@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleThumb from '../../components/ArticleThumb.astro';
+import EntrySearch from '../../components/EntrySearch.astro';
 import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('news', ({ data }) => !data.draft)).sort(
@@ -18,10 +20,14 @@ const posts = (await getCollection('news', ({ data }) => !data.draft)).sort(
       Org updates as HCI Nerdz takes shape. For essays on HCI and UX, see the
       <a href="/blog/">Blog</a>.
     </p>
-    <ol class="feed">
+    <div data-entry-region data-entry-url>
+      <EntrySearch id="news-filter" label="Filter" placeholder="News title or topic" />
+      <p class="entry-search-empty" data-entry-empty hidden>No news matches.</p>
+      <ol class="feed" data-entry-list>
       {
         posts.map((post) => (
-          <li>
+          <li data-entry data-search={`${post.data.title} ${post.data.description} ${post.data.tags.join(' ')}`}>
+            <ArticleThumb image={post.data.image} />
             <time datetime={post.data.pubDate.toISOString().slice(0, 10)}>
               {post.data.pubDate.toLocaleDateString('en-US', {
                 year: 'numeric',
@@ -37,6 +43,7 @@ const posts = (await getCollection('news', ({ data }) => !data.draft)).sort(
           </li>
         ))
       }
-    </ol>
+      </ol>
+    </div>
   </main>
 </BaseLayout>

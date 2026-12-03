@@ -1,13 +1,28 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DemoCard from '../../components/DemoCard.astro';
+import EntrySearch from '../../components/EntrySearch.astro';
 import {
   categoriesForIndex,
   demoCount,
   demoCountLabel,
   demoDate,
+  type Demo,
+  type DemoCategory,
   type DemoDateMode,
 } from '../../lib/demos';
+
+function demoSearch(demo: Demo, cat: DemoCategory) {
+  return [
+    demo.title,
+    demo.summary,
+    demo.id,
+    cat.title,
+    cat.description,
+    ...(demo.shots ?? []).flatMap((shot) => [shot.label, shot.id]),
+    ...(demo.related ?? []).map((link) => link.label),
+  ].join(' ');
+}
 
 const total = demoCount();
 const defaultMode: DemoDateMode = 'released';
@@ -30,7 +45,9 @@ const categories = categoriesForIndex(defaultMode);
       {total === 1 ? '1 demo live' : `${total} demos live`} so far.
     </p>
 
+    <div data-entry-region data-entry-url>
     <div class="demos-toolbar">
+      <EntrySearch id="demo-filter" label="Filter" placeholder="Demo name or topic" />
       <div
         class="date-mode"
         role="group"
@@ -58,16 +75,19 @@ const categories = categoriesForIndex(defaultMode);
         </button>
       </div>
     </div>
+    <p class="entry-search-empty" data-entry-empty hidden>No demos match.</p>
 
-    <div class="demo-accordions" data-demo-accordions>
+    <div class="demo-accordions" data-demo-accordions data-entry-list>
       {
         categories.map((cat) => {
           const n = cat.demos.length;
           return (
-            <details class="demo-accordion" id={cat.id} data-category-id={cat.id}>
+            <details class="demo-accordion" id={cat.id} data-category-id={cat.id} data-entry-group>
               <summary class="demo-accordion-summary">
                 <span class="demo-accordion-title">{cat.title}</span>
-                <span class="demo-accordion-count">{demoCountLabel(n)}</span>
+                <span class="demo-accordion-count" data-entry-count data-count-original={demoCountLabel(n)}>
+                  {demoCountLabel(n)}
+                </span>
               </summary>
               <div class="demo-accordion-body">
                 <p class="demo-accordion-desc">{cat.description}</p>
@@ -83,6 +103,8 @@ const categories = categoriesForIndex(defaultMode);
                           data-demo-id={demo.id}
                           data-released={demo.releasedAt}
                           data-modified={demo.modifiedAt}
+                          data-entry
+                          data-search={demoSearch(demo, cat)}
                           data-title={demo.title}
                         >
                           <DemoCard
@@ -101,6 +123,7 @@ const categories = categoriesForIndex(defaultMode);
           );
         })
       }
+    </div>
     </div>
   </main>
 </BaseLayout>
@@ -242,7 +265,7 @@ const categories = categoriesForIndex(defaultMode);
   }
 
   .date-mode-label {
-    font-family: var(--font-display);
+    font-family: var(--font-body);
     font-size: 0.85rem;
     font-weight: 600;
     color: var(--paper-muted);
@@ -297,7 +320,7 @@ const categories = categoriesForIndex(defaultMode);
     padding: 0.95rem 0;
     cursor: pointer;
     list-style: none;
-    font-family: var(--font-display);
+    font-family: var(--font-body);
   }
 
   .demo-accordion-summary::-webkit-details-marker {
@@ -365,6 +388,15 @@ const categories = categoriesForIndex(defaultMode);
     list-style: none;
     display: grid;
     gap: 0.9rem;
+  }
+
+  /* Thumbnail row: full card width, height does not grow with the column. */
+  .demo-timeline :global(.rl-frame),
+  .demo-timeline :global(.viz-stage) {
+    width: 100%;
+    height: 10rem;
+    max-height: 10rem;
+    aspect-ratio: auto;
   }
 
   .demo-timeline-item :global(.viz-card),

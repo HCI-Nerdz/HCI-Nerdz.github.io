@@ -13,9 +13,9 @@ export const I18N: Record<Lang, Record<string, string>> = {
     'nav.close': 'Close menu',
     'hero.tagline':
       'Human-Computer Interaction, User Interface, and User Experience think tank.',
-    'hero.note_prefix': 'Shell and CLI standards live at our sibling org,',
-    'hero.note_org': 'openshellorg.',
-    'principles.heading': 'What we care about',
+    'hero.note_prefix': 'Shell UI/UX and CLI standards live at',
+    'hero.note_org': 'openshellorg',
+    'principles.heading': 'Principles',
     'principles.intro':
       'We advocate for and invest in demonstrating discoverable surfaces that lower cognitive tax. Human-Computer Interaction (HCI) and User Interface/User Experience (UI/UX) design are foundational to how computers fit into our lives: software should respect our cognitive limits and attentional resources, lean on mental models people already have or teach better ones, and keep features and usage on the path of discoverability and least surprise.',
     'theme.switch_to_dark': 'Switch to dark mode',
@@ -35,9 +35,9 @@ export const I18N: Record<Lang, Record<string, string>> = {
     'nav.close': 'Cerrar menú',
     'hero.tagline':
       'Think tank de interacción persona-computadora, interfaz de usuario y experiencia de usuario.',
-    'hero.note_prefix': 'Las normas de Shell y CLI viven en nuestra organización hermana,',
-    'hero.note_org': 'openshellorg.',
-    'principles.heading': 'Lo que nos importa',
+    'hero.note_prefix': 'Los estándares de UI/UX de Shell y de CLI viven en',
+    'hero.note_org': 'openshellorg',
+    'principles.heading': 'Principios',
     'principles.intro':
       'Abogamos por — e invertimos en demostrar — superficies descubribles que bajan la carga cognitiva. La interacción persona-computadora (HCI) y el diseño de interfaz y experiencia de usuario (UI/UX) son la base de cómo encajan las computadoras en nuestras vidas: el software debería respetar nuestros límites cognitivos y atencionales, apoyarse en modelos mentales que ya existen o enseñar mejores, y mantener funciones y uso en el camino de la descubribilidad y la mínima sorpresa.',
     'theme.switch_to_dark': 'Cambiar a modo oscuro',
@@ -57,9 +57,9 @@ export const I18N: Record<Lang, Record<string, string>> = {
     'nav.close': 'Fermer le menu',
     'hero.tagline':
       'Think tank en interaction humain-ordinateur, interface utilisateur et expérience utilisateur.',
-    'hero.note_prefix': 'Les standards Shell et CLI vivent dans notre organisation sœur,',
-    'hero.note_org': 'openshellorg.',
-    'principles.heading': 'Ce qui nous tient à cœur',
+    'hero.note_prefix': 'Les standards d’UI/UX Shell et de CLI vivent chez',
+    'hero.note_org': 'openshellorg',
+    'principles.heading': 'Principes',
     'principles.intro':
       'Nous défendons et investissons dans la démonstration de surfaces découvrables qui réduisent la charge cognitive. L’interaction humain-ordinateur (HCI) et la conception d’interface et d’expérience utilisateur (UI/UX) sont fondamentales dans la façon dont les ordinateurs s’insèrent dans nos vies : les logiciels devraient respecter nos limites cognitives et attentionnelles, s’appuyer sur les modèles mentaux déjà présents ou en enseigner de meilleurs, et garder fonctions et usage sur la voie de la découvrabilité et de la moindre surprise.',
     'theme.switch_to_dark': 'Passer en mode sombre',

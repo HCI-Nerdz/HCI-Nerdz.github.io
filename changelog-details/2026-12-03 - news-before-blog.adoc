@@ -1,0 +1,4 @@
+= 2026-12-03 — News before blog
+
+* News sits above Blog in the header, the home page buttons, and the home page sections. Demos is last in each of those lists.
+* Docs and Philosophy stay between Blog and Demos.

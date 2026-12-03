@@ -1,0 +1,6 @@
+= 2026-12-03 — Principle cards
+
+* The six principles on the home page are cards, with an icon above the name.
+* The section heading is Principles.
+* Each icon is larger and sits on a rounded plate. The six plates use different colors already on the site, at 20% strength.
+* The sentence stays hidden until the card is opened. It appears under the row that holds the card, and only one sentence is open.

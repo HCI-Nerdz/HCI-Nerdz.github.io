@@ -1,0 +1,3 @@
+= 2026-12-03 — Homepage cards and scrolling glow
+
+The page background spots scroll with the document. Domains, News, Blog, and Demos keep their full-width tints, and the dividing line runs to the viewport edges. Each band carries two wide ovals in a pair of palette colors. They overlap and ease against each other, and the crossing mixes to a lighter third color. Reduced motion leaves one still oval. Domain, news, and blog items on the home page are sharp double-border cards. Demo cards keep their shape and preview sizing; their fill is an opaque surface so the band behind them does not show through.

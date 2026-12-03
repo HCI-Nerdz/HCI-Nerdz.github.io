@@ -5,6 +5,9 @@ import LangSwitcher from '../components/LangSwitcher.astro';
 import ThemeSwitcher from '../components/ThemeSwitcher.astro';
 import ThemedSvgBoot from '../components/ThemedSvgBoot.astro';
 import { I18N } from '../lib/i18n';
+import gsfLatin from '@fontsource-variable/google-sans-flex/files/google-sans-flex-latin-standard-normal.woff2?url';
+import sixtyfourLatin from '@fontsource-variable/sixtyfour-convergence/files/sixtyfour-convergence-latin-full-normal.woff2?url';
+import bricolageLatin from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2?url';
 
 interface Props {
   title?: string;
@@ -47,12 +50,9 @@ const {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title="HCI Nerdz News" href="/news/rss.xml" />
     <link rel="alternate" type="application/rss+xml" title="HCI Nerdz Blog" href="/blog/rss.xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Nabla:EDPT,EHLT@0..200,0..24&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" as="font" type="font/woff2" href={gsfLatin} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={sixtyfourLatin} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={bricolageLatin} crossorigin />
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"
@@ -68,17 +68,14 @@ const {
       </a>
       <nav class="site-nav" aria-label="Site">
         <div class="nav-inline">
+          <a class="nav-link" data-collapse="secondary" href="/news/" aria-current={active === 'news' ? 'page' : undefined}>
+            <span data-i18n="nav.news">News</span>
+          </a>
           <a class="nav-link" data-collapse="primary" href="/blog/" aria-current={active === 'blog' ? 'page' : undefined}>
             <span data-i18n="nav.blog">Blog</span>
           </a>
-          <a class="nav-link" data-collapse="primary" href="/demos/" aria-current={active === 'demos' ? 'page' : undefined}>
-            <span data-i18n="nav.demos">Demos</span>
-          </a>
           <a class="nav-link" data-collapse="primary" href="https://hci-nerdz.github.io/docs/">
             <span data-i18n="nav.docs">Docs</span>
-          </a>
-          <a class="nav-link" data-collapse="secondary" href="/news/" aria-current={active === 'news' ? 'page' : undefined}>
-            <span data-i18n="nav.news">News</span>
           </a>
           <a
             class="nav-link"
@@ -87,6 +84,9 @@ const {
             aria-current={active === 'philosophy' ? 'page' : undefined}
           >
             <span data-i18n="nav.philosophy">Philosophy</span>
+          </a>
+          <a class="nav-link" data-collapse="primary" href="/demos/" aria-current={active === 'demos' ? 'page' : undefined}>
+            <span data-i18n="nav.demos">Demos</span>
           </a>
         </div>
 
@@ -104,17 +104,14 @@ const {
           </button>
 
           <div class="nav-drawer" id="nav-drawer" hidden>
+            <a class="nav-link" data-collapse="secondary" href="/news/" aria-current={active === 'news' ? 'page' : undefined}>
+              <span data-i18n="nav.news">News</span>
+            </a>
             <a class="nav-link" data-collapse="primary" href="/blog/" aria-current={active === 'blog' ? 'page' : undefined}>
               <span data-i18n="nav.blog">Blog</span>
             </a>
-            <a class="nav-link" data-collapse="primary" href="/demos/" aria-current={active === 'demos' ? 'page' : undefined}>
-              <span data-i18n="nav.demos">Demos</span>
-            </a>
             <a class="nav-link" data-collapse="primary" href="https://hci-nerdz.github.io/docs/">
               <span data-i18n="nav.docs">Docs</span>
-            </a>
-            <a class="nav-link" data-collapse="secondary" href="/news/" aria-current={active === 'news' ? 'page' : undefined}>
-              <span data-i18n="nav.news">News</span>
             </a>
             <a
               class="nav-link"
@@ -123,6 +120,9 @@ const {
               aria-current={active === 'philosophy' ? 'page' : undefined}
             >
               <span data-i18n="nav.philosophy">Philosophy</span>
+            </a>
+            <a class="nav-link" data-collapse="primary" href="/demos/" aria-current={active === 'demos' ? 'page' : undefined}>
+              <span data-i18n="nav.demos">Demos</span>
             </a>
           </div>
         </div>
@@ -409,6 +409,9 @@ const {
           node.classList.add('link-out');
         });
       })();
+    </script>
+    <script>
+      import '../scripts/entry-search.ts';
     </script>
   </body>
 </html>

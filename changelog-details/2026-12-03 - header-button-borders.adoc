@@ -1,0 +1,3 @@
+= 2026-12-03 — Header button borders
+
+Language, theme, and menu buttons in the top bar use a clearer 1px hairline in light and dark.

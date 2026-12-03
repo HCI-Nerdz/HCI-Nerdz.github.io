@@ -1,0 +1,5 @@
+= 2026-12-03 — Homepage section bands
+
+Sections below Principles on the home page each carry a light full-width tint from the same hues as the principle cards. The hero and Principles are unchanged, and the demo previews stay visible through the wash.
+
+Each band also has two ovals, 136rem wide, centered just above the section line. They are about twice as tall as the first lamps, so a slow drift barely changes the section. The color is gone before the paint ends. Light mode keeps the same pair of hues at a lower strength than dark mode.

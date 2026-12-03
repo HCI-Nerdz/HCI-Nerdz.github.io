@@ -1,0 +1,7 @@
+= 2026-12-03 — Hero letters and section headings
+
+* The three hero letters use Sixtyfour Convergence, self-hosted. Bleed eases from its maximum to zero while opacity eases from zero to one, H then C then i. Horizontal element alignment keeps cycling. The eye slides up into the gap under the i’s dot. Reduced motion skips that loop and shows the letters and the eye at rest.
+* Homepage section headings use Bricolage Grotesque at its light weight and large optical size. Upper Lane Light was not embedded; the copies that turn up are personal-use freeware, not a web license.
+* Nerdz, the tagline, the note under the buttons, and buttons use Google Sans Flex. Body paragraphs stay on that face.
+* The hero note is “Shell UI/UX and CLI standards live at openshellorg.” The link still goes to https://opensh.org/.
+* Titles as orientation is off the blog index, the blog feed, and `/blog/titles-as-orientation/`. The prose is unchanged in changelog-details/history/2026-08-03-titles-as-orientation.md.

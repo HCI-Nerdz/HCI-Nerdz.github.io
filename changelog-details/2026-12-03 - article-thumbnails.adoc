@@ -1,0 +1,4 @@
+= 2026-12-03 — Article thumbnails
+
+* Each published essay and news item has a small picture for its list row. The picture is optional. When an entry has none, the lists use one shared placeholder.
+* The picture shows on `/blog/`, `/news/`, and the latest blog and news rows on the home page. It is not placed in the article body.
