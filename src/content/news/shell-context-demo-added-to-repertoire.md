@@ -1,17 +1,17 @@
 ---
-title: "Open Terminal layout desk added to the repertoire"
-description: "Interactive facsimile of Open Terminal layout modes and shell-context chrome — prompt desk, standalone, decoupled index, project manager, contained tiling zones, and session association."
+title: "Open Terminal layout desk: interactive mockups for shell-context chrome"
+description: "Explore six Open Terminal layout modes—from inline prompt tokens and project-grouped sessions to contained tiling zones—in a browser mockup."
 pubDate: 2026-08-28
 draft: false
 tags: ["terminals", "repertoire", "demos", "spatial-windowing"]
 image: ../../assets/article-thumbs/shell-context-demo-added-to-repertoire.svg
 ---
 
-Shell context and Open Terminal layout modes now have a live facsimile desk: pick a variant and walk through how the idea fits a real workflow — from prompt tokens while you type, to project-grouped sessions beside a DevCentr grid, to contained tiling zones you can spawn and delete.
+Shell context and the Open Terminal layout modes now have an interactive browser mockup. You can switch between six variants—prompt desk, standalone, decoupled index, project manager, contained tiling zones, and session association—to see how each behaves in a realistic workflow, from inline prompt tokens as you type to tiling zones you can spawn and close on the fly.
 
-These pages are **desk mocks**. Real multi-window host behavior stays in open-terminal / dew.
+These pages are **interactive mockups** for exploring the UI; real multi-window host behavior lives in `open-terminal` and `dew`.
 
-- **Demo** — [Open Terminal layout desk](https://hci-nerdz.github.io/shell-context-demo/)
-- **Demos index** — [/demos/](/demos/) (Spatial windowing)
-- **OpenShellOrg** — [open-terminal host](https://opensh.org/docs/shell-architecture/open-terminal-host.html) · [layout demos](https://opensh.org/docs/shell-architecture/layout-demos.html)
-- **Repo** — [HCI-Nerdz/shell-context-demo](https://github.com/HCI-Nerdz/shell-context-demo)
+- **Demo:** [Open Terminal layout desk](https://hci-nerdz.github.io/shell-context-demo/)
+- **Demos index:** [/demos/](/demos/) (under Spatial windowing)
+- **OpenShellOrg:** [open-terminal host](https://opensh.org/docs/shell-architecture/open-terminal-host.html) · [layout demos](https://opensh.org/docs/shell-architecture/layout-demos.html)
+- **Repository:** [HCI-Nerdz/shell-context-demo](https://github.com/HCI-Nerdz/shell-context-demo)

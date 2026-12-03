@@ -1,25 +1,23 @@
 ---
-title: "Instruction flows added to the repertoire"
-description: "Menu-style install guides join the catalog — essay, interactive demo, Antora extension, and docs topic."
+title: "Instruction flows: interactive branching install guides"
+description: "A menu-driven pattern for install and setup guides that expands only the path you pick, shipped with an essay, demo, docs, and Antora extension."
 pubDate: 2026-08-02
 image: ../../assets/article-thumbs/instruction-flows-join-repertoire.svg
 ---
 
-**Instruction flows** join the published repertoire: a pattern for choose-your-own-adventure install and setup guides that behave like old CLI menu games — one decision at a time, then only the steps that follow.
+We've published **instruction flows**, a pattern for branching install and setup guides that work a bit like classic menu-driven CLI prompts: pick one option at a time, and see only the steps that apply to your choice.
 
-## What shipped
+## What's live
 
-- An [essay](/blog/navigating-by-content/) on navigating by the content itself
-- An [interactive demo](/demos/instruction-flow/) with nested continuations, rewind, and shareable URL state
-- A docs topic with a live `[instructionflow]` block on the [Antora hub](https://hci-nerdz.github.io/docs/hci-nerdz/instruction-flows/)
-- Wiring for [`@antora-supplemental/instruction-flow`](https://github.com/antora-supplemental/asciidoc-interactive) so the Antora sample is real generator output, not a mock
+- An [essay](/blog/navigating-by-content/) on letting the content itself drive navigation
+- An [interactive demo](/demos/instruction-flow/) supporting nested steps, backtracking, and shareable URL state
+- A docs page featuring a live `[instructionflow]` block on the [Antora hub](https://hci-nerdz.github.io/docs/hci-nerdz/instruction-flows/)
+- Integration with [`@antora-supplemental/instruction-flow`](https://github.com/antora-supplemental/asciidoc-interactive), so the docs example renders real extension output
 
-## Why it belongs here
+## Why we built it
 
-Multi-platform install docs usually dump every OS and package manager at once, or exile long branches (Docker, CI) to tangent pages. Both force readers to hold the real decision tree in working memory. Instruction flows treat that tree as the product surface: buttons for orthogonal choices, continuations under the chosen path, kitchen-sink expand only when you ask for it.
+Multi-platform install docs usually go wrong in one of two ways: they dump every OS and package manager onto one huge scrolling page, or they punt branches like Docker and CI off to separate pages. Either way, you end up mentally filtering out half the instructions just to get started. Instruction flows surface the decision tree directly as buttons for each choice, expanding the matching steps inline while keeping a full "show everything" view one click away if you want it.
 
-That sits with progressive disclosure and product representation — capability should show up as a clear path, not as a wall of conditionals or a footnote link.
+## What's still ahead
 
-## What is not done yet
-
-A portable HCI-Nerdz **core** (shared IR + headless controller) is still ahead of us. Today the site demo and the Antora package each carry their own runtime. The Antora adapter stays at [antora-supplemental](https://github.com/antora-supplemental/asciidoc-interactive); the pattern and demos live here.
+Right now the site demo and the Antora package each maintain their own runtime. Next up is extracting a shared core (data model plus headless controller) that both can use, while keeping the Antora adapter over at [antora-supplemental](https://github.com/antora-supplemental/asciidoc-interactive).

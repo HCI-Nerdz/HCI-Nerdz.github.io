@@ -1,26 +1,24 @@
 ---
 title: "Hello, HCI Nerdz"
-description: "The org is live — discoverable surfaces, lower cognitive tax, and a clean split from shell/CLI work."
+description: "Launching HCI Nerdz: a dedicated home for graphical interface research, interactive demos, and desktop UX work alongside OpenShellOrg."
 pubDate: 2026-08-01
 image: ../../assets/article-thumbs/hello-hci-nerdz.svg
 ---
 
-HCI Nerdz is the home for **human–computer interaction** work that is graphical, spatial, and product-facing — UI chrome, discoverability, theme integrity, dialogs, desktop metaphors, and what an interface teaches about capability.
+HCI Nerdz is live. It's the dedicated home for our **human-computer interaction** work on graphical and spatial interfaces: desktop chrome, discoverability, theming, dialogs, and how software communicates what it can actually do.
 
-## Why this org exists
+## Why start a separate org
 
-Software keeps spending human attention. Interfaces hide capability behind power-user syntax. Settings GUIs drift from the files they claim to represent. Previews fight the host theme. Filters advertise a shorter story than the search engine already knows.
+Too much everyday software wastes people's time and attention. Interfaces bury capabilities behind undocumented syntax, settings screens drift out of sync with the config files underneath, embedded previews ignore your system theme, and search UIs hide filters the backend already supports.
 
-Those are not polish nits. They are **product representation** bugs: the surface lies about what counts, what succeeded, and what the system can do.
+Those problems run deeper than visual polish. When an interface hides or misrepresents what the underlying software can do, users end up fighting the tool instead of doing their work.
 
-## Sibling to OpenShellOrg
+## How it pairs with OpenShellOrg
 
-Shells and CLIs already have a home: [openshellorg](https://github.com/openshellorg). That org owns SOS, structured pipelines, progressive CLI help, and entrypoint clarity.
+Terminal and CLI design already live at [openshellorg](https://github.com/openshellorg), which focuses on structured pipelines, progressive CLI help, and shell architecture.
 
-HCI Nerdz owns the other half of that fight — how humans *see and manipulate* systems.
+HCI Nerdz focuses on the visual and interactive side: how people see, navigate, and manipulate graphical software.
 
-## What ships next
+## What's next
 
-Docs on [Antora + Valentus](https://hci-nerdz.github.io/docs/), this Astro site, and a migration path for UI-heavy repos currently parked under personal and sibling orgs.
-
-Welcome. Keep your cognitive budget.
+We're rolling out docs on [Antora + Valentus](https://hci-nerdz.github.io/docs/), expanding this Astro site with interactive demos, and moving UI-focused repos over from personal and sibling orgs.

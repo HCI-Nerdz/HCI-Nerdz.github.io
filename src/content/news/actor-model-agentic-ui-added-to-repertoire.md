@@ -1,25 +1,23 @@
 ---
-title: "Actor-model agentic UI added to the repertoire"
-description: "Persisted node graph for agent harnesses — typed actors, spawn-on-drift, disk addresses, task grid view — with essay, docs, demo, and DevCentr ACTOR_AGENTIC_UI variables."
+title: "Actor-model agentic UI: persisting agent work as a node graph"
+description: "An actor-inspired graph model for agent harnesses, with typed nodes on disk, automatic branching on topic drift, and a live interactive demo."
 pubDate: 2026-08-28
 draft: false
 tags: ["ai-assistants", "repertoire", "demos", "docs", "actor-model", "agentic-ui"]
 image: ../../assets/article-thumbs/actor-model-agentic-ui-added-to-repertoire.svg
 ---
 
-In my brainstorms about how agent harnesses should work, I noticed how similar agentic work is to the Actor model of computing, and so I borrowed lessons and ideas from it. Actor model involves individual compute nodes called Actors, similar to how people work in real life, where one person has their own stuff and works on their own stuff, then sends a message about the stuff or a copy of the stuff to someone else. In order to apply this idea in an agentic environment, we have to think of each agent as an actor that performs its own thinking and can let other actors see what it's thinking. We create a **graph** of nodes on disk.
+In my brainstorms about how agent harnesses should work, I noticed how closely agentic work resembles the Actor model of computing, so I borrowed ideas straight from it. In the Actor model, individual compute nodes (actors) own their own state, do their own work, and send messages or copies of data to other actors—much like people collaborating in real life. Applying that to AI agents means treating each agent as an actor that does its own thinking and exposes what it needs to peers, backed by a **graph** of nodes persisted on disk.
 
-Each agent is a node in that graph, and each takes on a type (`discussion`, `task`, `coordinator`, …). The harness keeps track by having the main agent — the coordinator — spawn the others when work forks, instead of keeping all of the activity in the same chat log.
+Each agent is a node in that graph with an explicit type (`discussion`, `task`, `coordinator`, and so on). When work branches, the main coordinator spawns child nodes instead of stuffing every parallel thread back into a single scrolling chat log.
 
-When a chat drifts off its job — say a merge thread wanders into CLA policy — that tangent shouldn't stay in the same transcript. It becomes a child node on disk. Parent and child write down each other's address (memory address in RAM or file path on disk) before the child begins to work. Coworkers (two agents spawned by the same manager) can read a mailbox summary without loading the whole transcript.
+When a conversation drifts off its original job—say a merge thread wanders into CLA policy—that tangent gets spun off into its own child node on disk. Parent and child record each other's address (in memory or on disk) before the child starts running. Sibling agents spawned by the same coordinator can read a compact mailbox summary instead of loading each other's full transcripts.
 
-Parallel repo jobs still show up as a task grid: status light, short summary, click into a fork. That's a view over the graph, not a different model. Discussion nodes may never appear in the grid and still matter — that's where coordination happened, or where a tangent got its own room instead of noise.
+Parallel repo jobs still render as a task grid with status lights, short summaries, and click-through views into each branch. That grid is simply one view over the underlying graph. Discussion nodes might never show up in the task grid and still matter, because they keep coordination and side tangents organized instead of turning the main feed into noise.
 
-This replaces the older project-inbox framing (grid only). Essay, docs, desk demo, and the DevCentr harness variables are linked below.
+This supersedes the earlier grid-only *project inbox* framing (links to the old topic redirect here). You can read the essay, docs, interactive demo, and DevCentr harness variables below:
 
-- **Essay** — [Persisting agent work as a node graph](/blog/persisting-agent-work-as-a-node-graph/)
-- **Docs** — [Actor-model agentic UI](https://hci-nerdz.github.io/docs/hci-nerdz/actor-model-agentic-ui/)
-- **Demo** — [Actor-model agentic UI desk](/demos/actor-model-agentic-ui/)
-- **Harness** — [DevCentr — Actor-model agentic UI](https://docs.devcentr.org/agent-rules/actor-model-agentic-ui.html)
-
-Prior name *project inbox* — task grid only — redirects to this topic.
+- **Essay:** [Persisting agent work as a node graph](/blog/persisting-agent-work-as-a-node-graph/)
+- **Docs:** [Actor-model agentic UI](https://hci-nerdz.github.io/docs/hci-nerdz/actor-model-agentic-ui/)
+- **Demo:** [Actor-model agentic UI desk](/demos/actor-model-agentic-ui/)
+- **Harness:** [DevCentr — Actor-model agentic UI](https://docs.devcentr.org/agent-rules/actor-model-agentic-ui.html)

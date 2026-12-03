@@ -1,16 +1,16 @@
 ---
-title: "Context-bound settings added to the repertoire"
-description: "Settings as a dependent process: a pane that follows activity state and shows only applicable controls — with essay, docs, mockups, and an interactive desk."
+title: "Context-bound settings: keeping configuration next to the work"
+description: "A settings pane that follows your active selection and shows only the controls that apply right now, with an essay, docs, and interactive demo."
 pubDate: 2026-08-10
 draft: false
 tags: ["settings", "repertoire", "demos", "docs"]
 image: ../../assets/article-thumbs/context-bound-settings-added-to-repertoire.svg
 ---
 
-Context-bound settings entered the repertoire: configuration as a **dependent process** beside the activity UI, not a storage room across town.
+We've published the write-up and interactive demo for **context-bound settings**, a pattern that treats configuration as a live companion pane tied to whatever you're currently working on rather than a separate destination buried behind a gear icon.
 
-When the main surface is on a selected user, the settings pane shows user controls. When it moves to editing a group, the same pane rebinds. The global catalog stays; the default altitude changes.
+Select a user on the main screen, and the settings pane shows controls for that user. Switch to editing a group, and the same pane updates automatically to show group controls. The full global settings catalog stays available when you want it, while everyday adjustments happen right beside the thing they affect.
 
-- **Essay** — [Making settings follow the activity](/blog/making-settings-follow-the-activity/)
-- **Docs** — [Context-bound settings](https://hci-nerdz.github.io/docs/hci-nerdz/context-bound-settings/)
-- **Demo** — [Context-bound settings desk](/demos/context-bound-settings/)
+- **Essay:** [Making settings follow the activity](/blog/making-settings-follow-the-activity/)
+- **Docs:** [Context-bound settings](https://hci-nerdz.github.io/docs/hci-nerdz/context-bound-settings/)
+- **Demo:** [Context-bound settings desk](/demos/context-bound-settings/)
