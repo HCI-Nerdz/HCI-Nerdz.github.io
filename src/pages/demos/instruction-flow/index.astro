@@ -3,8 +3,8 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title="Instruction flow · HCI Nerdz"
-  description="Interactive demo: menu-style instruction flows that reveal steps after each decision instead of dumping every platform variant."
+  title="Kept decisions · HCI Nerdz"
+  description="The next question appears under the one you just answered. Earlier answers stay on the page, and you can change them."
   active="demos"
 >
   <main class="shell page flow-page">
@@ -12,12 +12,13 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
       <a class="back" href="/demos/">← Demos</a>
     </p>
     <header class="flow-intro">
-      <p class="eyebrow">Demo · Attention & progressive disclosure</p>
-      <h1>Instruction flow</h1>
+      <p class="eyebrow">Demo · One question, then the next</p>
+      <h1>Kept decisions</h1>
       <p class="lede">
-        Install guides usually explode into every OS and package manager at once, or splinter into
-        tangent pages. This flow works like an old CLI menu: one decision at a time, then only the
-        steps that follow — with room to rewind and share the path.
+        An install guide usually prints every operating system at once, or it sends you to a new
+        page and throws the last answer away. Here the next question is added under the one you
+        just answered. The earlier question stays. Pick a different answer and the tail of the page
+        changes with it.
       </p>
       <p class="related-links">
         <a href="/blog/navigating-by-content/">Essay</a>
@@ -28,10 +29,12 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
       </p>
     </header>
 
-    <section class="flow-shell" id="flow-shell" aria-label="Instruction flow demo">
+    <div class="demo-band">
+    <section class="flow-shell" id="flow-shell" aria-label="Kept decisions, one under the next">
       <div class="flow-toolbar" role="toolbar" aria-label="Flow controls">
         <button type="button" id="btn-back" hidden>Back</button>
         <button type="button" id="btn-reset">Start over</button>
+        <button type="button" id="btn-suggest">Show a suggested path</button>
         <button type="button" id="btn-expand">Expand all (print mode)</button>
       </div>
       <p class="flow-crumb" id="flow-crumb" aria-live="polite" aria-atomic="true">
@@ -42,7 +45,27 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
       </ol>
     </section>
 
-    <aside class="lesson">
+    <section class="spatial" aria-label="Decisions in a row">
+      <h2>Beside the last answer</h2>
+      <p>The same three questions, placed to the right instead of underneath. A step you have not confirmed yet is faded.</p>
+      <div id="row-demo"></div>
+    </section>
+
+    <section class="spatial" aria-label="Decisions on a map">
+      <h2>On a map</h2>
+      <p>Each square is a place. Opening one puts that place’s questions in front of the map. Closing it leaves the square where it was.</p>
+      <div id="map-demo"></div>
+    </section>
+
+    <section class="spatial" aria-label="Decisions in a shallow space">
+      <h2>Tipped back</h2>
+      <p>The squares sit on a shallow floor. The one you open comes forward with its questions.</p>
+      <canvas id="space-demo" width="720" height="280"></canvas>
+      <div id="space-questions"></div>
+    </section>
+    </div>
+
+    <aside class="lesson is-included">
       <h2>What you are seeing</h2>
       <ul>
         <li>
@@ -58,15 +81,23 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
           a teammate can open the same tailored guide.
         </li>
         <li>
-          <strong>Kitchen sink on demand</strong> — expand mode shows every branch for printing or
-          scraping; the default view respects cognitive load.
+          <strong>A suggested path can sit there faded.</strong> Confirm a step and the next suggested
+          step comes forward. Change an earlier answer and the suggestion below it goes away.
+        </li>
+        <li>
+          <strong>The same questions can sit in a row, on a map, or on a shallow floor.</strong>
+          Opening a square puts its questions in front of that layout. It does not navigate away.
+        </li>
+        <li>
+          <strong>Every branch, when you ask for it.</strong> Expand shows each option’s continuation
+          so the page can be printed. The usual view shows the path you picked.
         </li>
       </ul>
     </aside>
   </main>
 </BaseLayout>
 
-<style>
+<style is:global>
   .flow-page {
     max-width: 48rem;
   }
@@ -80,8 +111,6 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     font-family: var(--font-display);
     font-size: 0.85rem;
     font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     color: var(--honesty);
   }
 
@@ -98,10 +127,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     padding: 1.25rem 1.35rem 1.5rem;
     border: 1px solid var(--line);
     border-radius: 0.5rem;
-    background:
-      linear-gradient(155deg, rgba(232, 165, 75, 0.1), transparent 42%),
-      rgba(255, 255, 255, 0.02);
-    animation: rise 0.7s ease both;
+    background: rgba(255, 255, 255, 0.45);
   }
 
   .flow-toolbar {
@@ -120,11 +146,9 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     font-family: var(--font-display);
     font-weight: 700;
     cursor: pointer;
-    transition: transform 0.2s ease, color 0.2s ease, background 0.2s ease;
   }
 
   .flow-toolbar button:hover {
-    transform: translateY(-1px);
     color: var(--focus);
   }
 
@@ -156,7 +180,6 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     counter-increment: flow;
     padding: 0.85rem 0 0;
     border-top: 1px solid var(--line);
-    animation: rise 0.45s ease both;
   }
 
   .flow-steps > li:first-child {
@@ -230,13 +253,10 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     font-family: var(--font-display);
     font-weight: 700;
     cursor: pointer;
-    transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
   }
 
   .choice:hover {
-    transform: translateY(-1px);
     border-color: var(--honesty);
-    color: var(--focus);
   }
 
   .choice.is-selected {
@@ -312,12 +332,94 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     opacity: 0.7;
   }
 
+  .decision.is-unconfirmed {
+    opacity: 0.4;
+  }
+
+  .spatial {
+    margin-top: 1.75rem;
+  }
+
+  .spatial h2 {
+    margin: 0 0 0.35rem;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+  }
+
+  .spatial > p {
+    margin: 0 0 0.75rem;
+    color: var(--paper-muted);
+  }
+
+  .row-steps,
+  .map-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+
+  .row-step,
+  .map-cell {
+    min-width: 11rem;
+    padding: 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 0.35rem;
+    background: rgba(255, 255, 255, 0.55);
+    color: var(--paper);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .map-cell.is-selected {
+    border-color: #0f7a73;
+  }
+
+  .row-step.is-faded,
+  .map-cell.is-faded {
+    opacity: 0.4;
+  }
+
+  .row-step h3,
+  .map-cell h3,
+  .space-q h3 {
+    margin: 0 0 0.5rem;
+    font-size: 0.95rem;
+  }
+
+  .map-panel,
+  #space-questions {
+    margin-top: 0.75rem;
+  }
+
+  .space-q {
+    max-width: 22rem;
+    padding: 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 0.35rem;
+    background: rgba(255, 255, 255, 0.7);
+  }
+
+  #space-demo {
+    display: block;
+    width: min(100%, 720px);
+    height: auto;
+    background: #c5d0dc;
+    border-radius: 0.35rem;
+  }
+
+  :global(html[data-theme='dark']) .flow-shell,
+  :global(html[data-theme='dark']) .row-step,
+  :global(html[data-theme='dark']) .map-cell,
+  :global(html[data-theme='dark']) .space-q {
+    background: rgba(0, 0, 0, 0.28);
+  }
+
   .lesson {
     margin-top: 2.5rem;
     padding-top: 1.5rem;
     border-top: 1px solid var(--line);
-    animation: rise 0.8s ease both;
-    animation-delay: 0.12s;
   }
 
   .lesson h2 {
@@ -482,15 +584,22 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     /** param -> choice id */
     picks: Record<string, string>;
     expanded: boolean;
+    suggest: boolean;
+    /** How many leading picks the reader has confirmed. Later ones stay faded. */
+    confirmedThrough: number;
   }
 
-  const state: State = { picks: {}, expanded: false };
+  const suggestion: Record<string, string> = { os: 'linux', method: 'cli', pm: 'pnpm' };
+  const pickOrder = ['os', 'method', 'pm'];
+
+  const state: State = { picks: {}, expanded: false, suggest: false, confirmedThrough: 0 };
 
   const stepsEl = document.getElementById('flow-steps')!;
   const crumbEl = document.getElementById('flow-crumb')!;
   const backBtn = document.getElementById('btn-back') as HTMLButtonElement;
   const resetBtn = document.getElementById('btn-reset') as HTMLButtonElement;
   const expandBtn = document.getElementById('btn-expand') as HTMLButtonElement;
+  const suggestBtn = document.getElementById('btn-suggest') as HTMLButtonElement;
   const shell = document.getElementById('flow-shell')!;
 
   function escapeHtml(value: string) {
@@ -564,8 +673,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     const choices = node.choices
       .map((c) => {
         const isSel = selected === c.id;
-        const disabled = Boolean(selected) && !state.expanded && !isSel;
-        return `<button type="button" class="choice${isSel ? ' is-selected' : ''}" data-param="${escapeHtml(node.param)}" data-choice="${escapeHtml(c.id)}"${c.hint ? ` title="${escapeHtml(c.hint)}"` : ''}${disabled ? ' disabled' : ''}>${escapeHtml(c.label)}</button>`;
+        return `<button type="button" class="choice${isSel ? ' is-selected' : ''}" data-param="${escapeHtml(node.param)}" data-choice="${escapeHtml(c.id)}"${c.hint ? ` title="${escapeHtml(c.hint)}"` : ''}>${escapeHtml(c.label)}</button>`;
       })
       .join('');
 
@@ -590,8 +698,9 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
       }
     }
 
+    const faded = state.suggest && depth === state.confirmedThrough + 1;
     return `
-      <div class="decision" data-node="${escapeHtml(node.id)}">
+      <div class="decision${faded ? ' is-unconfirmed' : ''}" data-node="${escapeHtml(node.id)}">
         <h2>${escapeHtml(node.title)}</h2>
         <p>${escapeHtml(node.blurb)}</p>
         <div class="prompt-line">
@@ -628,28 +737,58 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 
   stepsEl.addEventListener('click', (event) => {
     const btn = (event.target as HTMLElement).closest<HTMLButtonElement>('.choice');
-    if (!btn || btn.disabled) return;
+    if (!btn) return;
     const param = btn.dataset.param!;
     const choice = btn.dataset.choice!;
-    // Choosing at a level clears deeper picks
-    const order = ['os', 'method', 'pm'];
-    const idx = order.indexOf(param);
-    for (const key of order.slice(idx + 1)) delete state.picks[key];
+    const idx = pickOrder.indexOf(param);
+    for (const key of pickOrder.slice(idx + 1)) delete state.picks[key];
     state.picks[param] = choice;
+    state.confirmedThrough = idx + 1;
     state.expanded = false;
+    if (state.suggest && choice === suggestion[param]) {
+      for (const key of pickOrder.slice(idx + 1)) state.picks[key] = suggestion[key];
+    } else {
+      state.suggest = false;
+      suggestBtn.textContent = 'Show a suggested path';
+    }
     render();
   });
 
   backBtn.addEventListener('click', () => {
-    const stack = pickStack();
-    const last = stack[stack.length - 1];
-    if (last) delete state.picks[last];
+    if (state.confirmedThrough <= 0) {
+      if (!state.suggest) state.picks = {};
+      render();
+      return;
+    }
+    state.confirmedThrough -= 1;
+    for (const key of pickOrder.slice(state.confirmedThrough)) {
+      if (state.suggest) state.picks[key] = suggestion[key];
+      else delete state.picks[key];
+    }
     render();
   });
 
   resetBtn.addEventListener('click', () => {
     state.picks = {};
     state.expanded = false;
+    state.suggest = false;
+    state.confirmedThrough = 0;
+    suggestBtn.textContent = 'Show a suggested path';
+    render();
+  });
+
+  suggestBtn.addEventListener('click', () => {
+    state.suggest = !state.suggest;
+    state.expanded = false;
+    if (state.suggest) {
+      state.picks = { ...suggestion };
+      state.confirmedThrough = 0;
+      suggestBtn.textContent = 'Clear the suggestion';
+    } else {
+      state.picks = {};
+      state.confirmedThrough = 0;
+      suggestBtn.textContent = 'Show a suggested path';
+    }
     render();
   });
 
@@ -659,5 +798,176 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
   });
 
   readUrl();
+  state.confirmedThrough = pickStack().length;
+
+  const rowEl = document.getElementById('row-demo')!;
+  const mapEl = document.getElementById('map-demo')!;
+  const canvas = document.getElementById('space-demo') as HTMLCanvasElement;
+  const spaceQ = document.getElementById('space-questions')!;
+
+  const rowSteps = [
+    { q: 'Which OS?', options: ['Windows', 'macOS', 'Linux'], suggested: 'Linux' },
+    { q: 'How will you install?', options: ['Command line', 'Graphical'], suggested: 'Command line' },
+    { q: 'Which package manager?', options: ['npm', 'pnpm'], suggested: 'pnpm' },
+  ];
+  const rowState: { picks: (string | null)[]; confirmed: number; on: boolean } = {
+    picks: ['Linux', 'Command line', 'pnpm'],
+    confirmed: 0,
+    on: true,
+  };
+
+  function renderRow() {
+    rowEl.innerHTML = `<div class="row-steps">${rowSteps
+      .map((step, i) => {
+        if (!rowState.on && i > rowState.confirmed) return '';
+        const faded = rowState.on && i > rowState.confirmed;
+        const buttons = step.options
+          .map((opt) => {
+            const sel = rowState.picks[i] === opt ? ' is-selected' : '';
+            return `<button type="button" class="choice${sel}" data-row="${i}" data-opt="${escapeHtml(opt)}">${escapeHtml(opt)}</button>`;
+          })
+          .join('');
+        return `<div class="row-step${faded ? ' is-faded' : ''}"><h3>${escapeHtml(step.q)}</h3><div class="choices">${buttons}</div></div>`;
+      })
+      .join('')}</div>`;
+  }
+
+  rowEl.addEventListener('click', (event) => {
+    const btn = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-row]');
+    if (!btn) return;
+    const i = Number(btn.dataset.row);
+    const opt = btn.dataset.opt!;
+    rowState.picks[i] = opt;
+    rowState.confirmed = i + 1;
+    if (rowState.on && opt === rowSteps[i].suggested) {
+      for (let j = i + 1; j < rowSteps.length; j++) rowState.picks[j] = rowSteps[j].suggested;
+    } else {
+      rowState.on = false;
+      for (let j = i + 1; j < rowSteps.length; j++) rowState.picks[j] = null;
+    }
+    renderRow();
+  });
+
+  const places = [
+    { id: 'install', title: 'Install', q: 'Which OS?', options: ['Windows', 'macOS', 'Linux'] },
+    { id: 'configure', title: 'Configure', q: 'What next?', options: ['Playbook', 'UI bundle'] },
+    { id: 'verify', title: 'Verify', q: 'Where?', options: ['Local preview', 'CI'] },
+  ];
+  let openPlace: string | null = null;
+  const placePicks: Record<string, string> = {};
+  const spacePicks: Record<string, string> = {};
+  const cardBoxes: { x: number; y: number; w: number; h: number }[] = [];
+  let openCard = -1;
+
+  function renderMap() {
+    const cells = places
+      .map((p) => {
+        const label = placePicks[p.id] ? escapeHtml(placePicks[p.id]) : 'Open';
+        const on = openPlace === p.id ? ' is-selected' : '';
+        return `<button type="button" class="map-cell${on}" data-place="${p.id}"><h3>${escapeHtml(p.title)}</h3><span>${label}</span></button>`;
+      })
+      .join('');
+    let panel = '';
+    if (openPlace) {
+      const p = places.find((x) => x.id === openPlace)!;
+      const buttons = p.options
+        .map((opt) => {
+          const sel = placePicks[p.id] === opt ? ' is-selected' : '';
+          return `<button type="button" class="choice${sel}" data-place-opt="${escapeHtml(opt)}">${escapeHtml(opt)}</button>`;
+        })
+        .join('');
+      panel = `<div class="map-panel space-q"><h3>${escapeHtml(p.q)}</h3><div class="choices">${buttons}</div></div>`;
+    }
+    mapEl.innerHTML = `<div class="map-grid">${cells}</div>${panel}`;
+  }
+
+  mapEl.addEventListener('click', (event) => {
+    const optBtn = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-place-opt]');
+    if (optBtn && openPlace) {
+      placePicks[openPlace] = optBtn.dataset.placeOpt!;
+      renderMap();
+      return;
+    }
+    const cell = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-place]');
+    if (!cell) return;
+    const id = cell.dataset.place!;
+    openPlace = openPlace === id ? null : id;
+    renderMap();
+  });
+
+  function drawSpace() {
+    const dpr = window.devicePixelRatio || 1;
+    const w = canvas.clientWidth || 720;
+    const h = 280;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const dark = document.documentElement.dataset.theme === 'dark';
+    ctx.fillStyle = dark ? '#121a24' : '#c5d0dc';
+    ctx.fillRect(0, 0, w, h);
+    cardBoxes.length = 0;
+    places.forEach((place, i) => {
+      const open = i === openCard;
+      const cw = Math.min(168, (w - 80) / 3 - 12);
+      const ch = open ? 156 : 112;
+      const x = 36 + i * ((w - 72) / 3);
+      const y = open ? 28 : 84;
+      const inset = open ? 6 : 20;
+      ctx.beginPath();
+      ctx.moveTo(x + inset, y);
+      ctx.lineTo(x + cw - inset, y);
+      ctx.lineTo(x + cw, y + ch);
+      ctx.lineTo(x, y + ch);
+      ctx.closePath();
+      ctx.fillStyle = open ? '#0f7a73' : dark ? '#243044' : '#f7f4ee';
+      ctx.fill();
+      ctx.strokeStyle = dark ? '#d7e0ea' : '#1c2430';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.fillStyle = open || dark ? '#f7f4ee' : '#1c2430';
+      ctx.font = '600 15px "Source Serif 4", Georgia, serif';
+      ctx.fillText(place.title, x + 18, y + ch * 0.55);
+      cardBoxes.push({ x, y, w: cw, h: ch });
+    });
+  }
+
+  function renderSpaceQ() {
+    if (openCard < 0) {
+      spaceQ.innerHTML = '';
+      return;
+    }
+    const p = places[openCard];
+    const buttons = p.options
+      .map((opt) => {
+        const sel = spacePicks[p.id] === opt ? ' is-selected' : '';
+        return `<button type="button" class="choice${sel}" data-space-opt="${escapeHtml(opt)}">${escapeHtml(opt)}</button>`;
+      })
+      .join('');
+    spaceQ.innerHTML = `<div class="space-q"><h3>${escapeHtml(p.title)} — ${escapeHtml(p.q)}</h3><div class="choices">${buttons}</div></div>`;
+  }
+
+  canvas.addEventListener('click', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    const hit = cardBoxes.findIndex((b) => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h);
+    openCard = hit === openCard ? -1 : hit;
+    drawSpace();
+    renderSpaceQ();
+  });
+
+  spaceQ.addEventListener('click', (event) => {
+    const btn = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-space-opt]');
+    if (!btn || openCard < 0) return;
+    spacePicks[places[openCard].id] = btn.dataset.spaceOpt!;
+    renderSpaceQ();
+  });
+
   render();
+  renderRow();
+  renderMap();
+  drawSpace();
+  window.addEventListener('resize', drawSpace);
 </script>

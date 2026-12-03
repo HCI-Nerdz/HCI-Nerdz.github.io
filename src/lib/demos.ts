@@ -154,16 +154,16 @@ export const demoCategories: DemoCategory[] = [
       },
       {
         id: "instruction-flow",
-        title: "Instruction flow",
-        summary: "Menu-style install guides: choose a path, see only the next clear steps, rewind and share the URL. Continuations nest under decisions instead of dumping every platform variant at once.",
+        title: "Kept decisions",
+        summary: "The next question is added under the one you just answered. Earlier answers stay on the page, and a different choice replaces the tail.",
         viz: "flow",
         href: "/demos/instruction-flow/",
         releasedAt: "2026-08-02",
-        modifiedAt: "2026-08-18",
+        modifiedAt: "2026-12-02",
         shots: [
           {
             id: "instruction-flow",
-            label: "Instruction flow",
+            label: "Kept decisions",
             href: "/demos/instruction-flow/",
           },
         ],

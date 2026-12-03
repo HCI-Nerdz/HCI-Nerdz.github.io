@@ -1,0 +1,6 @@
+= 2026-12-02 — Demo band and kept decisions
+
+* Demo pages that contain a live surface now put that surface in a band that runs to the edges of the screen. The band is a cool gray in the light theme and a dark blue-gray in the dark theme, with a Demo mark at the top. The essay above it stays in the site column.
+* Lists titled “What you are seeing” put a check in front of each point.
+* The demo at `/demos/instruction-flow/` is titled Kept decisions. Other answers stay clickable after you pick one, so the tail of the page can change. A suggested path can be filled in and faded until each step is confirmed. The same questions also sit in a row, on a map of squares, and on a shallow floor drawn on a canvas.
+* The docs topic uses the same title. The AsciiDoc block name and the demo URL are unchanged.

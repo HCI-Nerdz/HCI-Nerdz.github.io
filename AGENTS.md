@@ -25,7 +25,7 @@ Philosophy: [/blog/titles-as-orientation/](/blog/titles-as-orientation/) · http
 
 - Scoped UX architecture: many small tools under one roof; feedforward is interaction-layer, not a synonym
 - Literature for Scoped UX: `HCI-Nerdz/docs` `literature/scoped-ux-architecture/` (Gemini export + PDF); catalog `/docs/hci-nerdz/literature.html`
-- Instruction flows: essay `/blog/navigating-by-content/` (title *Navigating by content*); demo `/demos/instruction-flow/`; Antora package `@antora-supplemental/instruction-flow` (`asciidoc-interactive`); literature `HCI-Nerdz/docs` `literature/instruction-flows/` — not the URL-identity symptom demo `/demos/broken-links-after-a-url-rename/`
+- Kept decisions (earlier name: instruction flows): essay `/blog/navigating-by-content/` (title *Navigating by content*); demo `/demos/instruction-flow/`; Antora package `@antora-supplemental/instruction-flow` (`asciidoc-interactive`); literature `HCI-Nerdz/docs` `literature/instruction-flows/` — not the URL-identity symptom demo `/demos/broken-links-after-a-url-rename/`
 - Pass-through extensions: demo `/demos/pass-through-extensions/`; Windows helper `HCI-Nerdz/pass-through-extensions`
 - Open-with interrupt: essay `/blog/choosing-a-file-handler-without-the-context-menu/` (301 from `/blog/when-double-click-skips-the-choice/`); docs `open-with-interrupt` (implementation recipes)
 - Visitor-first repo homepage: essay `/blog/when-the-file-tree-owns-the-first-viewport/`; docs `visitor-first-repo-homepage`; upstream https://github.com/orgs/community/discussions/204347
