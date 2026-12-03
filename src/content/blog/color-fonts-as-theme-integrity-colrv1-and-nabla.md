@@ -1,5 +1,5 @@
 ---
-title: "Color fonts as theme integrity: COLRv1 and Nabla"
+title: "Theme-aware color fonts: COLRv1 and Nabla"
 description: "COLRv1 adds gradients, blending modes, and compositing to the earlier COLRv0 layer model—making rich, palette-tunable text feel like a rendering contract, not a brittle SVG stack."
 pubDate: 2026-08-18
 draft: false

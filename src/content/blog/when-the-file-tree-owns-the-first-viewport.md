@@ -1,5 +1,5 @@
 ---
-title: "When the file tree owns the first viewport"
+title: "A visitor-first GitHub repository homepage"
 description: "Open a GitHub repository and the first screen is mostly a file list, plus empty sidebar boxes for Releases and Packages. The README, which explains what the project actually does, sits below the fold."
 pubDate: 2026-08-08
 tags: ["github", "product-representation", "progressive-disclosure", "discoverability", "attention"]

@@ -1,5 +1,5 @@
 ---
-title: "When the browser flattens working memory"
+title: "Why web apps need floating tool windows"
 description: "Desktop tools like CAD and photo editors let you pull palettes and inspectors into their own small windows beside the canvas. Web apps cram every control back into the same browser tab, even though the browser already has APIs for small floating windows."
 pubDate: 2026-08-19
 draft: false

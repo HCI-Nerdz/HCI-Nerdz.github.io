@@ -1,5 +1,5 @@
 ---
-title: "Sequence as top-level organization"
+title: "Organizing configuration UI around execution order"
 description: "When a system runs rules in a fixed order, splitting those rules across separate settings pages hides how they interact until two of them collide."
 pubDate: 2026-08-02
 tags: ["pipeline", "sequentiality", "processing-map", "product-representation"]

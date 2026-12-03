@@ -1,5 +1,10 @@
 = Changelog
 
+== 2026-12-03 — Essay titles
+
+* Seven essay titles were replaced. The addresses stayed the same.
+* link:changelog-details/2026-12-03%20-%20essay-titles.adoc[Details]
+
 == 2026-12-03 — Essay openings
 
 * The first lines of an essay name the situation. Briefing sentences and scene-setting costumes are out of the openings.

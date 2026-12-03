@@ -1,5 +1,5 @@
 ---
-title: "Config UI as the field vocabulary"
+title: "Showing every valid key in a config UI"
 description: "Opening a config file only tells you which keys were saved, not which keys the program actually accepts. A real config UI should display the full list of valid fields, including the ones still at their defaults."
 pubDate: 2026-08-17
 draft: false

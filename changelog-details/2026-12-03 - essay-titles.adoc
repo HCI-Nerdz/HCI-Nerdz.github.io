@@ -1,0 +1,10 @@
+= 2026-12-03 — Essay titles
+
+* *Decisions in 4D* is now *Time as a layout axis in decision flows*. Address `/blog/decisions-in-4d/`.
+* *When the file tree owns the first viewport* is now *A visitor-first GitHub repository homepage*.
+* *When the browser flattens working memory* is now *Why web apps need floating tool windows*.
+* *Color fonts as theme integrity: COLRv1 and Nabla* is now *Theme-aware color fonts: COLRv1 and Nabla*.
+* *Sequence as top-level organization* is now *Organizing configuration UI around execution order*.
+* *Config UI as the field vocabulary* is now *Showing every valid key in a config UI*.
+* *Navigating by content* is now *Instruction flows: branching install guides in place*. Address `/blog/navigating-by-content/`.
+* *Persisting agent work as a node graph* and *Seeing parallel agents as a task grid* stayed.

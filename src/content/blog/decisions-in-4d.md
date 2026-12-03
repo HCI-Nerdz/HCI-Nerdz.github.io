@@ -1,5 +1,5 @@
 ---
-title: "Decisions in 4D"
+title: "Time as a layout axis in decision flows"
 description: "Answer a step in a form and the question disappears. The choice you just made should stay on the page with the next one."
 pubDate: 2026-12-03
 tags: ["decision-flow", "time", "progressive-disclosure", "layout"]
