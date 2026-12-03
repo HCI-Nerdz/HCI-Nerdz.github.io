@@ -1124,19 +1124,19 @@ html[data-theme="dark"] .hero-eye {
    sit inside the band they introduce and ease against each other. The upper
    oval adds light where it crosses the lower one.
    Each oval's color is 136rem across (twice the column) and tall, so a slow
-   drift barely changes the section. The paint box is exactly that section's
-   height, so the lamps cannot spill into the band above. The boxes stay
-   viewport-wide (100vw) so the gradients paint as backgrounds without
-   widening the mobile layout viewport. */
+   drift barely changes the section. The moving paint is only the top 32rem
+   of the band, so the cards below are not repainted with the lamps. The
+   boxes stay viewport-wide (100vw) so the gradients paint as backgrounds
+   without widening the mobile layout viewport. */
 /* Initial values must be computationally independent. rem and em are rejected,
    and Chrome then ignores the whole @property rule. */
-@property --lamp-dx {
+@property --lamp-dx-b {
   syntax: "<length>";
   inherits: false;
   initial-value: 0px;
 }
 
-@property --lamp-h {
+@property --lamp-h-b {
   syntax: "<length>";
   inherits: false;
   initial-value: 768px;
@@ -1145,8 +1145,8 @@ html[data-theme="dark"] .hero-eye {
 main.shell > .section:has(#principles-heading) ~ .section {
   position: relative;
   isolation: isolate;
-  border-top: 0;
   overflow: visible;
+  background: none;
 }
 
 main.shell > .section:has(#principles-heading) ~ .section::before,
@@ -1154,46 +1154,39 @@ main.shell > .section:has(#principles-heading) ~ .section::after {
   content: "";
   position: absolute;
   pointer-events: none;
-  background-repeat: no-repeat;
-}
-
-/* Band, hairline, and the lamps. The paint box matches the section, so a
-   background is clipped to that band. The oval center sits where the color
-   has just faded out, so the top edge stays clear instead of cutting the peak. */
-main.shell > .section:has(#principles-heading) ~ .section::before,
-main.shell > .section:has(#principles-heading) ~ .section::after {
-  top: 0;
-  bottom: 0;
   left: 50%;
   width: 100vw;
-  height: auto;
   transform: translateX(-50%);
 }
 
+/* Opaque fill plus one still oval, centered on the transition line. Painted
+   once. The second oval sits on top and is the only one that drifts. */
 main.shell > .section:has(#principles-heading) ~ .section::before {
   z-index: -2;
-  --lamp-dx: -33.6rem;
-  --lamp-h: 36rem;
-  background-image:
-    linear-gradient(var(--line), var(--line)),
-    radial-gradient(
-      ellipse calc(136rem / 0.72) var(--lamp-h) at calc(50% + var(--lamp-dx)) calc(var(--lamp-h) * 0.72),
-      var(--glow-a) 0%,
-      color-mix(in srgb, var(--glow-a) 34%, transparent) 16%,
-      transparent 72%
-    ),
-    linear-gradient(var(--section-band), var(--section-band));
-  background-size: 100% 1px, 100% 100%, 100% 100%;
-  background-position: top left, 0 0, 0 0;
-  animation: section-glow-a 36s ease-in-out infinite alternate;
+  top: 0;
+  bottom: 0;
+  background-color: var(--section-band);
+  background-image: radial-gradient(
+    ellipse calc(136rem / 0.72) 36rem at 50% top,
+    var(--glow-a) 0%,
+    color-mix(in srgb, var(--glow-a) 34%, transparent) 16%,
+    transparent 72%
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 32rem;
+  background-position: top center;
+  border-top: 1px solid var(--line);
 }
 
 main.shell > .section:has(#principles-heading) ~ .section::after {
   z-index: -1;
-  --lamp-dx: 33.6rem;
-  --lamp-h: 32rem;
+  top: 0;
+  height: 32rem;
+  contain: paint;
+  --lamp-dx-b: 33.6rem;
+  --lamp-h-b: 32rem;
   background-image: radial-gradient(
-    ellipse calc(136rem / 0.72) var(--lamp-h) at calc(50% + var(--lamp-dx)) calc(var(--lamp-h) * 0.72),
+    ellipse calc(136rem / 0.72) var(--lamp-h-b) at calc(50% + var(--lamp-dx-b)) top,
     var(--glow-b) 0%,
     color-mix(in srgb, var(--glow-b) 34%, transparent) 16%,
     transparent 72%
@@ -1202,59 +1195,30 @@ main.shell > .section:has(#principles-heading) ~ .section::after {
   animation: section-glow-b 52s ease-in-out infinite alternate;
 }
 
-main.shell > .section:has(#news-heading)::before {
-  animation-delay: -13s;
-}
-
 main.shell > .section:has(#news-heading)::after {
   animation-delay: -21s;
-}
-
-main.shell > .section:has(#blog-heading)::before {
-  animation-delay: -8s;
 }
 
 main.shell > .section:has(#blog-heading)::after {
   animation-delay: -27s;
 }
 
-main.shell > .section:has(#demos-heading)::before {
-  animation-delay: -19s;
-}
-
 main.shell > .section:has(#demos-heading)::after {
   animation-delay: -11s;
 }
 
-@keyframes section-glow-a {
-  from {
-    --lamp-dx: -44.8rem;
-    --lamp-h: 32rem;
-  }
-  to {
-    --lamp-dx: -5.6rem;
-    --lamp-h: 42rem;
-  }
-}
-
 @keyframes section-glow-b {
   from {
-    --lamp-dx: 44.8rem;
-    --lamp-h: 28rem;
+    --lamp-dx-b: 44.8rem;
+    --lamp-h-b: 28rem;
   }
   to {
-    --lamp-dx: 5.6rem;
-    --lamp-h: 38rem;
+    --lamp-dx-b: 5.6rem;
+    --lamp-h-b: 38rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  main.shell > .section:has(#principles-heading) ~ .section::before {
-    animation: none;
-    --lamp-dx: 0rem;
-    --lamp-h: 38rem;
-  }
-
   main.shell > .section:has(#principles-heading) ~ .section::after {
     animation: none;
     content: none;
@@ -1263,56 +1227,58 @@ main.shell > .section:has(#demos-heading)::after {
 
 main.shell > .section:has(#domains-heading) {
   --section-hue: #0f7a73;
-  --section-band: color-mix(in srgb, var(--section-hue) 12%, transparent);
+  /* Hue at 12% over the page base #ece9db. */
+  --section-band: #d1dccf;
   --glow-a: color-mix(in srgb, #1f8f84 34%, transparent);
   --glow-b: color-mix(in srgb, #e8a54b 36%, transparent);
 }
 
 main.shell > .section:has(#news-heading) {
   --section-hue: #c4842e;
-  --section-band: color-mix(in srgb, var(--section-hue) 12%, transparent);
+  --section-band: #e7ddc6;
   --glow-a: color-mix(in srgb, #e8a54b 36%, transparent);
   --glow-b: color-mix(in srgb, #e07aaa 34%, transparent);
 }
 
 main.shell > .section:has(#blog-heading) {
   --section-hue: #c44a78;
-  --section-band: color-mix(in srgb, var(--section-hue) 11%, transparent);
+  --section-band: #e8d8d0;
   --glow-a: color-mix(in srgb, #e07aaa 34%, transparent);
   --glow-b: color-mix(in srgb, #1f8f84 34%, transparent);
 }
 
 main.shell > .section:has(#demos-heading) {
   --section-hue: #1f7a3a;
-  --section-band: color-mix(in srgb, var(--section-hue) 12%, transparent);
+  --section-band: #d3dcc8;
   --glow-a: color-mix(in srgb, #3aaa62 34%, transparent);
   --glow-b: color-mix(in srgb, #e8a54b 36%, transparent);
 }
 
 html[data-theme='dark'] main.shell > .section:has(#domains-heading) {
   --section-hue: #3d9b8f;
-  --section-band: color-mix(in srgb, var(--section-hue) 14%, transparent);
+  /* Hue at 14% over the page base #121824. */
+  --section-band: #182a33;
   --glow-a: color-mix(in srgb, #7dcec4 70%, transparent);
   --glow-b: color-mix(in srgb, #f0c98a 72%, transparent);
 }
 
 html[data-theme='dark'] main.shell > .section:has(#news-heading) {
   --section-hue: #e8a54b;
-  --section-band: color-mix(in srgb, var(--section-hue) 14%, transparent);
+  --section-band: #302c29;
   --glow-a: color-mix(in srgb, #f0c98a 72%, transparent);
   --glow-b: color-mix(in srgb, #f0b0cc 70%, transparent);
 }
 
 html[data-theme='dark'] main.shell > .section:has(#blog-heading) {
   --section-hue: #d4568c;
-  --section-band: color-mix(in srgb, var(--section-hue) 13%, transparent);
+  --section-band: #2b2032;
   --glow-a: color-mix(in srgb, #f0b0cc 70%, transparent);
   --glow-b: color-mix(in srgb, #7dcec4 70%, transparent);
 }
 
 html[data-theme='dark'] main.shell > .section:has(#demos-heading) {
   --section-hue: #7dcea0;
-  --section-band: color-mix(in srgb, var(--section-hue) 14%, transparent);
+  --section-band: #213135;
   --glow-a: color-mix(in srgb, #9be0b4 70%, transparent);
   --glow-b: color-mix(in srgb, #f0c98a 72%, transparent);
 }
@@ -1549,12 +1515,30 @@ main.shell > .section .feed li {
 
 .domain-card {
   display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   align-content: start;
-  gap: 0.35rem;
+  column-gap: 0.75rem;
+  row-gap: 0.25rem;
   height: 100%;
   padding: 0.95rem 1rem;
   color: inherit;
   text-decoration: none;
+}
+
+.domain-icon {
+  grid-row: 1 / span 2;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 0.1rem;
+  color: var(--paper);
+}
+
+.domain-icon :is(path, circle, rect) {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .domain-card:hover {
@@ -1573,7 +1557,8 @@ main.shell > .section .feed li {
   color: var(--paper);
 }
 
-.domain-card:hover strong {
+.domain-card:hover strong,
+.domain-card:hover .domain-icon {
   color: var(--focus);
 }
 

@@ -1,0 +1,3 @@
+= 2026-12-03 — Domain card icons
+
+Each card in Domains of HCI has a single-color line icon. The mark uses the text color, including on hover, and does not add a second label.
