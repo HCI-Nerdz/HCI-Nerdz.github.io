@@ -53,5 +53,5 @@ Instruction flows are progressive disclosure for documentation jobs that are rea
 ## Try it
 
 - [Interactive demo](/demos/instruction-flow/) — continuation-insert install guide
-- [Docs topic](https://hci-nerdz.github.io/docs/hci-nerdz/instruction-flows.html) — pattern + Antora wiring
+- [Docs topic](https://hci-nerdz.github.io/docs/hci-nerdz/instruction-flows/) — pattern + Antora wiring
 - [Extension repo](https://github.com/antora-supplemental/asciidoc-interactive) — `@antora-supplemental/instruction-flow`

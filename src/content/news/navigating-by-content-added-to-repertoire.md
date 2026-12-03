@@ -10,6 +10,6 @@ tags: ["repertoire", "devx", "naming", "docs", "demos"]
 
 - Essay — [Broken links after a URL rename](/blog/broken-links-after-a-url-rename/)
 - Essay — [An alternative to URLs](/blog/an-alternative-to-urls/)
-- Docs — [An alternative to URLs](https://hci-nerdz.github.io/docs/hci-nerdz/an-alternative-to-urls.html)
+- Docs — [An alternative to URLs](https://hci-nerdz.github.io/docs/hci-nerdz/an-alternative-to-urls/)
 - Demo — [Broken links after a URL rename](/demos/broken-links-after-a-url-rename/)
 - Related — connectome-fs on the same identity mistake

@@ -15,7 +15,7 @@ They are a poor sole address for systems.
 
 If you already feel that ache, start with [Broken links after a URL rename](/blog/broken-links-after-a-url-rename/) (and the [demo](/demos/broken-links-after-a-url-rename/)).
 This essay is the diagnosis: what went wrong, and what to stack instead.
-Full diagrams and the treatment ladder live in the docs: [An alternative to URLs](https://hci-nerdz.github.io/docs/hci-nerdz/an-alternative-to-urls.html).
+Full diagrams and the treatment ladder live in the docs: [An alternative to URLs](https://hci-nerdz.github.io/docs/hci-nerdz/an-alternative-to-urls/).
 
 <img class="concept-icon" src="/images/an-alternative-to-urls/icon.svg" width="168" height="128" alt="Hash core with detachable /docs/api label" />
 

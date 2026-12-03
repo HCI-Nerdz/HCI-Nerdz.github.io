@@ -113,7 +113,7 @@ HCI Nerdz takes the opposite bet: **product representation follows execution**, 
 We are building this as an open UI experiment in [`pipeline-composer`](https://github.com/HCI-Nerdz/pipeline-composer): a typed processing-map component and a live demo that models edge/request pipelines (including the apex/`www` redirect trap) as one editable spine.
 
 - Demo: [hci-nerdz.github.io/pipeline-composer](https://hci-nerdz.github.io/pipeline-composer/)
-- Docs note: [Processing maps](https://hci-nerdz.github.io/docs/hci-nerdz/processing-maps.html)
+- Docs note: [Processing maps](https://hci-nerdz.github.io/docs/hci-nerdz/processing-maps/)
 
 The first demo is intentionally narrow: prove that typed insertion, nested parallel groups, and path replay make conflicting rules obvious *before* the browser does.
 

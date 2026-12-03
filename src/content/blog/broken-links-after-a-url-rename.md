@@ -36,6 +36,6 @@ More attention on the change you meant to make.
 
 ## Where to go next
 
-- Why this happens, and what to do: [An alternative to URLs](/blog/an-alternative-to-urls/) · [docs](https://hci-nerdz.github.io/docs/hci-nerdz/an-alternative-to-urls.html)
+- Why this happens, and what to do: [An alternative to URLs](/blog/an-alternative-to-urls/) · [docs](https://hci-nerdz.github.io/docs/hci-nerdz/an-alternative-to-urls/)
 - Watch a rename snap (or not): [demo](/demos/broken-links-after-a-url-rename/)
 - Longer game on the same mistake: [connectome-fs](https://github.com/connectome-fs/connectome-fs)

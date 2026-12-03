@@ -72,7 +72,7 @@ We are biased toward hierarchical coordinator + inbox first; the storage model a
 ## Where to go next
 
 - **Demo** — [Project inbox desk](/demos/project-inbox/)
-- **Docs** — [Project inbox](https://hci-nerdz.github.io/docs/hci-nerdz/project-inbox.html)
+- **Docs** — [Project inbox](https://hci-nerdz.github.io/docs/hci-nerdz/project-inbox/)
 - **Harness** — [DevCentr project inbox](https://docs.devcentr.org/agent-rules/project-inbox.html)
 - **News** — [Project inbox added to the repertoire](/news/project-inbox-added-to-repertoire/)
 - **Related** — [Persisting agent work as a node graph](/blog/persisting-agent-work-as-a-node-graph/)

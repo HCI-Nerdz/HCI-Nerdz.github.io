@@ -71,12 +71,12 @@ The blurry boundary in GUI design is exactly here: **when does a control belong 
 
 ## Risks worth naming
 
-Adaptive placement can punish spatial memory if causality is opaque. Name the bind. Prefer stable slots inside the pane. Do not reshuffle every keystroke — reshuffle on *meaningful* context transitions (selection change, view change, mode change). Keep an escape hatch to the full catalog. Pair with [source-of-truth sync](https://hci-nerdz.github.io/docs/hci-nerdz/principles.html): the pane must reflect real config, with jump-to-JSON or policy source when the file is authority.
+Adaptive placement can punish spatial memory if causality is opaque. Name the bind. Prefer stable slots inside the pane. Do not reshuffle every keystroke — reshuffle on *meaningful* context transitions (selection change, view change, mode change). Keep an escape hatch to the full catalog. Pair with [source-of-truth sync](https://hci-nerdz.github.io/docs/hci-nerdz/principles/): the pane must reflect real config, with jump-to-JSON or policy source when the file is authority.
 
 ## Where to go next
 
 The idea is the bind: settings as a dependent process that follows activity state. Recipes, non-goals, and a live desk live in the docs and demo — not only in this framing.
 
-- **Docs** — [Context-bound settings](https://hci-nerdz.github.io/docs/hci-nerdz/context-bound-settings.html)
+- **Docs** — [Context-bound settings](https://hci-nerdz.github.io/docs/hci-nerdz/context-bound-settings/)
 - **Demo** — [Context-bound settings desk](/demos/context-bound-settings/)
 - **Sibling** — [Many small tools under one roof](/blog/scoped-ux-architecture/) (narrow scopes make clear applicability possible)

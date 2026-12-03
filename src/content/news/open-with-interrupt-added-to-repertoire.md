@@ -11,4 +11,4 @@ Open-with interrupt entered the repertoire: a proposed first-class gesture that 
 Across Windows, macOS, and major Linux file managers, Open with still lives in context menus and property sheets. Ctrl+double-click and middle-click on files are largely unused for that job.
 
 - **Essay** — [Choosing a file handler without the context menu](/blog/choosing-a-file-handler-without-the-context-menu/)
-- **Docs** — [Open-with interrupt](https://hci-nerdz.github.io/docs/hci-nerdz/open-with-interrupt.html)
+- **Docs** — [Open-with interrupt](https://hci-nerdz.github.io/docs/hci-nerdz/open-with-interrupt/)

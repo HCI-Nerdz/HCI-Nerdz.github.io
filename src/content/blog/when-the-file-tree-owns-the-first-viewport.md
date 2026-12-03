@@ -15,7 +15,7 @@ I filed the ask upstream as [Repo homepage should be visitor-first…](https://g
 
 ## What visitors actually need
 
-Budget the first screen. Progressive disclosure is already on the [principles](https://hci-nerdz.github.io/docs/hci-nerdz/principles.html) list for a reason: deepen on demand; do not spend attention on empty chrome.
+Budget the first screen. Progressive disclosure is already on the [principles](https://hci-nerdz.github.io/docs/hci-nerdz/principles/) list for a reason: deepen on demand; do not spend attention on empty chrome.
 
 Two complementary fixes:
 
@@ -58,7 +58,7 @@ Users already paper over density with Refined GitHub, GitHub-Defreshed, and frie
 
 The idea is the altitude: visitor meaning first, owner onboarding on demand. Recipes and the full non-goals list live in the docs — not here.
 
-- **Docs** — [Visitor-first repo homepage](https://hci-nerdz.github.io/docs/hci-nerdz/visitor-first-repo-homepage.html)
+- **Docs** — [Visitor-first repo homepage](https://hci-nerdz.github.io/docs/hci-nerdz/visitor-first-repo-homepage/)
 - **Upstream** — [Community discussion #204347](https://github.com/orgs/community/discussions/204347)
 
 GitHub can ship the sidebar disclosure without waiting on a full layout rewrite, and README | Code tabs (or README-above-tree) as the default when a README exists. Until then, the mockups are small enough to argue from, clear enough to consolidate against sibling threads, and ready enough to belong in the repertoire.

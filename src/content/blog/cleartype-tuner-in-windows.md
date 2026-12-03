@@ -78,7 +78,7 @@ The ClearType Tuner exists because that texture is personal and hardware-bound. 
 
 ## Where to go next
 
-- **HCI docs** — [ClearType](https://hci-nerdz.github.io/docs/hci-nerdz/cleartype.html)
+- **HCI docs** — [ClearType](https://hci-nerdz.github.io/docs/hci-nerdz/cleartype/)
 - **Engineering deep dive + citations** — [Dev-Centr — ClearType](https://docs.devcentr.org/general-knowledge/explanation/cleartype.html)
 - **Finding Microsoft’s material when search fails** — [Finding Windows internals documentation](https://docs.devcentr.org/general-knowledge/how-to/finding-windows-internals-docs.html)
 

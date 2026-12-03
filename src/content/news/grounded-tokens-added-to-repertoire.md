@@ -11,5 +11,5 @@ Grounded tokens entered the repertoire: salient assistant spans carry **how they
 Heuristic tokens get a dashed warm underline; researched tokens get a solid cool underline with source on hover. The Bitwarden fork-name case study (`AMDphreak/clients` versus `AMDphreak/bitwarden-clients`) anchors the demo.
 
 - **Essay** - [Making model assumptions transparent](/blog/making-model-assumptions-transparent/)
-- **Docs** - [Grounded tokens](https://hci-nerdz.github.io/docs/hci-nerdz/grounded-tokens.html)
+- **Docs** - [Grounded tokens](https://hci-nerdz.github.io/docs/hci-nerdz/grounded-tokens/)
 - **Demo** - [Grounded tokens desk](/demos/grounded-tokens/)

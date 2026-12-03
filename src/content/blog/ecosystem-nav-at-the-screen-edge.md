@@ -63,7 +63,7 @@ You still get progressive disclosure: the map is available without living perman
 
 ## Where to go next
 
-- **Docs** — [Context Edge](https://hci-nerdz.github.io/docs/hci-nerdz/context-edge.html)
+- **Docs** — [Context Edge](https://hci-nerdz.github.io/docs/hci-nerdz/context-edge/)
 - **Desk** — [Context Edge desk](/demos/context-edge/)
 - **Demos** — [Map / Modal / Path implementations](https://hci-nerdz.github.io/context-edge/) · [repo](https://github.com/HCI-Nerdz/context-edge)
 - **Path Edge** — [breadcrumb colors](https://hci-nerdz.github.io/context-edge/demos/path-edge/)

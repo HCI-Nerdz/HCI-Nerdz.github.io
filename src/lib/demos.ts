@@ -102,7 +102,7 @@ export const demoCategories: DemoCategory[] = [
           },
           {
             label: "Docs",
-            href: "https://hci-nerdz.github.io/docs/hci-nerdz/context-edge.html",
+            href: "https://hci-nerdz.github.io/docs/hci-nerdz/context-edge/",
           },
           {
             label: "Desk mock",
@@ -174,7 +174,7 @@ export const demoCategories: DemoCategory[] = [
           },
           {
             label: "Docs",
-            href: "https://hci-nerdz.github.io/docs/hci-nerdz/instruction-flows.html",
+            href: "https://hci-nerdz.github.io/docs/hci-nerdz/instruction-flows/",
           },
           {
             label: "Antora extension",
@@ -211,7 +211,7 @@ export const demoCategories: DemoCategory[] = [
           },
           {
             label: "Docs",
-            href: "https://hci-nerdz.github.io/docs/hci-nerdz/spatial-web-windows.html",
+            href: "https://hci-nerdz.github.io/docs/hci-nerdz/spatial-web-windows/",
           },
           {
             label: "Dev-Centr",
@@ -234,7 +234,7 @@ export const demoCategories: DemoCategory[] = [
         related: [
           {
             label: "Docs",
-            href: "https://hci-nerdz.github.io/docs/hci-nerdz/agent-canvas.html",
+            href: "https://hci-nerdz.github.io/docs/hci-nerdz/agent-canvas/",
           },
           {
             label: "Repo",
@@ -309,7 +309,7 @@ export const demoCategories: DemoCategory[] = [
           },
           {
             label: "Docs",
-            href: "https://hci-nerdz.github.io/docs/hci-nerdz/context-bound-settings.html",
+            href: "https://hci-nerdz.github.io/docs/hci-nerdz/context-bound-settings/",
           },
         ],
       },
@@ -335,7 +335,7 @@ export const demoCategories: DemoCategory[] = [
           },
           {
             label: "Docs",
-            href: "https://hci-nerdz.github.io/docs/hci-nerdz/scoped-ux-architecture.html",
+            href: "https://hci-nerdz.github.io/docs/hci-nerdz/scoped-ux-architecture/",
           },
         ],
       },
@@ -405,7 +405,7 @@ export const demoCategories: DemoCategory[] = [
           },
           {
             label: "Treatment docs",
-            href: "https://hci-nerdz.github.io/docs/hci-nerdz/an-alternative-to-urls.html",
+            href: "https://hci-nerdz.github.io/docs/hci-nerdz/an-alternative-to-urls/",
           },
         ],
       },
@@ -431,7 +431,7 @@ export const demoCategories: DemoCategory[] = [
           },
           {
             label: "Docs",
-            href: "https://hci-nerdz.github.io/docs/hci-nerdz/pass-through-extensions.html",
+            href: "https://hci-nerdz.github.io/docs/hci-nerdz/pass-through-extensions/",
           },
           {
             label: "Windows helper",
@@ -469,7 +469,7 @@ export const demoCategories: DemoCategory[] = [
           },
           {
             label: "Docs",
-            href: "https://hci-nerdz.github.io/docs/hci-nerdz/processing-maps.html",
+            href: "https://hci-nerdz.github.io/docs/hci-nerdz/processing-maps/",
           },
           {
             label: "Repo",
@@ -516,7 +516,7 @@ export const demoCategories: DemoCategory[] = [
           },
           {
             label: "Docs",
-            href: "https://hci-nerdz.github.io/docs/hci-nerdz/piles.html",
+            href: "https://hci-nerdz.github.io/docs/hci-nerdz/piles/",
           },
           {
             label: "Repo",
@@ -550,7 +550,7 @@ export const demoCategories: DemoCategory[] = [
           },
           {
             label: "Docs",
-            href: "https://hci-nerdz.github.io/docs/hci-nerdz/actor-model-agentic-ui.html",
+            href: "https://hci-nerdz.github.io/docs/hci-nerdz/actor-model-agentic-ui/",
           },
           {
             label: "DevCentr harness",
@@ -639,7 +639,7 @@ export const demoCategories: DemoCategory[] = [
           },
           {
             label: "Docs",
-            href: "https://hci-nerdz.github.io/docs/hci-nerdz/grounded-tokens.html",
+            href: "https://hci-nerdz.github.io/docs/hci-nerdz/grounded-tokens/",
           },
           {
             label: "Literature",

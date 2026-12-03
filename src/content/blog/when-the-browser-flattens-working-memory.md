@@ -71,6 +71,6 @@ That requires cooperation from the browser, not only from app code. Stock Chromi
 
 The claim is spatial decoupling as HCI — lite windows as cognitive scaffolding, not a nostalgia trip for MDI widgets.
 
-- **Docs** — [Spatial web windows](https://hci-nerdz.github.io/docs/hci-nerdz/spatial-web-windows.html)
+- **Docs** — [Spatial web windows](https://hci-nerdz.github.io/docs/hci-nerdz/spatial-web-windows/)
 - **Demo** — [Spatial web windows desk](/demos/spatial-web-windows/)
 - **Sibling** — [Many small tools under one roof](/blog/scoped-ux-architecture/) (scoped tools can occupy separate OS windows)

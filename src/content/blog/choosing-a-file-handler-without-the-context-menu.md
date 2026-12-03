@@ -44,7 +44,7 @@ Intuition over backwards convention applies. Teaching everyone a deeper context-
 
 The idea is the interrupt. Recipes for AutoHotkey on Windows, Finder/third-party patterns on macOS, and Linux wrappers or input hooks live in the docs — not here.
 
-- **Docs** — [Open-with interrupt](https://hci-nerdz.github.io/docs/hci-nerdz/open-with-interrupt.html)
+- **Docs** — [Open-with interrupt](https://hci-nerdz.github.io/docs/hci-nerdz/open-with-interrupt/)
 - **Sibling pattern** — [When example files lose their type](/blog/when-example-files-lose-their-type/) (association clarity once you *do* open)
 
 OS vendors and file-manager maintainers can ship this as a first-class binding. Until then, the interrupt is small enough to prototype, clear enough to argue for, and ready enough to belong in the repertoire.

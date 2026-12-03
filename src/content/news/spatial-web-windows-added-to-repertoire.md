@@ -11,7 +11,7 @@ Spatial web windows entered the repertoire: physically separated lite palettes w
 The record covers platform primitives (Document PiP, chromeless popups, SharedWorker hubs), intent routing instead of viewport-width traps, and browser-level gaps tracked in a Chromium fork.
 
 - **Essay** — [When the browser flattens working memory](/blog/when-the-browser-flattens-working-memory/)
-- **Docs** — [Spatial web windows](https://hci-nerdz.github.io/docs/hci-nerdz/spatial-web-windows.html)
+- **Docs** — [Spatial web windows](https://hci-nerdz.github.io/docs/hci-nerdz/spatial-web-windows/)
 - **Demo** — [Spatial web windows desk](/demos/spatial-web-windows/)
 - **Developers** — [Dev-Centr — Spatial windows and lite palettes](https://docs.devcentr.org/dev-centr/latest/architecture/ui-heavy-web-apps.html#spatial-windows-and-lite-palettes)
 - **Browser fork** — [Desktop-Tooling/spatial-browser](https://github.com/Desktop-Tooling/spatial-browser)

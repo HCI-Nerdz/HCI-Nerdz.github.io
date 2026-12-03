@@ -69,10 +69,10 @@ If you ship agent UI in Cursor or any host:
 3. **Default loud heuristics, subtle researched marks.** Catch assumptions; do not trophy every verified token.
 4. **Accessibility** — `aria-description`, legend, pattern not color-only.
 
-This essay, the [docs topic](https://hci-nerdz.github.io/docs/hci-nerdz/grounded-tokens.html), and the [interactive demo](/demos/grounded-tokens/) are linked on purpose — pick the entry that matches your role; they tell one story.
+This essay, the [docs topic](https://hci-nerdz.github.io/docs/hci-nerdz/grounded-tokens/), and the [interactive demo](/demos/grounded-tokens/) are linked on purpose — pick the entry that matches your role; they tell one story.
 
 ## Where to go next
 
-- **Docs** — [Grounded tokens](https://hci-nerdz.github.io/docs/hci-nerdz/grounded-tokens.html)
+- **Docs** — [Grounded tokens](https://hci-nerdz.github.io/docs/hci-nerdz/grounded-tokens/)
 - **Demo** — [Detecting AI lies](/demos/grounded-tokens/)
 - **Literature** — [cursor-seed-2026-08-28](https://github.com/HCI-Nerdz/docs/blob/main/literature/grounded-tokens/cursor-seed-2026-08-28.md)

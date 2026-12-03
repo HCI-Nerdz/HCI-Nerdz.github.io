@@ -11,6 +11,6 @@ Context Edge entered the repertoire: ecosystem navigation as a **substrate at th
 Hover expands a thin rail; click opens a wireframe map between platforms. Each subplatform keeps a stable color overlay so you can tell which world is active without relearning the entrypoint chrome.
 
 - **Essay** — [Ecosystem nav at the screen edge](/blog/ecosystem-nav-at-the-screen-edge/)
-- **Docs** — [Context Edge](https://hci-nerdz.github.io/docs/hci-nerdz/context-edge.html)
+- **Docs** — [Context Edge](https://hci-nerdz.github.io/docs/hci-nerdz/context-edge/)
 - **Demo** — [Context Edge desk](/demos/context-edge/)
 - **MVP** — [Astro islands](https://hci-nerdz.github.io/context-edge/) · [repo](https://github.com/HCI-Nerdz/context-edge)

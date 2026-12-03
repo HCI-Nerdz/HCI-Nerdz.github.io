@@ -17,7 +17,7 @@ Parallel repo jobs still show up as a task grid: status light, short summary, cl
 This replaces the older project-inbox framing (grid only). Essay, docs, desk demo, and the DevCentr harness variables are linked below.
 
 - **Essay** — [Persisting agent work as a node graph](/blog/persisting-agent-work-as-a-node-graph/)
-- **Docs** — [Actor-model agentic UI](https://hci-nerdz.github.io/docs/hci-nerdz/actor-model-agentic-ui.html)
+- **Docs** — [Actor-model agentic UI](https://hci-nerdz.github.io/docs/hci-nerdz/actor-model-agentic-ui/)
 - **Demo** — [Actor-model agentic UI desk](/demos/actor-model-agentic-ui/)
 - **Harness** — [DevCentr — Actor-model agentic UI](https://docs.devcentr.org/agent-rules/actor-model-agentic-ui.html)
 

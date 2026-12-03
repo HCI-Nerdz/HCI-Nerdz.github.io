@@ -77,6 +77,6 @@ Use both.
 ## Where to go next
 
 - **Demo** — [Actor-model agentic UI desk](/demos/actor-model-agentic-ui/)
-- **Docs** — [Actor-model agentic UI](https://hci-nerdz.github.io/docs/hci-nerdz/actor-model-agentic-ui.html)
+- **Docs** — [Actor-model agentic UI](https://hci-nerdz.github.io/docs/hci-nerdz/actor-model-agentic-ui/)
 - **Harness** — [DevCentr — Actor-model agentic UI](https://docs.devcentr.org/agent-rules/actor-model-agentic-ui.html)
 - **Prior essay** — [Seeing parallel agents as a task grid](/blog/seeing-parallel-agents-as-a-task-grid/) (grid symptom; this essay names the graph)

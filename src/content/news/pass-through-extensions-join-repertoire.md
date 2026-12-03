@@ -10,7 +10,7 @@ pubDate: 2026-08-02
 
 - An [essay](/blog/when-example-files-lose-their-type/) on when example files lose their type
 - An [interactive peel demo](/demos/pass-through-extensions/) that contrasts last-suffix vs pass-through resolution
-- A docs topic on the [Antora hub](https://hci-nerdz.github.io/docs/hci-nerdz/pass-through-extensions.html)
+- A docs topic on the [Antora hub](https://hci-nerdz.github.io/docs/hci-nerdz/pass-through-extensions/)
 - A Windows [settings app](https://github.com/HCI-Nerdz/pass-through-extensions) — toggle built-ins, add custom meta-types, Apply for the current user
 
 The [peel demo](/demos/pass-through-extensions/) shows today vs pass-through with real Explorer screenshots inside dark-mode HTML panels.

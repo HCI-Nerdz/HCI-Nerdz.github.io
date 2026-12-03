@@ -58,7 +58,7 @@ Intuition over backwards convention applies. Migrating association metadata is t
 
 Microsoft can still add a real passthru flag to ProgIDs. Until then:
 
-1. **Docs** — [Pass-through extensions](https://hci-nerdz.github.io/docs/hci-nerdz/pass-through-extensions.html) on the Antora hub
+1. **Docs** — [Pass-through extensions](https://hci-nerdz.github.io/docs/hci-nerdz/pass-through-extensions/) on the Antora hub
 2. **Demo** — [Pass-through peel](/demos/pass-through-extensions/) — type a name, watch last-suffix vs peel
 3. **App** — [`pass-through-extensions`](https://github.com/HCI-Nerdz/pass-through-extensions) settings UI + broker: toggle built-ins (including `.old`), add custom meta-types, Apply to Explorer
 
