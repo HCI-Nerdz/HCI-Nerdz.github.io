@@ -6,7 +6,7 @@ alwaysApply: false
 
 # Titles for news and blog
 
-Follow `STYLE.adoc` and `AGENTS.md`. Philosophy: `/blog/titles-as-orientation/`.
+Follow `STYLE.adoc` and `AGENTS.md`. Philosophy notes live in `changelog-details/history/2026-08-03-titles-as-orientation.md` and are not a public blog post. The reader essay is https://ryanjohnson.dev/blog/posts/titles-as-orientation/.
 
 - First-party news omits the org (notification line).
 - Action essays: implied [On]; drop surplus *the*.
