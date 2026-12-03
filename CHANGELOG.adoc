@@ -1,5 +1,10 @@
 = Changelog
 
+== 2026-12-03 — Edge shot framing
+
+* Modal Edge and Path Edge previews keep the left and top of the stage. A wide shot had been cut from the middle, so the edge rail and the first words fell outside the frame.
+* link:changelog-details/2026-12-03%20-%20edge-shot-framing.adoc[Details]
+
 == 2026-12-03 — Domain card icons
 
 * Each domain card on the home page carries a monochrome line icon beside its name.

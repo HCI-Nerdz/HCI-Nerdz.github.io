@@ -14,7 +14,14 @@ const mastersDir = path.join(root, 'scripts/shot-masters');
 const outDir = path.join(root, 'public/demo-shots');
 
 const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
-const { shots, aspect = '16:10', tiers = [400, 800] } = manifest;
+const { shots: allShots, aspect = '16:10', tiers = [400, 800] } = manifest;
+const only = new Set(process.argv.slice(2));
+const shots = only.size ? allShots.filter((shot) => only.has(shot.id)) : allShots;
+if (only.size && shots.length !== only.size) {
+  const known = new Set(allShots.map((shot) => shot.id));
+  const missing = [...only].filter((id) => !known.has(id));
+  throw new Error(`unknown shot id: ${missing.join(', ')}`);
+}
 
 await mkdir(mastersDir, { recursive: true });
 await mkdir(outDir, { recursive: true });
@@ -70,9 +77,13 @@ for (const shot of shots) {
 
   let extract;
   const srcAspect = sw / sh;
+  // Default keeps a wide shot's middle. "start" keeps the left and top, which
+  // is where an edge rail sits.
+  const fromStart = shot.anchor === 'start';
   if (srcAspect > aspectRatio) {
     const newW = Math.round(sh * aspectRatio);
-    extract = { left: Math.floor((sw - newW) / 2), top: 0, width: newW, height: sh };
+    const left = fromStart ? 0 : Math.floor((sw - newW) / 2);
+    extract = { left, top: 0, width: newW, height: sh };
   } else {
     const newH = Math.round(sw / aspectRatio);
     extract = { left: 0, top: 0, width: sw, height: newH };
@@ -85,7 +96,9 @@ for (const shot of shots) {
       .resize(width, height, { fit: 'fill', kernel: sharp.kernel.lanczos3 })
       .webp({ quality: 90, effort: 6 })
       .toFile(dest);
-    console.log(`wrote ${dest} (${width}x${height}, lanczos3)`);
+    console.log(
+      `wrote ${dest} (${width}x${height}, lanczos3, from ${sw}x${sh} @ ${extract.left},${extract.top})`,
+    );
   }
 }
 

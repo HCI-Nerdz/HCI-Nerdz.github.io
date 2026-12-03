@@ -44,13 +44,15 @@
       "label": "Modal Edge",
       "url": "https://hci-nerdz.github.io/context-edge/demos/modal-edge/",
       "selector": ".me-viewport",
-      "hover": ".cr-rail-top"
+      "hover": ".cr-rail-top",
+      "anchor": "start"
     },
     {
       "id": "edge-bar-path",
       "label": "Path Edge",
       "url": "https://hci-nerdz.github.io/context-edge/demos/path-edge/",
-      "selector": "#rest-color .pe-stage, .pe-stage"
+      "selector": "#rest-color .pe-stage, .pe-stage",
+      "anchor": "start"
     },
     {
       "id": "context-bound-settings",

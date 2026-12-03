@@ -1,0 +1,3 @@
+= 2026-12-03 — Edge shot framing
+
+Modal Edge and Path Edge are wide stages. The preview bake was keeping the middle of that width, so the left rail and the start of the copy were cut off. Those two shots now keep the top-left corner. Other shots still use the middle. The preview frame also aligns its picture to the left and top.
