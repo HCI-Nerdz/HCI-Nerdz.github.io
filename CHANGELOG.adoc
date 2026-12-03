@@ -1,5 +1,11 @@
 = Changelog
 
+== 2026-12-03 — Demo buttons and link-out marks
+
+* A link that opens a demo living as its own site is a neutral button. The link-out mark sits inside the button, after the label.
+* A content link to a site we do not control stays underlined, with that same mark. This site, devcentr.org, and opensh.org are treated as ours.
+* link:changelog-details/2026-12-03%20-%20demo-buttons-and-link-out.adoc[Details]
+
 == 2026-12-03 — Agent Canvas address
 
 * `/agent-canvas/` opens the static demo in dev. The directory was 404ing even though `public/agent-canvas/index.html` was there.

@@ -1,0 +1,5 @@
+= 2026-12-03 — Demo buttons and link-out marks
+
+* `.site-demo` is the neutral button for a demo that is its own site: plan-stack, the shell-context variants, the Context Edge package, and the CSS styles chain windows.
+* The CSS styles chain windows still try a popup first, then a tab. The other buttons open a new tab.
+* `.link-out` is added in the browser to links in an article body or a prologue when the host is not this site, `devcentr.org`, or `opensh.org`. Nav, the index, and the related-link row are left alone.

@@ -649,23 +649,55 @@ html[data-theme='dark'] .stage.demo-band {
   display: none;
 }
 
-a.popout {
+/* A full demo that lives as its own site. Neutral button; the mark sits inside, after the label. */
+a.site-demo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.15rem 0.35rem 0.15rem 0;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  background: transparent;
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.98rem;
+  line-height: 1.2;
+  text-decoration: none;
+  vertical-align: middle;
+}
+
+a.site-demo:hover {
+  border-color: var(--paper-muted);
+  color: var(--focus);
+}
+
+/* A content link that leaves a site we control. It stays a link. */
+a.link-out {
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
 
-a.popout::after {
+a.site-demo::after,
+a.link-out::after {
   content: "";
   display: inline-block;
-  width: 0.85em;
-  height: 0.85em;
-  margin-left: 0.28em;
-  vertical-align: baseline;
-  position: relative;
-  top: 0.12em;
+  flex: none;
+  width: 0.9em;
+  height: 0.9em;
   background: currentColor;
   -webkit-mask: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M14 3h7v7h-2V6.4l-7.3 7.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H7v10h10v-4h2v6H5V5z'/%3E%3C/svg%3E");
   mask: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M14 3h7v7h-2V6.4l-7.3 7.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H7v10h10v-4h2v6H5V5z'/%3E%3C/svg%3E");
+}
+
+a.link-out::after {
+  width: 0.8em;
+  height: 0.8em;
+  margin-left: 0.22em;
+  vertical-align: baseline;
+  position: relative;
+  top: 0.08em;
 }
 
 

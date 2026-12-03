@@ -377,7 +377,7 @@ const {
       (function () {
         document.addEventListener('click', (event) => {
           const el = event.target instanceof Element ? event.target : null;
-          const link = el && el.closest('a.popout');
+          const link = el && el.closest('a.site-demo[data-window]');
           if (!(link instanceof HTMLAnchorElement)) return;
           if (event.defaultPrevented || event.button !== 0) return;
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -396,6 +396,17 @@ const {
             return;
           }
           if (note) note.textContent = 'The browser blocked the window. Allow popups for this site, then click again.';
+        });
+        const owned = /(^|\.)hci-nerdz\.github\.io$|(^|\.)devcentr\.org$|(^|\.)opensh\.org$/i;
+        document.querySelectorAll('.article .body a[href], .prologue a[href], .intro a[href]').forEach((node) => {
+          if (!(node instanceof HTMLAnchorElement)) return;
+          if (node.classList.contains('site-demo')) return;
+          if (node.closest('.related-links, .demo-index, .identity-strip, nav')) return;
+          let url;
+          try { url = new URL(node.href, location.href); } catch { return; }
+          if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+          if (url.host === location.host || owned.test(url.hostname)) return;
+          node.classList.add('link-out');
         });
       })();
     </script>
