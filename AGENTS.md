@@ -17,7 +17,8 @@ Philosophy: [/blog/titles-as-orientation/](/blog/titles-as-orientation/) · http
 
 - News: `src/content/news/` · RSS `/news/rss.xml` — outward / shared record
 - Blog: `src/content/blog/` · RSS `/blog/rss.xml` — inward / essays
-- Demo pages open with a **Prologue** in the site column, then the demo band. About half a recognizable moment, half what the reader can do next. Detail: `dev-centr/agent-rules` `general/story-and-explanation.md`.
+- Demo pages open with a **Prologue** in the site column, then the live surface. The prologue is one blended opening: the situation the reader already walked in with, and what this page is. A labeled Essay link stays in that prologue. Detail: `dev-centr/agent-rules` `general/story-and-explanation.md`.
+- The demo band (`.demo-band`) is only the live surface on this page. A list of links to a demo that lives elsewhere is an Index (`.demo-index`): column, neutral, label “Index”, underlined words with a pop-out mark. The click opens a window, and a new tab if the window is blocked.
 - Demos: `/demos/` via `src/lib/demos.ts` (in-site under `/demos/<slug>/`). Categories are **industry-familiar UI domains** (navigation, windowing, settings, …) — not the pattern names. Each demo requires `releasedAt` + `modifiedAt` (ISO `YYYY-MM-DD`). Index: accordion per domain (closed by default; hash deep-links open a panel); Sort by Release Date | Updated (`localStorage` `hci-demos-date-mode`). Cards use resting-lanczos WebP tiers (`public/demo-shots/`, `pnpm shots`). Context Edge is a **family** (Map / Modal / Path shots) — do not thumb only the desk or hub href. CSS `VizCard` is the fallback when tiers are missing.
 - Docs hub: `https://hci-nerdz.github.io/docs/`
 - Deploy: Astro 5 → `dist/` via GitHub Pages Actions
@@ -25,7 +26,7 @@ Philosophy: [/blog/titles-as-orientation/](/blog/titles-as-orientation/) · http
 ## Patterns
 
 - Scoped UX architecture: many small tools under one roof; feedforward is interaction-layer, not a synonym
-- Literature for Scoped UX: `HCI-Nerdz/docs` `literature/scoped-ux-architecture/` (Gemini export + PDF); catalog `/docs/hci-nerdz/literature.html`
+- Literature for Scoped UX: `HCI-Nerdz/docs` `literature/scoped-ux-architecture/` (Gemini export + PDF); catalog `https://hci-nerdz.github.io/docs/hci-nerdz/literature/`
 - Decision Flow (earlier name: instruction flows): essay `/blog/decisions-in-4d/` (title *Decisions in 4D*) for the time dimension; essay `/blog/navigating-by-content/` (title *Navigating by content*); demo `/demos/instruction-flow/`; Antora package `@antora-supplemental/instruction-flow` (`asciidoc-interactive`); literature `HCI-Nerdz/docs` `literature/instruction-flows/` — not the URL-identity symptom demo `/demos/broken-links-after-a-url-rename/`
 - Pass-through extensions: demo `/demos/pass-through-extensions/`; Windows helper `HCI-Nerdz/pass-through-extensions`
 - Open-with interrupt: essay `/blog/choosing-a-file-handler-without-the-context-menu/` (301 from `/blog/when-double-click-skips-the-choice/`); docs `open-with-interrupt` (implementation recipes)

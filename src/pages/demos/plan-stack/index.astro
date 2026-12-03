@@ -33,9 +33,13 @@ import GitHubLink from '../../../components/GitHubLink.astro';
         column. When an estimate breaks, the stack moves instead of asking you to reread the
         paragraph.
       </p>
-      <p class="cta-row">
-        <a class="cta-primary" href="https://hci-nerdz.github.io/plan-stack/">Open interactive suite</a>
-      </p>
+      <nav class="demo-index" aria-label="Index">
+        <p class="demo-index-label">Index</p>
+        <ul>
+          <li><a class="popout" data-window="plan-stack" href="https://hci-nerdz.github.io/plan-stack/" target="_blank" rel="noopener">Open interactive suite</a></li>
+        </ul>
+        <p class="demo-index-note" data-popout-note role="status"></p>
+      </nav>
       <p class="related-links">
         <a href="/demos/actor-model-agentic-ui/">Actor-model desk</a>
         ·
@@ -47,7 +51,7 @@ import GitHubLink from '../../../components/GitHubLink.astro';
       </p>
     </header>
 
-    <figure class="case-shot lede-shot demo-band">
+    <figure class="case-shot lede-shot">
       <img
         src="https://hci-nerdz.github.io/plan-stack/public/mock/columns.svg?v=2"
         alt="Harness window with three session columns and wait-sized phase cells"
@@ -61,3 +65,22 @@ import GitHubLink from '../../../components/GitHubLink.astro';
     </figure>
   </main>
 </BaseLayout>
+
+<style>
+  .lede-shot {
+    margin: 1.25rem 0 0;
+  }
+
+  .lede-shot img {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 0.35rem;
+  }
+
+  .lede-shot figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--paper-muted);
+  }
+</style>

@@ -69,19 +69,22 @@ import GitHubLink from '../../../components/GitHubLink.astro';
           and the rest show up at the same size.
         </p>
         <p>
-          The buttons below open another way of reading that same card. One is the tool. One is the
+          The links below open another way of reading that same card. One is the tool. One is the
           card by itself, so you can open Chrome’s panel on it and compare. The third draws an
           earlier version of the idea inside a page.
         </p>
       </div>
     </header>
 
-    <div class="launch-row demo-band">
-      <a class="launch primary" data-window="css-styles-chain-inspector" href="/demos/css-styles-chain/inspect/" target="_blank">Open the inspector</a>
-      <a class="launch" data-window="css-styles-chain-sample" href="/demos/css-styles-chain/sample.html" target="_blank">Open the sample page</a>
-      <a class="launch" href="/demos/css-styles-chain/embedded/" target="_blank" rel="noopener">In-page layout</a>
-    </div>
-    <p id="launch-note" role="status"></p>
+    <nav class="demo-index" aria-label="Index">
+      <p class="demo-index-label">Index</p>
+      <ul>
+        <li><a class="popout" data-window="css-styles-chain-inspector" href="/demos/css-styles-chain/inspect/" target="_blank" rel="noopener">Open the inspector</a></li>
+        <li><a class="popout" data-window="css-styles-chain-sample" href="/demos/css-styles-chain/sample.html" target="_blank" rel="noopener">Open the sample page</a></li>
+        <li><a class="popout" data-window="css-styles-chain-embedded" href="/demos/css-styles-chain/embedded/" target="_blank" rel="noopener">In-page layout</a></li>
+      </ul>
+      <p class="demo-index-note" data-popout-note role="status"></p>
+    </nav>
 
     <aside class="lesson">
       <h2>What the long selector is</h2>
@@ -178,45 +181,6 @@ import GitHubLink from '../../../components/GitHubLink.astro';
     margin: 0 0 1rem;
   }
 
-  .css-styles-chain-home .launch-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin: 1.25rem 0 0.5rem;
-  }
-
-  .css-styles-chain-home .launch {
-    display: inline-block;
-    font-family: var(--font-display);
-    font-weight: 650;
-    font-size: 1rem;
-    text-decoration: none;
-    padding: 0.55rem 0.9rem;
-    border-radius: 6px;
-    border: 1px solid var(--paper);
-    color: var(--paper);
-    background: transparent;
-  }
-
-  .css-styles-chain-home .launch.primary {
-    background: var(--focus);
-    border-color: var(--focus);
-    color: #1c1915;
-  }
-
-  .css-styles-chain-home .launch:hover {
-    border-color: var(--focus);
-  }
-
-  .css-styles-chain-home .launch-note,
-  .css-styles-chain-home #launch-note {
-    margin: 0.35rem 0 0;
-  }
-
-  .css-styles-chain-home #launch-note:empty {
-    display: none;
-  }
-
   .css-styles-chain-home .lesson {
     margin-top: 2rem;
   }
@@ -226,19 +190,3 @@ import GitHubLink from '../../../components/GitHubLink.astro';
   }
 </style>
 
-<script>
-  const row = document.querySelector('.css-styles-chain-home .launch-row');
-  const note = document.querySelector('#launch-note');
-  row?.addEventListener('click', (event) => {
-    const link = (event.target as Element | null)?.closest('a[data-window]');
-    if (!(link instanceof HTMLAnchorElement)) return;
-    event.preventDefault();
-    const opened = window.open(link.href, link.dataset.window || '_blank', 'popup=yes,width=1200,height=840');
-    if (!opened) {
-      if (note) note.textContent = 'The browser blocked the window. Allow popups for this site, then click again.';
-      return;
-    }
-    if (note) note.textContent = '';
-    opened.focus();
-  });
-</script>

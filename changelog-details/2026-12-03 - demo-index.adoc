@@ -1,0 +1,6 @@
+= 2026-12-03 — Demo index
+
+* `.demo-band` is the live surface on the page. `.demo-index` is a segue: the label Index, the site’s own column, and underlined links.
+* A pop-out link tries `window.open` with a popup window. If the browser blocks that, it opens a new tab. With scripts off, the link’s `target="_blank"` is the same fallback.
+* The front door of CSS styles chain, the Open Terminal variant list, and plan-stack’s suite link are indexes. plan-stack’s screenshot is a figure again.
+* The check in “What you are seeing” is on the first line, and the bottom of the mark meets that line’s baseline.

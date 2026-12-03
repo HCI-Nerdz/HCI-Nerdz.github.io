@@ -1,5 +1,12 @@
 = Changelog
 
+== 2026-12-03 — Demo index
+
+* A page that only links out to a demo uses an Index in the column, not the Demo band. The words are underlined and carry a pop-out mark. The click opens a window, and a new tab if that window is blocked.
+* CSS styles chain’s front door, the Open Terminal layout list, and plan-stack were that kind of page. The still on plan-stack stays a figure.
+* Checks in “What you are seeing” sit on the baseline of the first line.
+* link:changelog-details/2026-12-03%20-%20demo-index.adoc[Details]
+
 == 2026-12-03 — Prologues and Decisions in 4D
 
 * Each demo opens with a Prologue: a short scene, then what the live surface is for.
