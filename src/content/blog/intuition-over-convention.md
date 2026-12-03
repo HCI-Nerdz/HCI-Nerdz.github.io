@@ -1,30 +1,30 @@
 ---
 title: "Human intuition over backwards convention"
-description: "Consistency with the past has value — but it is not absolute. When a convention inverts human meaning, fix it."
+description: "Shared habits are worth respecting until an established convention works directly against how people think. Paying the migration cost once beats living with backwards friction forever."
 pubDate: 2026-08-01
 tags: ["intuition", "convention", "semantics"]
 image: ../../assets/article-thumbs/intuition-over-convention.svg
 ---
 
-Industry convention is often treated as sacred. That is lazy HCI.
+File dialogs that cannot open both files and folders from the same picker. Start menus that ignore the exact word people type. Marketplace install snippets that paste as invalid YAML. Filters that hide the participation mode people actually use. Push back on broken defaults like these and the standard defense is always the same: that is just industry convention.
 
-Consistency has value. Shared muscle memory has value. Neither is absolute truth. When a convention is fundamentally backwards from human intuition and creates compounding inconvenience, it should be corrected — no matter how established it is.
+Consistency and shared muscle memory have real value, yet treating legacy habits as untouchable is lazy HCI. When a convention runs directly backwards from human intuition and compounds daily friction, it needs to be fixed regardless of how established it is.
 
 > The inconvenience of migration is temporary. The inconvenience of living with a backwards convention is permanent and compounding.
 
-That line came out of reverse-quote semantics work across shells. It applies just as hard to GUIs: file dialogs that cannot open files and folders in one place, Start-menu keywords that refuse the word people already type, install snippets that paste as invalid YAML, filters that hide the participation mode people actually use.
+That line came out of working through reverse-quote semantics across shells, and it applies just as hard to graphical interfaces.
 
-## Cognition is not a style guide
+## Match how people plan actions
 
-In [Why the human brain prefers Procedural and Functional Paradigms](https://ryanjohnson.website/why-the-human-brain-prefers-procedural-and-functional-paradigms/), the claim is that thought is abstracted action — prefrontal machinery evolved to plan sequences and functional groupings, not to worship categorical cages. Joe Armstrong's critique of OO (functions and data locked in the same cage) is a cognitive argument as much as a language one.
+In [Why the human brain prefers Procedural and Functional Paradigms](https://ryanjohnson.website/why-the-human-brain-prefers-procedural-and-functional-paradigms/), I argue that thought is abstracted action: prefrontal machinery evolved to plan sequences and functional groupings rather than sort everything into rigid categorical boxes. Joe Armstrong's critique of object-oriented programming (functions and data locked inside the same class cage) is as much a cognitive argument as a language-design one.
 
-Interfaces inherit the same bias. Group tools by *what they do together for a goal*, not by an org chart of widget categories. Progressive disclosure is procedural planning made visual: show the next clear step, deepen on demand.
+Interfaces inherit that same bias. Tools make far more sense when grouped by *what they do together for a goal* instead of by an org chart of widget categories. Progressive disclosure works because it mirrors procedural planning visually: show the next clear step, then deepen on demand.
 
 ## Day-1 naming and mental models
 
-Antora's naming confusion, marketplace install snippets, and "Files" keyword registration for alternative explorers are all versions of the same mistake: the product refuses the mental model people bring on day one, then blames the user for not learning the priesthood.
+Antora's confusing terminology, brittle marketplace install snippets, and alternative file explorers that fail to register the "Files" keyword all share the same failure mode. The product refuses the mental model people bring on day one, then blames the user for not memorizing insider jargon.
 
-HCI Nerdz's job is to side with the mental model when the priesthood is inverted.
+When legacy jargon and day-one intuition pull in opposite directions, HCI Nerdz sides with the user's mental model.
 
 ## Sibling note
 

@@ -1,35 +1,35 @@
 ---
 title: "Theme as a contract"
-description: "Previews, diagrams, and chrome that refuse the host theme are not aesthetic preferences — they break immersion and trust."
+description: "When a preview pane, diagram, or plugin ignores your editor's dark theme, it breaks visual trust and makes the surface feel bolted on."
 pubDate: 2026-08-01
 tags: ["theme", "preview", "accessibility"]
 image: ../../assets/article-thumbs/theme-is-a-contract.svg
 ---
 
-If you work in a dark editor and the preview pane paints a light brochure, the tool is telling you the preview is someone else's product bolted on. That is not a polish issue. It is a contract violation between host and guest.
+Open a preview pane inside a dark-themed editor and get hit with a blinding white page, and you immediately feel the seam. The preview stops feeling like part of your workspace and starts looking like somebody else's brochure stapled onto the side. Respecting the host theme goes deeper than visual polish; it is a basic contract between host and guest surfaces.
 
-## What theme fidelity means
+## What theme fidelity looks like in practice
 
-Editor chrome already publishes tokens: backgrounds, link colors, selection, borders. Markdown preview often respects them. AsciiDoc and diagram stacks frequently do not — hard-coded light code blocks, always-underlined links that dim on hover into unreadability, Mermaid SVGs with baked fills that fight light and dark alike.
+Modern editors already publish color tokens for backgrounds, link colors, selections, and borders. Built-in Markdown previews usually pick them up, while AsciiDoc extensions and diagram renderers routinely ignore them: hard-coded light code blocks, permanently underlined links that dim into unreadable contrast on hover, and Mermaid SVGs with baked-in fills that clash with light and dark themes alike.
 
-The rule HCI Nerdz pushes:
+The baseline HCI Nerdz pushes is straightforward:
 
-- Inherit host tokens (`editor.background`, `textLink.foreground`, and friends)
-- Emit CSS variables with fallbacks for diagrams so one asset survives theme switches
-- Treat preview as part of the editor, not a marketing iframe
+- Inherit host tokens (`editor.background`, `textLink.foreground`, and the rest of the palette) instead of hard-coding colors.
+- Emit CSS variables with sensible fallbacks inside diagrams so a single asset survives theme switches cleanly.
+- Style preview panes as first-class editor surfaces rather than isolated marketing iframes.
 
-That approach shows up in Mermaid CSS-var work under OpenShellOrg and in Valentus / Antora supplemental theming under [antora-supplemental](https://github.com/antora-supplemental) for docs publishing.
+That same discipline drives our Mermaid CSS-variable work under OpenShellOrg and our Valentus and Antora supplemental theming under [antora-supplemental](https://github.com/antora-supplemental) for documentation publishing.
 
-## Motion has a theme contract too
+## Motion formats carry a contract too
 
-DevCentr's [Brand and UI Motion Formats](https://docs.devcentr.org/general-knowledge/explanation/brand-motion.html) note is not only about SVG vs Lottie vs Rive. It is about *portable harbor*: marks you can read in git, agent-edit, and embed without shipping a player "just because." Interactive motion can be worth a runtime when the job is interactive. A looping logo rarely is.
+DevCentr's [Brand and UI Motion Formats](https://docs.devcentr.org/general-knowledge/explanation/brand-motion.html) note compares SVG, Lottie, and Rive with a practical constraint in mind: whether an asset stays readable in git, easy for an agent or developer to inspect, and safe to embed without shipping an extra runtime player "just because." When a surface genuinely needs interactive motion, paying for a dedicated runtime can make sense. A looping logo almost never justifies it.
 
-HCI takeaway: pick the format that matches the job, keep an SVG twin when the interactive export is binary, and do not tax every page with a motion runtime that the surface does not need.
+Pick the format that fits the actual interaction, keep a clean SVG twin whenever the interactive export is binary, and avoid taxing every page with a motion runtime it never uses.
 
-## Load budgets are theme's cousin
+## Load budgets sit right next to theme
 
-DevCentr's notes on [UI-heavy web applications](https://docs.devcentr.org/home/architecture/ui-heavy-web-apps.html) stress deliberate load budgets: what ships on the critical path before the inbox, map, or list is interactive. Theme fidelity without a lean first paint is still a broken first impression. Framework choice does not fix a critical path that pulls telemetry, flags, and half the suite before first interaction.
+DevCentr's notes on [UI-heavy web applications](https://docs.devcentr.org/home/architecture/ui-heavy-web-apps.html) focus on deliberate load budgets: what actually belongs on the critical path before an inbox, map, or list becomes interactive. Matching the user's color scheme only gets you halfway if first paint stalls behind telemetry, feature flags, and half an app suite before the user can click anything. No framework choice saves an overloaded critical path.
 
 ## Bottom line
 
-Theme is how the product says "I live here with you." When the surface refuses the host, it is declaring independence from the user's environment — and that declaration costs trust.
+Matching the host theme is how an embedded surface signals that it belongs in the user's workspace. Ignoring that environment makes the tool feel foreign, and every jarring white box or sluggish load chips away at trust.

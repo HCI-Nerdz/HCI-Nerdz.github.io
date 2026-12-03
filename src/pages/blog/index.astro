@@ -11,14 +11,14 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
 
 <BaseLayout
   title="Blog · HCI Nerdz"
-  description="Essays on HCI, UI, and UX — respecting cognition, product representation, and heirloom software."
+  description="Essays on human-computer interaction, interface design, and software that respects how people actually work."
   active="blog"
 >
   <main class="shell page">
     <h1>Blog</h1>
     <p class="lede">
-      Essays and observations. For org updates, see
-      <a href="/news/">News</a>.
+      Essays and design notes on interfaces, desktop software, and developer tools. For project
+      updates and new releases, see <a href="/news/">News</a>.
     </p>
     <div data-entry-region data-entry-url>
       <EntrySearch id="blog-filter" label="Filter" placeholder="Essay title or topic" />

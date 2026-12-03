@@ -1,39 +1,29 @@
 ---
 title: "Broken links after a URL rename"
-description: "Fixing a confusing docs path breaks every README, nav file, and citation that copied the old URL verbatim."
+description: "Renaming a confusing docs path breaks every README, nav file, and citation that copied the old URL verbatim, turning a clean edit into an afternoon of link hunting."
 pubDate: 2026-08-11
 draft: false
 tags: ["devx", "naming", "docs", "reference-integrity", "labels-versus-wires", "url"]
 image: ../../assets/article-thumbs/broken-links-after-a-url-rename.svg
 ---
 
-Rename a docs URL for clarity, and **broken links** show up everywhere that baked `https://…/old-path` as if it were an API — READMEs, Antora nav, blog citations, CI configs.
+You clean up an awkward documentation URL so the path finally matches what the page covers. Five minutes later, **broken links** start turning up in every README, Antora nav file, blog citation, and CI config that hardcoded `https://…/old-path` as if it were a stable API.
 
-The rename was usually correct. The afternoon of grepping strangers' strings is still yours.
+The rename itself was usually the right call. You still lose an afternoon grepping through other repositories for strings you didn't realize depended on yours.
 
 <img class="concept-icon" src="/images/an-alternative-to-urls/icon.svg" width="168" height="128" alt="Stable content core with a detachable name tag" />
 
 ## URLs are for people
 
-You may not believe it, but URLs are really for people — readable places you can share and remember.
-They should not be the *only* way systems find the thing.
+URLs work best as readable addresses humans can share, scan, and remember. The trouble starts when they double as the *only* handle software systems have for finding a document.
 
-When another project's docs treat your path as a hard dependency, a rename does not just update a bookmark.
-It breaks a promise those projects never knew they had made.
+Once another project's docs hardcode your URL path, renaming it breaks an implicit contract neither side explicitly signed up for. Package registries figured out a better model for code years ago with reverse-dependent graphs, so maintainers can see who relies on a package before changing it. Prose and documentation sites never got an equivalent standard, which leaves us finding broken consumers after the fact or asking an AI to *guess* which repositories might be referencing the old path.
 
-Package registries already know a healthier pattern for code: reverse dependents.
-Prose and sites never got that standard.
-So we keep discovering consumers the hard way — or we ask an AI to *guess* which trees matter.
+## What a healthy workflow looks like
 
-## What “good” feels like
+Imagine moving a guide or revising its human-facing slug without breaking anything that depended on *the content*. Any downstream reference that displays the old title or path updates cleanly because the producer knows who points to it, or better yet, because dependents bound to content identity instead of storing the display path in the first place.
 
-You move a guide.
-You change the human-facing title.
-Nothing that depended on *the content* breaks.
-Anything that still shows the old human-facing name updates because the system knows who was pointing at it — or because dependents never stored the pretty path as identity in the first place.
-
-Less attention spent on string archaeology.
-More attention on the change you meant to make.
+That puts your time back on the actual documentation change instead of string archaeology across half your repos.
 
 ## Where to go next
 

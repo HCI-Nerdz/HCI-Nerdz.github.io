@@ -1,65 +1,59 @@
 ---
 title: "A visitor-first GitHub repository homepage"
-description: "Open a GitHub repository and the first screen is mostly a file list, plus empty sidebar boxes for Releases and Packages. The README, which explains what the project actually does, sits below the fold."
+description: "Open a GitHub repository and the first screen is mostly a file list flanked by empty Releases and Packages boxes, while the README explaining what the project does sits below the fold."
 pubDate: 2026-08-08
 tags: ["github", "product-representation", "progressive-disclosure", "discoverability", "attention"]
 image: ../../assets/article-thumbs/when-the-file-tree-owns-the-first-viewport.svg
 ---
 
-Most people who land on a GitHub repository are not there to publish a release. They are visitors: readers, evaluators, maybe future contributors. The page still behaves like a maintainer console that happens to be public.
+Click a link to a GitHub repository you have never seen before, and the first screen greets you with a directory listing and two empty sidebar boxes announcing "No releases published" and "No packages published." To find out what the project actually does, you have to scroll past the file tree to reach the README. Most people landing on a repository are visitors evaluating the tool, reading docs, or deciding whether to contribute, yet the homepage still acts like a maintainer console that happens to be public.
 
-Empty **Releases** and **Packages** boxes keep their spots in the sidebar even when nothing is published. "No releases published" is a setup prompt for the owner, not useful information for a visitor. The About column often repeats stars, watching, and forks that are already in the header, and adds a **Readme** jump that is redundant when the README is right there and misleading when there is none. Above all, the **file browser takes up the first screen**. The project explanation waits underneath a directory listing that owners already know how to reach under Code.
+Those empty **Releases** and **Packages** boxes hold their sidebar slots even when a repo has never published either one, putting owner setup prompts in front of every reader. Meanwhile, the About column repeats stars, watching, and forks that already sit in the header, and adds a **Readme** jump link that is redundant when a README is right below and misleading when none exists. Above all, the **file browser claims the first viewport**, pushing the project explanation underneath a directory listing that maintainers already know how to open under Code.
 
-That puts maintainer concerns ahead of the people arriving later, much like [when the UI hides what counts](/blog/when-the-ui-hides-what-counts/).
-
-I filed this upstream as [Repo homepage should be visitor-first…](https://github.com/orgs/community/discussions/204347). Outside GitHub, Anish made a related case in early 2026: [GitHub Needs a Meaning First Makeover](https://anish95.medium.com/github-needs-a-meaning-first-makeover-in-2026-d3fb4d42e27d).
+Putting maintainer scaffolding ahead of visitors follows the same pattern I wrote about in [when the UI hides what counts](/blog/when-the-ui-hides-what-counts/). I filed this upstream as [Repo homepage should be visitor-first…](https://github.com/orgs/community/discussions/204347), and outside GitHub, Anish made a related case in early 2026 in [GitHub Needs a Meaning First Makeover](https://anish95.medium.com/github-needs-a-meaning-first-makeover-in-2026-d3fb4d42e27d).
 
 ## What visitors actually need
 
-The first screen has a limited budget. Progressive disclosure is on the [principles](https://hci-nerdz.github.io/docs/hci-nerdz/principles/) list for a reason: show what people came for first, and reveal extra controls when asked.
+The first viewport has a tight attention budget. Progressive disclosure is on the [principles](https://hci-nerdz.github.io/docs/hci-nerdz/principles/) list for a reason: lead with what people came to see, and reveal secondary controls when asked.
 
-Two changes work together here:
+Two changes work well together here:
 
-1. **Hide empty sidebar sections by default.** Only show sections that have real content. Keep the useful baseline when present—description and topics, website, Activity, Contributors—alongside Pin, Watch, Fork, and Star in the header. Owners still need a way to *add* Releases and Packages, without leaving permanent "none yet" placeholders up for everyone else.
-2. **Put README before the file tree.** Use sticky secondary tabs—**README** | **Code**—defaulting to README when one exists, or put the README above a collapsed or lower file tree. Switching to the files stays one click away, and the project explanation stops sitting under a directory listing.
+1. **Hide empty sidebar sections by default.** Only render sections that have real content. Keep the useful baseline when present (description, topics, website, Activity, and Contributors) alongside Pin, Watch, Fork, and Star in the header. Owners still need a clear way to *add* Releases and Packages, without leaving permanent "none yet" placeholders up for everyone else.
+2. **Put the README ahead of the file tree.** Use sticky secondary tabs (**README** | **Code**) that default to README whenever one exists, or place the README above a collapsed or lower file tree. Browsing files stays one click away, and the project explanation stops sitting beneath a directory listing.
 
-Neither change removes Releases or Packages when a repo uses them, and neither hides owner controls from owners. Only what shows up by default changes for visitors.
+Neither change removes Releases or Packages from repos that use them, and neither takes controls away from maintainers. Only the default visitor view gets calmer.
 
 ## Owner affordance without visitor tax
 
-Empty space in the sidebar does not need to look broken. It can stay quiet until a maintainer hovers over it.
-
-A small `+` / **Add section** control on hover opens a short list of sections the owner can add. Hovering an item expands a one-line explanation ("Releases — publish versioned binaries and notes"). That keeps onboarding available for maintainers without putting setup prompts in front of every visitor.
-
-If a repo has no README, drop the **Readme** link from About.
+Empty sidebar space stays clean when it remains quiet until a maintainer hovers over it. A small `+` / **Add section** control on hover can open a short list of sections the owner can turn on, with hovering an item expanding a one-line explanation ("Releases: publish versioned binaries and notes"). That keeps onboarding accessible for maintainers without turning every visitor's screen into a setup checklist. And if a repo has no README at all, drop the **Readme** link from About.
 
 ## Mockups
 
-Each step builds on the previous one, using a repo with no releases or packages where the empty boxes take up the most space.
+Each mockup builds on the previous step, using a repo with no releases or packages where the empty boxes take up the most room.
 
-**Current** — empty Releases / Packages and files-first layout:
+**Current:** empty Releases and Packages boxes with a files-first layout.
 
 ![Current GitHub repo page showing empty Releases and Packages](/images/github-repo-visitor-first/current-github-repo-page.png)
 
-**Proposed** — README first; empty sections hidden; owner `+` control:
+**Proposed:** README first, empty sidebar sections hidden, and a quiet owner `+` control.
 
 ![README-first layout with minimal sidebar](/images/github-repo-visitor-first/poc-readme-first-minimal-sidebar.png)
 
-**Same layout** — hover `+` → add sections with brief descriptions:
+**Hovering `+`:** reveals an add-section menu with brief descriptions for maintainers.
 
 ![Sidebar hover add-section menu cropped](/images/github-repo-visitor-first/poc-sidebar-hover-add-sections.png)
 
-**Code tab** — file browser when you want it; minimal sidebar retained:
+**Code tab:** the file browser stays one click away, keeping the minimal sidebar.
 
 ![Code tab showing file browser with minimal sidebar](/images/github-repo-visitor-first/poc-code-tab-files.png)
 
-Users already work around this with extensions like Refined GitHub and GitHub-Defreshed. Those workarounds show how many people want a calmer page, even though visitors should not need an extension to get a sensible default.
+People already patch around this with browser extensions like Refined GitHub and GitHub-Defreshed. Those workarounds show how many users want a quieter page, though visitors should not need an extension just to get a sensible default.
 
 ## Where to go next
 
-Recipes and the full non-goals list are in the docs:
+Recipes and the full non-goals list live in the docs:
 
-- **Docs** — [Visitor-first repo homepage](https://hci-nerdz.github.io/docs/hci-nerdz/visitor-first-repo-homepage/)
-- **Upstream** — [Community discussion #204347](https://github.com/orgs/community/discussions/204347)
+- **Docs:** [Visitor-first repo homepage](https://hci-nerdz.github.io/docs/hci-nerdz/visitor-first-repo-homepage/)
+- **Upstream:** [Community discussion #204347](https://github.com/orgs/community/discussions/204347)
 
-GitHub can hide empty sidebar sections without waiting on a full layout rewrite, and default to README | Code tabs (or README above the tree) whenever a README exists.
+GitHub could hide empty sidebar sections immediately without waiting on a full layout rewrite, and default to README | Code tabs (or README above the tree) whenever a README exists.

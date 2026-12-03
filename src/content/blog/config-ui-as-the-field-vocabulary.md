@@ -1,34 +1,34 @@
 ---
 title: "Showing every valid key in a config UI"
-description: "Opening a config file only tells you which keys were saved, not which keys the program actually accepts. A real config UI should display the full list of valid fields, including the ones still at their defaults."
+description: "A config file only lists the keys someone wrote down, leaving every unset option invisible. A useful config UI reads the schema and shows the full set of valid fields, including defaults."
 pubDate: 2026-08-17
 draft: false
 tags: ["settings", "config", "schema", "field-discovery", "product-representation", "dconf"]
 image: ../../assets/article-thumbs/config-ui-as-the-field-vocabulary.svg
 ---
 
-Open a `terraform.tfvars` file and you might see two keys: `region` and `environment`. The rest of the module's inputs — the ones reused across every stack you have ever copied — live in `variables.tf`, in the provider schema, or in last quarter's example that someone deleted. The file shows what was saved. It stays silent about what you are *allowed* to save.
+Open a `terraform.tfvars` file and you might only see two keys: `region` and `environment`. The rest of the module's inputs (the ones reused across every stack you have ever copied) live somewhere else: in `variables.tf`, in the provider schema, or in last quarter's example file that someone already deleted. The file shows what was saved, while saying nothing about what you are *allowed* to save.
 
-The same problem shows up in INI, YAML, TOML, SDLang, `cfg`, and JSON files. Syntax is not vocabulary. A form needs the second document: types, enums, defaults, and a one-line *why*. Without it, a generic "config GUI" can only replay the two keys already in the file.
+The same blind spot turns up in INI, YAML, TOML, SDLang, `cfg`, and JSON files. Knowing a file's syntax tells a UI nothing about its vocabulary. To build a real settings form, the tool needs a second source describing types, enums, defaults, and a short explanation of what each key does. Without that schema, a generic config GUI can only echo back the two keys already sitting on disk.
 
 ![Sparse config text on the left; schema-backed settings rows including unused fields on the right](/images/uniconfig/config-vocabulary-split.png)
 
 ## Settings as a shared field list
 
-[Making settings follow the activity](/blog/making-settings-follow-the-activity/) is about *where* a settings surface sits relative to work. This is the cousin problem: *what the surface is allowed to name* when the artifact is a file some other team authored.
+Where [Making settings follow the activity](/blog/making-settings-follow-the-activity/) asks *where* a settings surface should sit relative to work, this is the companion question: *what keys can that surface even show* when the underlying artifact is a file authored by another team?
 
-GNOME already answers it for apps that opt in. Ship a `.gschema.xml`; `dconf-editor` renders keys the application never wrote to disk. KDE's KConfigXT is the same contract in XML. Windows ADMX templates generate Policy UI from a catalog. Developers get SchemaStore plus hover text inside the editor — discovery as autocomplete, not as a Control Panel.
+Desktop environments already solved this for apps that opt into their ecosystems. On GNOME, shipping a `.gschema.xml` lets `dconf-editor` display keys an application has never written to disk. KDE's KConfigXT sets up the same contract in XML, and Windows ADMX templates generate Group Policy UI straight from a catalog. In code editors, developers get SchemaStore plus hover docs, which helps with autocomplete while typing, though it stops short of giving you a real Control Panel.
 
-None of those products will open a `terraform.tfvars` file *and* a `.gitconfig` *and* a `dub.sdl` with the same widgets, then remember the path after you touch it. Elektra tried the hierarchical mount. Augeas tried `/files/etc`. Schema-to-form toys (JSON Schema form builders) try the on-the-fly slice. The durable design is all three: **storage plugins, a schema catalog, one panel**.
+None of those systems will open a `terraform.tfvars`, a `.gitconfig`, and a `dub.sdl` with the same widgets, then remember the file path after you edit it. Prior tools each grabbed one piece of the puzzle: Elektra built a hierarchical mount, Augeas mapped configs under `/files/etc`, and JSON Schema form builders render ad-hoc forms on the fly. A durable solution combines all three pieces into one stack: **storage plugins, a schema catalog, and one panel**.
 
 ![Three planes: file formats at the bottom, schema catalog in the middle, generic panel on top](/images/uniconfig/config-three-planes.png)
 
 ## Schema minus instance
 
-The useful default view is the schema minus what is already in the file — unset optional fields sitting there in muted type, with an include toggle, so you can discover `user.email` the same way dconf-editor shows keys GNOME apps left at default.
+The most helpful default view shows the schema minus what is already written to the file: unset optional fields listed in muted type with a toggle to include them. That way you can discover `user.email` in `.gitconfig` the same way `dconf-editor` reveals GNOME keys still sitting at their defaults.
 
-Arbitrary maps (`tags = { anything: anything }`) remain hostile. HCL *programs* are not settings documents. Those need domain adapters; they should not poison the INI path. SDLang is a decent profile carrier because metadata does not have to hide in a comment convention JSON never grew.
+Some formats still push back. Arbitrary maps (`tags = { anything: anything }`) remain awkward in flat forms, and full HCL *programs* require domain-specific adapters rather than forcing edge cases into the plain INI path. For the schema profiles themselves, SDLang makes a practical carrier because metadata lives cleanly in the format without relying on comment hacks that JSON never standardized.
 
-Dev-Centr is shipping that stack as **UniConfig Config Panel**: a D library for the tree, a dlangui desktop for the panel, SDLang profiles for globs. The HCI claim does not depend on the toolkit. It depends on treating field vocabulary as a first-class UI, not as something the last author happened to type.
+Dev-Centr is shipping this architecture as **UniConfig Config Panel**, built with a D library for the tree, a dlangui desktop frontend for the panel, and SDLang profiles matched by glob. The toolkit itself is secondary. The real shift is treating a format's full field vocabulary as part of the UI rather than limiting people to whatever the previous editor happened to type.
 
 Docs: [UniConfig](https://docs.devcentr.org/uniconfig/). Record: [Config files get a Control Panel](https://devcentr.org/news/2026-08-17-config-files-get-a-control-panel).
