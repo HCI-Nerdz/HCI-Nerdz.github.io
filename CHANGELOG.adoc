@@ -1,5 +1,12 @@
 = Changelog
 
+== 2026-12-03 — Prologues and Decisions in 4D
+
+* Each demo opens with a Prologue: a short scene, then what the live surface is for.
+* Decision Flow’s prologue keeps the 4D note short and links the essay `/blog/decisions-in-4d/`.
+* Blog posts carry a BlogPosting record in the page HTML.
+* link:changelog-details/2026-12-03%20-%20prologues-and-decisions-in-4d.adoc[Details]
+
 == 2026-12-02 — Demo band and Decision Flow
 
 * Interactive demo regions break out to the width of the screen and carry a Demo mark, so the essay column and the demo are not the same surface.

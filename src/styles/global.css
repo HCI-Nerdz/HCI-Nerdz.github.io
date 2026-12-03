@@ -528,6 +528,13 @@ html:not([data-theme='dark']) .theme-icon-moon {
   margin-inline: auto;
 }
 
+.prologue .eyebrow {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
 /* The essay stays in the column. The demo breaks out to the screen edges. */
 .demo-band {
   --demo-pad: max(1rem, calc((100vw - min(100vw - 2rem, var(--max))) / 2));

@@ -1,0 +1,6 @@
+= 2026-12-03 — Prologues and Decisions in 4D
+
+* Demo pages open with a Prologue in the site column. About half of it is a moment, and half is what the demo lets you do. The demo band still marks where the live surface starts.
+* The Decision Flow prologue names width, height, depth, and the sequence, then links Decisions in 4D for the rest.
+* Essay `/blog/decisions-in-4d/`.
+* Each blog article page includes a BlogPosting JSON-LD block whose headline is the visible title.

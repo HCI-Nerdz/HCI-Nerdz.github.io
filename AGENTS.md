@@ -17,6 +17,7 @@ Philosophy: [/blog/titles-as-orientation/](/blog/titles-as-orientation/) · http
 
 - News: `src/content/news/` · RSS `/news/rss.xml` — outward / shared record
 - Blog: `src/content/blog/` · RSS `/blog/rss.xml` — inward / essays
+- Demo pages open with a **Prologue** in the site column, then the demo band. About half a recognizable moment, half what the reader can do next. Detail: `dev-centr/agent-rules` `general/story-and-explanation.md`.
 - Demos: `/demos/` via `src/lib/demos.ts` (in-site under `/demos/<slug>/`). Categories are **industry-familiar UI domains** (navigation, windowing, settings, …) — not the pattern names. Each demo requires `releasedAt` + `modifiedAt` (ISO `YYYY-MM-DD`). Index: accordion per domain (closed by default; hash deep-links open a panel); Sort by Release Date | Updated (`localStorage` `hci-demos-date-mode`). Cards use resting-lanczos WebP tiers (`public/demo-shots/`, `pnpm shots`). Context Edge is a **family** (Map / Modal / Path shots) — do not thumb only the desk or hub href. CSS `VizCard` is the fallback when tiers are missing.
 - Docs hub: `https://hci-nerdz.github.io/docs/`
 - Deploy: Astro 5 → `dist/` via GitHub Pages Actions
@@ -25,7 +26,7 @@ Philosophy: [/blog/titles-as-orientation/](/blog/titles-as-orientation/) · http
 
 - Scoped UX architecture: many small tools under one roof; feedforward is interaction-layer, not a synonym
 - Literature for Scoped UX: `HCI-Nerdz/docs` `literature/scoped-ux-architecture/` (Gemini export + PDF); catalog `/docs/hci-nerdz/literature.html`
-- Decision Flow (earlier name: instruction flows): essay `/blog/navigating-by-content/` (title *Navigating by content*); demo `/demos/instruction-flow/`; Antora package `@antora-supplemental/instruction-flow` (`asciidoc-interactive`); literature `HCI-Nerdz/docs` `literature/instruction-flows/` — not the URL-identity symptom demo `/demos/broken-links-after-a-url-rename/`
+- Decision Flow (earlier name: instruction flows): essay `/blog/decisions-in-4d/` (title *Decisions in 4D*) for the time dimension; essay `/blog/navigating-by-content/` (title *Navigating by content*); demo `/demos/instruction-flow/`; Antora package `@antora-supplemental/instruction-flow` (`asciidoc-interactive`); literature `HCI-Nerdz/docs` `literature/instruction-flows/` — not the URL-identity symptom demo `/demos/broken-links-after-a-url-rename/`
 - Pass-through extensions: demo `/demos/pass-through-extensions/`; Windows helper `HCI-Nerdz/pass-through-extensions`
 - Open-with interrupt: essay `/blog/choosing-a-file-handler-without-the-context-menu/` (301 from `/blog/when-double-click-skips-the-choice/`); docs `open-with-interrupt` (implementation recipes)
 - Visitor-first repo homepage: essay `/blog/when-the-file-tree-owns-the-first-viewport/`; docs `visitor-first-repo-homepage`; upstream https://github.com/orgs/community/discussions/204347
