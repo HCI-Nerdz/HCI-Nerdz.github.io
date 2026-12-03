@@ -199,8 +199,9 @@ html[data-theme='dark'] {
 
 /*
   Bricolage Grotesque (OFL), self-hosted from @fontsource-variable/bricolage-grotesque.
-  Homepage section headings. The standard file's fvar is opsz 12..96 default 96,
-  wght 200..800 default 800, wdth 75..100 default 100.
+  Homepage section headings and the top bar. The standard file's fvar is opsz 12..96
+  default 96, wght 200..800 default 800, wdth 75..100 default 100. Set opsz and weight
+  explicitly: an unset weight falls back to 800.
 */
 @font-face {
   font-family: "Bricolage Grotesque";
@@ -267,6 +268,9 @@ img {
   border-bottom: 1px solid var(--line);
   background: var(--header-bg);
   backdrop-filter: blur(12px);
+  font-family: var(--font-section);
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 32, "wdth" 100;
 }
 
 .brand {
@@ -276,7 +280,7 @@ img {
   gap: 0.65rem;
   color: var(--paper);
   text-decoration: none;
-  font-family: var(--font-body);
+  font-family: inherit;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
@@ -300,7 +304,7 @@ img {
   align-items: center;
   flex-wrap: nowrap;
   gap: 0.35rem 0.9rem;
-  font-family: var(--font-body);
+  font-family: inherit;
   font-size: 0.95rem;
   font-weight: 600;
 }
@@ -309,6 +313,7 @@ img {
   color: var(--paper-muted);
   text-decoration: none;
   white-space: nowrap;
+  font-weight: 600;
 }
 
 .nav-link:hover,
@@ -354,10 +359,12 @@ img {
   gap: 0.15rem;
   min-width: 2.4rem;
   padding: 0 0.45rem;
-  font-family: var(--font-display);
+  font-family: inherit;
   font-weight: 650;
   font-size: 0.85rem;
   letter-spacing: 0.04em;
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 32, "wdth" 100;
 }
 
 .theme-toggle {
@@ -425,9 +432,11 @@ html[lang='fr'] .lang-trigger .lang-code[data-code='fr'] {
   border-radius: 0.3rem;
   background: transparent;
   color: var(--paper);
-  font-family: var(--font-display);
+  font-family: inherit;
   font-weight: 650;
   font-size: 0.9rem;
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 32, "wdth" 100;
   cursor: pointer;
 }
 
@@ -1112,22 +1121,25 @@ html[data-theme="dark"] .hero-eye {
 
 /* Home page bands after Principles. Copy stays in the column; the wash and its
    top edge run to the viewport. Two wide ovals, in a pair of palette colors,
-   are centered just above the seam. They overlap and ease against each other.
-   The upper oval adds light where it crosses the lower one.
-   Each oval's color is 136rem across (twice the column) and about twice as
-   tall as the first lamps, so a slow drift barely changes the section. The
-   pseudo-elements stay viewport-wide (100vw) so the gradients paint as
-   backgrounds without widening the mobile layout viewport. */
+   sit inside the band they introduce and ease against each other. The upper
+   oval adds light where it crosses the lower one.
+   Each oval's color is 136rem across (twice the column) and tall, so a slow
+   drift barely changes the section. The paint box is exactly that section's
+   height, so the lamps cannot spill into the band above. The boxes stay
+   viewport-wide (100vw) so the gradients paint as backgrounds without
+   widening the mobile layout viewport. */
+/* Initial values must be computationally independent. rem and em are rejected,
+   and Chrome then ignores the whole @property rule. */
 @property --lamp-dx {
   syntax: "<length>";
   inherits: false;
-  initial-value: 0rem;
+  initial-value: 0px;
 }
 
 @property --lamp-h {
   syntax: "<length>";
   inherits: false;
-  initial-value: 48rem;
+  initial-value: 768px;
 }
 
 main.shell > .section:has(#principles-heading) ~ .section {
@@ -1145,43 +1157,43 @@ main.shell > .section:has(#principles-heading) ~ .section::after {
   background-repeat: no-repeat;
 }
 
-/* Band, hairline, and the first lamp. The box starts above the seam so the
-   oval can fade out upward. The center sits 1.5rem above the seam. The peak
-   stays on that line; a long tail is what makes the oval tall. */
-main.shell > .section:has(#principles-heading) ~ .section::before {
-  z-index: -2;
-  top: -42rem;
+/* Band, hairline, and the lamps. The paint box matches the section, so a
+   background is clipped to that band. The oval center sits where the color
+   has just faded out, so the top edge stays clear instead of cutting the peak. */
+main.shell > .section:has(#principles-heading) ~ .section::before,
+main.shell > .section:has(#principles-heading) ~ .section::after {
+  top: 0;
   bottom: 0;
   left: 50%;
   width: 100vw;
+  height: auto;
   transform: translateX(-50%);
+}
+
+main.shell > .section:has(#principles-heading) ~ .section::before {
+  z-index: -2;
   --lamp-dx: -33.6rem;
   --lamp-h: 36rem;
   background-image:
     linear-gradient(var(--line), var(--line)),
     radial-gradient(
-      ellipse calc(136rem / 0.72) var(--lamp-h) at calc(50% + var(--lamp-dx)) 40.5rem,
+      ellipse calc(136rem / 0.72) var(--lamp-h) at calc(50% + var(--lamp-dx)) calc(var(--lamp-h) * 0.72),
       var(--glow-a) 0%,
       color-mix(in srgb, var(--glow-a) 34%, transparent) 16%,
       transparent 72%
     ),
     linear-gradient(var(--section-band), var(--section-band));
-  background-size: 100% 1px, 100% 100%, 100% calc(100% - 42rem);
-  background-position: 0 42rem, 0 0, 0 42rem;
+  background-size: 100% 1px, 100% 100%, 100% 100%;
+  background-position: top left, 0 0, 0 0;
   animation: section-glow-a 36s ease-in-out infinite alternate;
 }
 
 main.shell > .section:has(#principles-heading) ~ .section::after {
   z-index: -1;
-  top: -1.5rem;
-  left: 50%;
-  width: 100vw;
-  height: 80rem;
-  transform: translate(-50%, -50%);
   --lamp-dx: 33.6rem;
   --lamp-h: 32rem;
   background-image: radial-gradient(
-    ellipse calc(136rem / 0.72) var(--lamp-h) at calc(50% + var(--lamp-dx)) 50%,
+    ellipse calc(136rem / 0.72) var(--lamp-h) at calc(50% + var(--lamp-dx)) calc(var(--lamp-h) * 0.72),
     var(--glow-b) 0%,
     color-mix(in srgb, var(--glow-b) 34%, transparent) 16%,
     transparent 72%

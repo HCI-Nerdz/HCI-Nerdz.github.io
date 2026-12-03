@@ -1,0 +1,3 @@
+= 2026-12-03 — Top bar in Bricolage Grotesque
+
+The site header wordmark, the navigation labels (including the collapsed menu), and the language control are set in Bricolage Grotesque. Optical size is 32 and width is 100, with the existing weights kept so the bar stays readable. Homepage section headings stay on the light display cut. Buttons outside the header stay Google Sans Flex.

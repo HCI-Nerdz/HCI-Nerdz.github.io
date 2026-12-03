@@ -2,4 +2,6 @@
 
 Sections below Principles on the home page each carry a light full-width tint from the same hues as the principle cards. The hero and Principles are unchanged, and the demo previews stay visible through the wash.
 
-Each band also has two ovals, 136rem wide, centered just above the section line. They are about twice as tall as the first lamps, so a slow drift barely changes the section. The color is gone before the paint ends. Light mode keeps the same pair of hues at a lower strength than dark mode.
+Each band also has two ovals, 136rem wide, clipped to that band so they do not wash the section above. They are tall, so a slow drift barely changes the section. The color is gone before the paint ends, including at the top edge. Light mode keeps the same pair of hues at a lower strength than dark mode.
+
+The `@property` rules that register those lengths use a fixed pixel initial value. A `rem` initial value is not computationally independent, so the browser ignored the rules.

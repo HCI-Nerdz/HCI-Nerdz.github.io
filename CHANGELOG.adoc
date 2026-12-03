@@ -1,5 +1,10 @@
 = Changelog
 
+== 2026-12-03 — Top bar in Bricolage Grotesque
+
+* The wordmark, navigation labels, and language control use Bricolage Grotesque. Buttons elsewhere stay Google Sans Flex.
+* link:changelog-details/2026-12-03%20-%20top-bar-bricolage.adoc[Details]
+
 == 2026-12-03 — Header button borders
 
 * Language, theme, and menu buttons in the top bar use a clearer hairline in light and dark.
@@ -14,7 +19,8 @@
 == 2026-12-03 — Homepage section bands
 
 * Sections after Principles on the home page each have a soft full-width tint. The hero and Principles stay as they were, and the demo previews stay visible through the wash.
-* Each of those bands carries two 136rem ovals centered just above the section boundary. The color fades out inside the paint, the ovals are taller so their drift stays soft, and light mode is quieter than dark mode.
+* Each of those bands carries two 136rem ovals clipped to that band. The color fades out inside the paint, the ovals are taller so their drift stays soft, and light mode is quieter than dark mode.
+* The length registrations use a pixel initial value, so the browser keeps the `@property` rules.
 * link:changelog-details/2026-12-03%20-%20homepage-section-bands.adoc[Details]
 
 == 2026-12-03 — News before blog
