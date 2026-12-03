@@ -1,10 +1,11 @@
 = Changelog
 
-== 2026-12-02 — Demo band and kept decisions
+== 2026-12-02 — Demo band and Decision Flow
 
 * Interactive demo regions break out to the width of the screen and carry a Demo mark, so the essay column and the demo are not the same surface.
 * “What you are seeing” lists mark each included point with a check.
-* The instruction-flow demo is titled Kept decisions. Earlier choices stay clickable, a suggested path can sit faded until each step is confirmed, and the same questions also appear in a row, on a map, and on a shallow floor.
+* The instruction-flow demo is titled Decision Flow. Earlier choices stay clickable, a suggested path can sit faded until each step is confirmed, and the same questions also appear in a row, on a map, and on a shallow floor.
+* The demo band's top bar and Demo label stick under the site header, and a matching bar sticks to the bottom of the screen. Both leave when the demo scrolls off.
 * link:changelog-details/2026-12-02%20-%20demo-band-and-kept-decisions.adoc[Details]
 
 == 2026-11-18 — Paragraphs fill their column

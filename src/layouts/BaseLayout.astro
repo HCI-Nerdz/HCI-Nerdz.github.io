@@ -351,5 +351,27 @@ const {
         });
       })();
     </script>
+    <script is:inline>
+      (function () {
+        document.querySelectorAll('.demo-band').forEach((band) => {
+          if (band.querySelector(':scope > .demo-band-top')) return;
+          const top = document.createElement('div');
+          top.className = 'demo-band-top';
+          top.textContent = 'Demo';
+          const bottom = document.createElement('div');
+          bottom.className = 'demo-band-bottom';
+          bottom.setAttribute('aria-hidden', 'true');
+          band.prepend(bottom);
+          band.prepend(top);
+        });
+        const header = document.querySelector('.site-header');
+        if (!header) return;
+        const sync = () => {
+          document.documentElement.style.setProperty('--site-header-h', header.offsetHeight + 'px');
+        };
+        sync();
+        if ('ResizeObserver' in window) new ResizeObserver(sync).observe(header);
+      })();
+    </script>
   </body>
 </html>

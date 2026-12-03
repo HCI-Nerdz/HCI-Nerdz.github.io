@@ -530,31 +530,59 @@ html:not([data-theme='dark']) .theme-icon-moon {
 
 /* The essay stays in the column. The demo breaks out to the screen edges. */
 .demo-band {
+  --demo-pad: max(1rem, calc((100vw - min(100vw - 2rem, var(--max))) / 2));
+  --demo-bar: #0f7a73;
+  --demo-bar-bg: #d7e0ea;
   width: 100vw;
   max-width: 100vw;
   margin-left: calc(50% - 50vw);
   margin-right: calc(50% - 50vw);
-  padding: 1.35rem max(1rem, calc((100vw - min(100vw - 2rem, var(--max))) / 2)) 1.75rem;
-  background: #d7e0ea;
+  padding: 0 var(--demo-pad) 1.75rem;
+  background: var(--demo-bar-bg);
   color: var(--paper);
-  box-shadow: inset 0 0.35rem 0 #0f7a73;
 }
 
-.demo-band::before {
-  content: "Demo";
-  display: block;
-  margin: 0 0 0.85rem;
+.demo-band-top,
+.demo-band-bottom {
+  margin-left: calc(var(--demo-pad) * -1);
+  margin-right: calc(var(--demo-pad) * -1);
+}
+
+/* The label and the top bar are one sticky block. They pin under the site
+   header only while this demo is on screen, then leave with it. */
+.demo-band-top {
+  position: sticky;
+  top: var(--site-header-h, 4.25rem);
+  z-index: 6;
+  padding: 0.7rem var(--demo-pad) 0.75rem;
+  border-top: 0.35rem solid var(--demo-bar);
+  background: var(--demo-bar-bg);
+  color: var(--demo-bar);
   font-family: var(--font-display);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.16em;
+  line-height: 1;
   text-transform: uppercase;
-  color: #0f7a73;
+}
+
+/* The end bar uses the same stick. A zero flow height keeps it from opening
+   a gap; top pins it to the bottom of the screen while the demo contains it. */
+.demo-band-bottom {
+  position: sticky;
+  top: calc(100vh - 0.35rem);
+  top: calc(100dvh - 0.35rem);
+  z-index: 6;
+  height: 0.35rem;
+  margin-bottom: -0.35rem;
+  background: var(--demo-bar);
+  pointer-events: none;
 }
 
 html[data-theme='dark'] .demo-band {
-  background: #1a2430;
-  box-shadow: inset 0 0.35rem 0 #e8a54b;
+  --demo-bar: #e8a54b;
+  --demo-bar-bg: #1a2430;
+  background: var(--demo-bar-bg);
 }
 
 /* A desk's own background is more specific than .demo-band. These pairs win so the band stays visible. */
@@ -576,9 +604,6 @@ html[data-theme='dark'] .case-shot.demo-band {
   background-image: none;
 }
 
-html[data-theme='dark'] .demo-band::before {
-  color: #e8a54b;
-}
 
 .lesson.is-included ul {
   list-style: none;

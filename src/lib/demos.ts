@@ -154,7 +154,7 @@ export const demoCategories: DemoCategory[] = [
       },
       {
         id: "instruction-flow",
-        title: "Kept decisions",
+        title: "Decision Flow",
         summary: "The next question is added under the one you just answered. Earlier answers stay on the page, and a different choice replaces the tail.",
         viz: "flow",
         href: "/demos/instruction-flow/",
@@ -163,7 +163,7 @@ export const demoCategories: DemoCategory[] = [
         shots: [
           {
             id: "instruction-flow",
-            label: "Kept decisions",
+            label: "Decision Flow",
             href: "/demos/instruction-flow/",
           },
         ],
