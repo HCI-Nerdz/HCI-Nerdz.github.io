@@ -1,5 +1,10 @@
 = Changelog
 
+== 2026-12-04 — Demo zone window
+
+* The dashed demo controls and the window frame are part of the demo zone. Every zone inherits them. A product paints inside the frame.
+* link:changelog-details/2026-12-04%20-%20demo-zone-window.adoc[Details]
+
 == 2026-12-04 — Principle icons
 
 * Each item under Principles Observed has its own line icon. The repeated check is gone.

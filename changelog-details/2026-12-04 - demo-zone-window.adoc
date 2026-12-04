@@ -1,0 +1,7 @@
+= 2026-12-04
+
+== Demo zone window
+
+The dashed Demo controls strip and the window frame lived only on the Scoped UX desk page. They are the demo zone's own chrome now, in the shared demo theme.
+
+A zone that uses those classes gets the strip and the frame. The desk still paints its own tools inside the frame. A page that sets its own colors on the frame keeps those colors.
