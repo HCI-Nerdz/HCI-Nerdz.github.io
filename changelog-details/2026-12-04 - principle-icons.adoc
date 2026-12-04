@@ -1,0 +1,5 @@
+= 2026-12-04
+
+== Principle icons
+
+The lesson under a live demo used the same check on every row. Each principle now has its own line icon, in the same place the check occupied. The title stays Principles Observed, and the list stays under the demo.

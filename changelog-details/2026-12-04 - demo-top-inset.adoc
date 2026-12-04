@@ -1,0 +1,7 @@
+= 2026-12-04
+
+== Demo top inset
+
+The earlier inset put 50px below the DEMO label, so the label’s own height was added on top of the 50px.
+
+The 50px is now the distance from the top boundary of the zone to the live surface. The label sits inside that bar. The 50px below the surface is unchanged, and it stays outside the window frame.

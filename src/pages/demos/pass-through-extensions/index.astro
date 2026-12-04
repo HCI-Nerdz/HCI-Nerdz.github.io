@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { lessonHeading } from '../../../lib/lesson-heading';
+import LessonIcon from '../../../components/LessonIcon.astro';
 import ExplorerCompare from '../../../components/ExplorerCompare.astro';
 ---
 
@@ -123,21 +125,25 @@ import ExplorerCompare from '../../../components/ExplorerCompare.astro';
     </section>
 
     <aside class="lesson is-included">
-      <h2>What you are seeing</h2>
+      <h2>{lessonHeading}</h2>
       <ul>
         <li>
+          <LessonIcon name="meta-suffix" />
           <strong>Meta-suffixes</strong> — <code>.example</code>, <code>.template</code>,
           <code>.dist</code>, and friends are badges, not content types.
         </li>
         <li>
+          <LessonIcon name="peel" />
           <strong>Peel, then associate</strong> — look up the inner extension; pass the <em>real</em>
           path to that handler.
         </li>
         <li>
+          <LessonIcon name="not-codecs" />
           <strong>Not codecs</strong> — <code>.tar.gz</code> stays a compression story, not a
           pass-through badge.
         </li>
         <li>
+          <LessonIcon name="workaround" />
           <strong>Ship the workaround</strong> — the
           <a href="https://github.com/HCI-Nerdz/pass-through-extensions">Windows app</a>
           lets you toggle built-ins, add custom meta-types, and Apply the peel for double-click

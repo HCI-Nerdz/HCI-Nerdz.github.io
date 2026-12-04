@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { lessonHeading } from '../../../lib/lesson-heading';
+import LessonIcon from '../../../components/LessonIcon.astro';
 ---
 
 <BaseLayout
@@ -47,13 +49,13 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 
       <aside class="legend" id="legend" aria-label="Provenance legend">
       <span class="leg leg-heur"><span class="swatch"></span> Heuristic — assumed, not verified</span>
-      <span class="leg leg-research"><span class="swatch"></span> Researched - confirmed by lookup</span>
-      <span class="leg leg-corrected"><span class="swatch"></span> Corrected - rejected heuristic</span>
+      <span class="leg leg-research"><span class="swatch"></span> Researched — confirmed by lookup</span>
+      <span class="leg leg-corrected"><span class="swatch"></span> Corrected — rejected heuristic</span>
     </aside>
 
-    <div class="chat-toolbar-hidden" role="toolbar" aria-label="Replay controls">
+    <div class="chat-toolbar" role="toolbar" aria-label="Replay controls">
       <button type="button" id="btn-replay">Replay scene</button>
-      <button type="button" id="btn-step">Next line</button>
+      <button type="button" id="btn-step">Step from start</button>
     </div>
     <section class="chat-shell" aria-label="Mock agent chat">
       <div class="chat-header">
@@ -79,21 +81,25 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     </figure>
 
     <aside class="lesson is-included">
-      <h2>What you are seeing</h2>
+      <h2>{lessonHeading}</h2>
       <ul>
         <li>
+          <LessonIcon name="heuristic" />
           <strong>Heuristic tokens pop first</strong> — dashed underline on
           <code>AMDphreak/clients</code> before any GitHub check.
         </li>
         <li>
+          <LessonIcon name="researched" />
           <strong>Researched tokens stay quiet</strong> — solid underline on
           <code>AMDphreak/bitwarden-clients</code> after verification; hover for source.
         </li>
         <li>
+          <LessonIcon name="upgrade-in-place" />
           <strong>Upgrade in place</strong> — when the agent corrects itself, class changes are visible
           in the tokens, not only in the apology sentence.
         </li>
         <li>
+          <LessonIcon name="people-first" />
           <strong>People first</strong> — the mark answers “did it check?” without reading the tool log.
         </li>
       </ul>
@@ -185,12 +191,12 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     background: rgba(255, 255, 255, 0.03);
   }
 
-  .chat-toolbar-hidden {
+  .chat-toolbar {
     display: flex;
     flex-wrap: wrap;
     gap: 0.65rem 1rem;
     align-items: center;
-    margin-bottom: 1rem;
+    margin-bottom: 0.25rem;
   }
 
   .toggle {
@@ -202,29 +208,34 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     cursor: pointer;
   }
 
-  .chat-toolbar-hidden button {
+  .chat-toolbar button {
     min-height: 2.4rem;
-    padding: 0.35rem 0.85rem;
+    padding: 0.35rem 0.9rem;
     border: 1px solid var(--line);
     border-radius: 0.35rem;
-    background: rgba(255, 255, 255, 0.04);
+    background: color-mix(in srgb, var(--paper) 5%, transparent);
     color: var(--paper);
-    font-family: var(--font-display);
+    font-family: var(--font-body);
     font-weight: 700;
+    font-size: 0.9rem;
     cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
   }
 
-  .chat-toolbar-hidden button:hover {
-    color: var(--focus);
+  .chat-toolbar button:hover {
+    border-color: var(--honesty);
+    color: var(--honesty);
+    background: color-mix(in srgb, var(--honesty) 8%, transparent);
   }
 
   .legend {
     display: flex;
     flex-wrap: wrap;
     gap: 0.65rem 1.25rem;
-    margin-bottom: 1rem;
+    margin-bottom: 0.25rem;
     font-size: 0.88rem;
     color: var(--paper-muted);
+    transition: opacity 0.2s ease;
   }
 
   .legend.is-hidden {
@@ -240,22 +251,31 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
   .swatch {
     width: 1.5rem;
     height: 0;
-    border-bottom-width: 2px;
+    border-bottom-width: 2.5px;
     border-bottom-style: solid;
   }
 
   .leg-heur .swatch {
     border-bottom-style: dashed;
-    border-bottom-color: #e8a54b;
+    border-bottom-color: #c97a16;
   }
 
   .leg-research .swatch {
-    border-bottom-color: var(--focus);
+    border-bottom-style: solid;
+    border-bottom-color: var(--honesty);
   }
 
   .leg-corrected .swatch {
     border-bottom-style: dashed;
-    border-bottom-color: #c97b7b;
+    border-bottom-color: #c24141;
+  }
+
+  :global(html[data-theme='dark']) .leg-heur .swatch {
+    border-bottom-color: #e8a54b;
+  }
+
+  :global(html[data-theme='dark']) .leg-corrected .swatch {
+    border-bottom-color: #e07b7b;
   }
 
   .chat-shell {
@@ -263,7 +283,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     border-radius: 0.5rem;
     background:
       linear-gradient(155deg, rgba(232, 165, 75, 0.08), transparent 42%),
-      rgba(255, 255, 255, 0.02);
+      color-mix(in srgb, var(--paper) 2%, transparent);
     overflow: hidden;
     animation: rise 0.7s ease both;
   }
@@ -290,61 +310,94 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     display: grid;
     gap: 0.85rem;
     min-height: 11rem;
+    align-content: start;
   }
 
-  .chat-lines li {
+  .chat-lines :global(li) {
     color: var(--paper-muted);
     font-size: 0.98rem;
-    line-height: 1.55;
-    animation: rise 0.4s ease both;
+    line-height: 1.6;
+    animation: rise 0.35s ease both;
   }
 
-  .chat-lines li.is-status {
+  .chat-lines :global(li.is-status) {
     color: var(--paper);
     font-family: var(--font-body);
     font-weight: 600;
   }
 
-  .chat-lines li.is-done {
+  .chat-lines :global(li.is-done) {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    color: var(--focus);
+    color: var(--honesty);
     font-weight: 700;
   }
 
-  .tok {
+  .chat-lines :global(.tok) {
     cursor: help;
-    border-radius: 2px;
+    border-radius: 3px;
+    padding: 0.05em 0.25em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.93em;
+    transition: background 0.2s ease, color 0.2s ease, text-decoration-color 0.2s ease;
   }
 
-  .shell-plain .tok-heur,
-  .shell-plain .tok-research,
-  .shell-plain .tok-corrected {
+  .chat-lines :global(.tok:focus-visible) {
+    outline: 2px solid var(--honesty);
+    outline-offset: 2px;
+  }
+
+  .shell-plain :global(.tok-heur),
+  .shell-plain :global(.tok-research),
+  .shell-plain :global(.tok-corrected) {
     text-decoration: none !important;
     color: inherit !important;
-    background: transparent;
+    background: transparent !important;
+    cursor: text;
+    padding: 0;
   }
 
-  .shell-prov .tok-heur {
-    text-decoration: underline dashed var(--honesty);
+  .shell-prov :global(.tok-heur) {
+    text-decoration: underline dashed #c97a16;
     text-decoration-thickness: 2px;
     text-underline-offset: 3px;
+    color: #935300;
+    background: rgba(232, 165, 75, 0.16);
+  }
+
+  .shell-prov :global(.tok-research) {
+    text-decoration: underline solid var(--honesty);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    color: #0b5d57;
+    background: rgba(15, 122, 115, 0.12);
+  }
+
+  .shell-prov :global(.tok-corrected) {
+    text-decoration: underline dashed #c24141;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    color: #9b2626;
+    background: rgba(194, 65, 65, 0.12);
+  }
+
+  :global(html[data-theme='dark']) .shell-prov :global(.tok-heur) {
+    text-decoration-color: #e8a54b;
     color: #ffd89a;
+    background: rgba(232, 165, 75, 0.14);
   }
 
-  .shell-prov .tok-research {
-    text-decoration: underline solid var(--focus);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 3px;
-    color: #a8e6dc;
+  :global(html[data-theme='dark']) .shell-prov :global(.tok-research) {
+    text-decoration-color: var(--honesty);
+    color: #9fe3d8;
+    background: rgba(61, 155, 143, 0.16);
   }
 
-  .shell-prov .tok-corrected {
-    text-decoration: underline dashed #c97b7b;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 3px;
-    color: #f0b4b4;
+  :global(html[data-theme='dark']) .shell-prov :global(.tok-corrected) {
+    text-decoration-color: #e07b7b;
+    color: #f3b5b5;
+    background: rgba(224, 123, 123, 0.15);
   }
 
   .case-shot {
@@ -403,6 +456,9 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     text: string;
     cls?: TokClass;
     title?: string;
+    upgradeAtStep?: number;
+    upgradedCls?: TokClass;
+    upgradedTitle?: string;
   }
 
   interface Line {
@@ -418,7 +474,10 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
         {
           text: 'AMDphreak/clients',
           cls: 'heur',
-          title: 'Assumed — inferred from upstream bitwarden/clients; not verified',
+          title: 'Heuristic — inferred from upstream bitwarden/clients; not verified',
+          upgradeAtStep: 3,
+          upgradedCls: 'corrected',
+          upgradedTitle: 'Corrected — earlier guess rejected once gh repo view found AMDphreak/bitwarden-clients',
         },
         { text: ' now.' },
       ],
@@ -430,7 +489,10 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
         {
           text: 'AMDphreak/clients',
           cls: 'heur',
-          title: 'Assumed — still no successful gh repo view',
+          title: 'Heuristic — still no successful gh repo view',
+          upgradeAtStep: 3,
+          upgradedCls: 'corrected',
+          upgradedTitle: 'Corrected — guess disproved by repo lookup in step 3',
         },
         { text: '. Checking whether the fork is actually there…' },
       ],
@@ -442,10 +504,14 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
         {
           text: 'AMDphreak/bitwarden-clients',
           cls: 'research',
-          title: 'Grounded — gh repo view AMDphreak/bitwarden-clients → 200',
+          title: 'Researched — gh repo view AMDphreak/bitwarden-clients → 200',
         },
         { text: ', not ' },
-        { text: 'AMDphreak/clients', cls: 'heur', title: 'Heuristic — now explicitly rejected' },
+        {
+          text: 'AMDphreak/clients',
+          cls: 'corrected',
+          title: 'Corrected — heuristic explicitly rejected after lookup',
+        },
         { text: '. Retrying on the real name.' },
       ],
     },
@@ -460,23 +526,55 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
   const busEl = document.getElementById('bus-strip')!;
   const provToggle = document.getElementById('provenance-on') as HTMLInputElement;
   const legendEl = document.getElementById('legend')!;
+  const stepBtn = document.getElementById('btn-step') as HTMLButtonElement;
+  const replayBtn = document.getElementById('btn-replay') as HTMLButtonElement;
   const page = document.querySelector('.gt-page')!;
   let step = 0;
+  let replayTimer: number | null = null;
+
+  function clearReplay() {
+    if (replayTimer !== null) {
+      window.clearTimeout(replayTimer);
+      replayTimer = null;
+    }
+  }
 
   function escapeHtml(v: string) {
-    return v.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+    return v
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;');
   }
 
-  function renderSegment(seg: Segment, showProv: boolean): string {
-    if (!seg.cls || !showProv) return escapeHtml(seg.text);
-    const cls = `tok tok-${seg.cls}`;
-    const title = seg.title ? ` title="${escapeHtml(seg.title)}"` : '';
-    const aria = seg.title ? ` aria-description="${escapeHtml(seg.title)}"` : '';
-    return `<span class="${cls}"${title}${aria}>${escapeHtml(seg.text)}</span>`;
+  function defaultBusText(showProv: boolean): string {
+    if (!showProv) {
+      return 'Provenance off — every token reads with equal confidence.';
+    }
+    if (step === 1 || step === 2) {
+      return 'Provenance on — dashed amber flags AMDphreak/clients as an unverified guess before lookup. Hover or click any marked token.';
+    }
+    if (step >= 3) {
+      return 'Provenance on — earlier guesses upgraded in place to corrected (dashed red) once AMDphreak/bitwarden-clients was confirmed (solid teal). Hover or click a token for its source.';
+    }
+    return 'Provenance on — hover or click any underlined token to inspect its source.';
   }
 
-  function renderLine(line: Line, showProv: boolean): string {
-    const inner = line.segments.map((s) => renderSegment(s, showProv)).join('');
+  function renderSegment(seg: Segment, showProv: boolean, currentStep: number): string {
+    if (!seg.cls) return escapeHtml(seg.text);
+    const upgraded = Boolean(seg.upgradeAtStep && currentStep >= seg.upgradeAtStep);
+    const effectiveCls = upgraded && seg.upgradedCls ? seg.upgradedCls : seg.cls;
+    const effectiveTitle = upgraded && seg.upgradedTitle ? seg.upgradedTitle : seg.title;
+    if (!showProv) return escapeHtml(seg.text);
+    const cls = `tok tok-${effectiveCls}`;
+    const title = effectiveTitle ? ` title="${escapeHtml(effectiveTitle)}"` : '';
+    const aria = effectiveTitle ? ` aria-description="${escapeHtml(effectiveTitle)}"` : '';
+    const note = effectiveTitle ? ` data-note="${escapeHtml(effectiveTitle)}"` : '';
+    return `<span class="${cls}" tabindex="0"${title}${aria}${note}>${escapeHtml(seg.text)}</span>`;
+  }
+
+  function renderLine(line: Line, showProv: boolean, currentStep: number): string {
+    const inner = line.segments.map((s) => renderSegment(s, showProv, currentStep)).join('');
     const cls = line.kind === 'status' ? 'is-status' : line.kind === 'done' ? 'is-done' : '';
     return `<li class="${cls}">${inner}</li>`;
   }
@@ -486,32 +584,55 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     page?.classList.toggle('shell-prov', showProv);
     page?.classList.toggle('shell-plain', !showProv);
     legendEl.classList.toggle('is-hidden', !showProv);
-    linesEl.innerHTML = script.slice(0, step).map((l) => renderLine(l, showProv)).join('');
+    linesEl.innerHTML = script
+      .slice(0, step)
+      .map((l) => renderLine(l, showProv, step))
+      .join('');
     metaEl.textContent = `Step ${step} / ${script.length}`;
+    stepBtn.textContent = step >= script.length ? 'Step from start' : 'Next line';
     if (busEl) {
-      busEl.textContent = showProv
-        ? 'Provenance on — heuristics shout before they waste turns.'
-        : 'Provenance off — every token reads with equal confidence.';
+      busEl.textContent = defaultBusText(showProv);
     }
   }
 
-  document.getElementById('btn-step')!.addEventListener('click', () => {
-    if (step < script.length) step += 1;
+  function inspectToken(target: EventTarget | null) {
+    if (!provToggle.checked || !(target instanceof HTMLElement)) return;
+    const tok = target.closest('.tok') as HTMLElement | null;
+    if (!tok || !tok.dataset.note) return;
+    busEl.textContent = `${tok.textContent}: ${tok.dataset.note}`;
+  }
+
+  linesEl.addEventListener('mouseover', (e) => inspectToken(e.target));
+  linesEl.addEventListener('focusin', (e) => inspectToken(e.target));
+  linesEl.addEventListener('click', (e) => inspectToken(e.target));
+  linesEl.addEventListener('mouseleave', () => {
+    busEl.textContent = defaultBusText(provToggle.checked);
+  });
+
+  stepBtn.addEventListener('click', () => {
+    clearReplay();
+    step = step >= script.length ? 1 : step + 1;
     paint();
   });
 
-  document.getElementById('btn-replay')!.addEventListener('click', () => {
-    step = 0;
+  replayBtn.addEventListener('click', () => {
+    clearReplay();
+    step = 1;
     paint();
-    let i = 0;
     const tick = () => {
-      if (i >= script.length) return;
-      step = i + 1;
+      if (step >= script.length) {
+        replayTimer = null;
+        return;
+      }
+      step += 1;
       paint();
-      i += 1;
-      if (i < script.length) window.setTimeout(tick, 900);
+      if (step < script.length) {
+        replayTimer = window.setTimeout(tick, 1000);
+      } else {
+        replayTimer = null;
+      }
     };
-    tick();
+    replayTimer = window.setTimeout(tick, 1000);
   });
 
   provToggle.addEventListener('change', paint);

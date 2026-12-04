@@ -1,5 +1,15 @@
 = Changelog
 
+== 2026-12-04 — Principle icons
+
+* Each item under Principles Observed has its own line icon. The repeated check is gone.
+* link:changelog-details/2026-12-04%20-%20principle-icons.adoc[Details]
+
+== 2026-12-04 — Demo top inset
+
+* The 50px at the top of a demo zone is measured from the top boundary to the live surface. The DEMO label sits inside that 50px.
+* link:changelog-details/2026-12-04%20-%20demo-top-inset.adoc[Details]
+
 == 2026-12-04 — Demo zone inset
 
 * A demo zone keeps 50px above and below the live surface. The DEMO label and the window frame sit outside that space.

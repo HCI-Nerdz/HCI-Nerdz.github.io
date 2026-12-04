@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { lessonHeading } from '../../../lib/lesson-heading';
+import LessonIcon from '../../../components/LessonIcon.astro';
 ---
 
 <BaseLayout
@@ -73,29 +75,35 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     </div>
 
     <aside class="lesson is-included">
-      <h2>What you are seeing</h2>
+      <h2>{lessonHeading}</h2>
       <ul>
         <li>
+          <LessonIcon name="content-nav" />
           <strong>Content as navigation</strong> — choices are buttons inside the instructions, not a
           separate nav tree pretending to be hierarchy.
         </li>
         <li>
+          <LessonIcon name="continuations" />
           <strong>Continuations, not forks-away</strong> — picking an option inserts the next steps
           under that list item instead of jumping to a tangent article.
         </li>
         <li>
+          <LessonIcon name="shareable-path" />
           <strong>Shareable path</strong> — the URL stores decisions (`?os=…&amp;method=…&amp;pm=…`) so
           a teammate can open the same tailored guide.
         </li>
         <li>
+          <LessonIcon name="suggested-path" />
           <strong>A suggested path can sit there faded.</strong> Confirm a step and the next suggested
           step comes forward. Change an earlier answer and the suggestion below it goes away.
         </li>
         <li>
+          <LessonIcon name="layouts" />
           <strong>The same questions can sit in a row, on a map, or on a shallow floor.</strong>
           Opening a square puts its questions in front of that layout. It does not navigate away.
         </li>
         <li>
+          <LessonIcon name="branches" />
           <strong>Every branch, when you ask for it.</strong> Expand shows each option’s continuation
           so the page can be printed. The usual view shows the path you picked.
         </li>

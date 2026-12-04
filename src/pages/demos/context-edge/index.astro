@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { lessonHeading } from '../../../lib/lesson-heading';
+import LessonIcon from '../../../components/LessonIcon.astro';
 ---
 
 <BaseLayout
@@ -115,24 +117,29 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     </section>
 
     <aside class="lesson is-included">
-      <h2>What you are seeing</h2>
+      <h2>{lessonHeading}</h2>
       <ul>
         <li>
+          <LessonIcon name="rails" />
           <strong>Rails on the shell</strong> — top and left edges open travel between products;
           they do not live in the content header.
         </li>
         <li>
+          <LessonIcon name="hover-expand" />
           <strong>Hover expand</strong> — both edges widen together; the label stays on top.
         </li>
         <li>
+          <LessonIcon name="wireframe" />
           <strong>Wireframe map</strong> — click opens platforms as a place you visit, not another
           ephemeral tab strip.
         </li>
         <li>
+          <LessonIcon name="overlay-identity" />
           <strong>Overlay identity</strong> — each platform washes the room so you can tell which
           world you are in without reading the header.
         </li>
         <li>
+          <LessonIcon name="overload" />
           <strong>Overload toggle</strong> — puts the old header tab strip back on, for contrast.
         </li>
       </ul>

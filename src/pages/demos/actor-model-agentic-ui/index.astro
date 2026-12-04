@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { lessonHeading } from '../../../lib/lesson-heading';
+import LessonIcon from '../../../components/LessonIcon.astro';
 import GitHubLink from '../../../components/GitHubLink.astro';
 ---
 
@@ -149,34 +151,41 @@ import GitHubLink from '../../../components/GitHubLink.astro';
     </section>
 
     <aside class="lesson is-included">
-      <h2>What you are seeing</h2>
+      <h2>{lessonHeading}</h2>
       <ul>
         <li>
+          <LessonIcon name="cadence" />
           <strong>Cadence separation</strong> — main and discussion chat carry coordinator voice;
           worker agents do not flood the scroll. Workers show as tiles and status chips; fork for
           the full transcript.
         </li>
         <li>
+          <LessonIcon name="linear" />
           <strong>Linear</strong> — discussion/coordinator nodes in a sidebar; main thread stays
           thin; workers as compact PM status, not transcript lines.
         </li>
         <li>
+          <LessonIcon name="grid" />
           <strong>Grid</strong> — parallel task tiles with job dots and summaries; fork on click;
           same store as linear.
         </li>
         <li>
+          <LessonIcon name="tree" />
           <strong>Tree</strong> — left-to-right spawn lineage; <code>+</code> adds a demo child
           node. Spawn-on-drift without polluting the parent log.
         </li>
         <li>
+          <LessonIcon name="statuses" />
           <strong>PM statuses</strong> — working, waiting, unread, read, needs you, completed —
           colorized like mail, not only done/running/blocked.
         </li>
         <li>
+          <LessonIcon name="scrubber" />
           <strong>Temporal scrubber</strong> — spans linear, grid, and tree to rewind activity
           across parallel nodes (demo slider; full widget planned in harness).
         </li>
         <li>
+          <LessonIcon name="title-index" />
           <strong>Title index</strong> — topic renames leave a bookmark stack beside the fork panel.
         </li>
       </ul>

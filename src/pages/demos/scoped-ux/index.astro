@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { lessonHeading } from '../../../lib/lesson-heading';
+import LessonIcon from '../../../components/LessonIcon.astro';
 ---
 
 <BaseLayout
@@ -87,21 +89,25 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     </section>
 
     <aside class="lesson is-included">
-      <h2>What you are seeing</h2>
+      <h2>{lessonHeading}</h2>
       <ul>
         <li>
+          <LessonIcon name="scoped-tools" />
           <strong>Scoped tools</strong> — Projects never manages remotes; Environment never creates
           repos; Remote never picks runtimes.
         </li>
         <li>
+          <LessonIcon name="shared-shell" />
           <strong>Shared shell</strong> — project name and phase stay visible so the tools feel like
           one product.
         </li>
         <li>
+          <LessonIcon name="feedforward" />
           <strong>Feedforward</strong> — the preview strip answers “what happens if I do this?”
           before commit.
         </li>
         <li>
+          <LessonIcon name="mega-contrast" />
           <strong>Mega-tool contrast</strong> — merging scopes recreates the junk drawer the
           architecture exists to prevent.
         </li>

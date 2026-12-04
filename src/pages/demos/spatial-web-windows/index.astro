@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { lessonHeading } from '../../../lib/lesson-heading';
+import LessonIcon from '../../../components/LessonIcon.astro';
 ---
 
 <BaseLayout
@@ -90,13 +92,13 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     </section>
 
     <aside class="lesson is-included">
-      <h2>What you are seeing</h2>
+      <h2>{lessonHeading}</h2>
       <ul>
-        <li><strong>Spatial mode</strong> — viewport and palettes are separate surfaces; OS window boundaries reinforce context.</li>
-        <li><strong>SharedWorker hub</strong> — exposure and selection sync across windows without coupling <code>opener</code>.</li>
-        <li><strong>Lite windows</strong> — Document PiP (histogram) and chromeless popup (curves) strip URL chrome.</li>
-        <li><strong>Intent routing</strong> — mobile intent uses bottom sheets, not viewport-width collapse.</li>
-        <li><strong>Monolith contrast</strong> — everything crammed in one column recreates the SPA trap.</li>
+        <li><LessonIcon name="spatial" /><strong>Spatial mode</strong> — viewport and palettes are separate surfaces; OS window boundaries reinforce context.</li>
+        <li><LessonIcon name="hub" /><strong>SharedWorker hub</strong> — exposure and selection sync across windows without coupling <code>opener</code>.</li>
+        <li><LessonIcon name="lite-window" /><strong>Lite windows</strong> — Document PiP (histogram) and chromeless popup (curves) strip URL chrome.</li>
+        <li><LessonIcon name="intent" /><strong>Intent routing</strong> — mobile intent uses bottom sheets, not viewport-width collapse.</li>
+        <li><LessonIcon name="monolith" /><strong>Monolith contrast</strong> — everything crammed in one column recreates the SPA trap.</li>
       </ul>
     </aside>
   </main>
