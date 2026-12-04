@@ -413,5 +413,23 @@ const {
     <script>
       import '../scripts/entry-search.ts';
     </script>
+    <script>
+      const root = document.documentElement;
+      if (root.dataset.selectWheel !== '1') {
+        root.dataset.selectWheel = '1';
+        document.addEventListener('wheel', (ev) => {
+          const node = ev.target instanceof Element ? ev.target : null;
+          const sel = node?.closest('select');
+          if (!(sel instanceof HTMLSelectElement) || sel.disabled || sel.multiple || sel.options.length < 2) return;
+          const dir = ev.deltaY > 0 ? 1 : ev.deltaY < 0 ? -1 : 0;
+          if (!dir) return;
+          ev.preventDefault();
+          const next = Math.max(0, Math.min(sel.options.length - 1, sel.selectedIndex + dir));
+          if (next === sel.selectedIndex) return;
+          sel.selectedIndex = next;
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+        }, { passive: false });
+      }
+    </script>
   </body>
 </html>

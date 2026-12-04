@@ -1,5 +1,10 @@
 = Changelog
 
+== 2026-12-03 — Select wheel
+
+* Scrolling the pointer over a closed dropdown changes the selected item.
+* link:changelog-details/2026-12-03%20-%20select-wheel.adoc[Details]
+
 == 2026-12-03 — Breadcrumb Edge
 
 * The Context Edge catalog and the ecosystem essay call the third variant Breadcrumb Edge and point at `/context-edge/demos/breadcrumb-edge/`.

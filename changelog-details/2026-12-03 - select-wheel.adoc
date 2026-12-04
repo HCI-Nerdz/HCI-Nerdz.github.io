@@ -1,0 +1,3 @@
+= 2026-12-03 — Select wheel
+
+Scrolling the pointer over a closed dropdown changes the selected item, on every page that uses a native select.
