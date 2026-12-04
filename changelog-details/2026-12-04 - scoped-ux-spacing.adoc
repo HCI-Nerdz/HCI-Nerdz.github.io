@@ -1,0 +1,7 @@
+= 2026-12-04
+
+== Scoped UX spacing
+
+The window was wider than the essay above it, and the project name sat in a short field glued to its button. The script inserts that field after the page loads, so the row layout never reached it.
+
+The window now uses the same column as the prologue. The name field stretches across the row. The button sits under it with a gap. In the merged desk, the three fields share one row.

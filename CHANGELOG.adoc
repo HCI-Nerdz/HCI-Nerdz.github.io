@@ -1,5 +1,10 @@
 = Changelog
 
+== 2026-12-04 — Scoped UX spacing
+
+* The Scoped UX window lines up with the prologue. The name field fills its row, and the button sits below it with a gap.
+* link:changelog-details/2026-12-04%20-%20scoped-ux-spacing.adoc[Details]
+
 == 2026-12-04 — Scoped UX window
 
 * The Scoped UX desk sits in a window frame. The switch that merges the three tools is labeled Demo controls and stays outside that window.
