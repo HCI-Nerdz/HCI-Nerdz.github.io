@@ -5,3 +5,5 @@
 Demo zones were still using the marketing palette. Buttons, tabs, and type inside the band picked up honesty teal, focus amber, and the site faces, because those controls read the site tokens.
 
 `src/styles/demo-theme.css` now remaps those tokens inside `.demo-band` and on a standalone `html.demo-theme` page. The surface is white in light mode and zinc-950 in dark mode. Primary actions are near-black with light text, or the reverse in dark mode. A declaration that sets a literal color is left as that demo's own style. Status colors in a demo, such as a running or failed marker, stay. The DEMO bars stay teal in light mode and amber in dark mode.
+
+Text fields and dropdowns inside the zone use the same palette. The Scoped UX project name was still a browser control: the desk’s field rule is scoped to the page template, and the script inserts the field later. The zone stylesheet styles those inserted fields. A field that names its own colors, including the mail search box, keeps them.
