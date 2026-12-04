@@ -30,47 +30,60 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
       </p>
     </header>
 
-    <section class="desk demo-band" id="desk" aria-label="Scoped UX desk demo">
-      <div class="shell-bar">
-        <div class="shell-identity">
-          <span class="shell-label">Shell</span>
-          <strong id="project-name">No project yet</strong>
-          <span class="phase" id="phase-label">Phase: idle</span>
-        </div>
+    <section class="demo-band" aria-label="Scoped UX desk demo">
+      <div class="demo-harness">
+        <h2>Demo controls</h2>
+        <p>This switch is not in the product. It folds the three tools into one drawer.</p>
         <label class="mode-toggle">
           <input type="checkbox" id="mega-mode" />
           <span>Merge into one mega-tool</span>
         </label>
       </div>
 
-      <p class="feedforward" id="feedforward" role="status" aria-live="polite">
-        Hover or focus an action to preview its outcome.
-      </p>
+      <div class="facsimile-bezel">
+        <div class="window-caption">
+          <span class="window-name">Project shell</span>
+          <span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+        <div class="desk" id="desk">
+          <div class="shell-bar">
+            <div class="shell-identity">
+              <span class="shell-label">Shell</span>
+              <strong id="project-name">No project yet</strong>
+              <span class="phase" id="phase-label">Phase: idle</span>
+            </div>
+          </div>
 
-      <div class="tool-rail" id="tool-rail" role="tablist" aria-label="Scoped tools">
-        <button type="button" class="tool-tab is-active" role="tab" aria-selected="true" data-tool="projects">
-          Projects
-          <small>identity only</small>
-        </button>
-        <button type="button" class="tool-tab" role="tab" aria-selected="false" data-tool="environment">
-          Environment
-          <small>runtime only</small>
-        </button>
-        <button type="button" class="tool-tab" role="tab" aria-selected="false" data-tool="remote">
-          Remote
-          <small>sync only</small>
-        </button>
+          <p class="feedforward" id="feedforward" role="status" aria-live="polite">
+            Hover or focus an action to preview its outcome.
+          </p>
+
+          <div class="tool-rail" id="tool-rail" role="tablist" aria-label="Scoped tools">
+            <button type="button" class="tool-tab is-active" role="tab" aria-selected="true" data-tool="projects">
+              Projects
+              <small>identity only</small>
+            </button>
+            <button type="button" class="tool-tab" role="tab" aria-selected="false" data-tool="environment">
+              Environment
+              <small>runtime only</small>
+            </button>
+            <button type="button" class="tool-tab" role="tab" aria-selected="false" data-tool="remote">
+              Remote
+              <small>sync only</small>
+            </button>
+          </div>
+
+          <div class="tool-stage" id="tool-stage">
+            <!-- filled by script -->
+          </div>
+
+          <ol class="workflow" id="workflow" aria-label="Workflow progress">
+            <li data-step="project" class="is-todo">Pick project</li>
+            <li data-step="env" class="is-todo">Set environment</li>
+            <li data-step="remote" class="is-todo">Connect remote</li>
+          </ol>
+        </div>
       </div>
-
-      <div class="tool-stage" id="tool-stage">
-        <!-- filled by script -->
-      </div>
-
-      <ol class="workflow" id="workflow" aria-label="Workflow progress">
-        <li data-step="project" class="is-todo">Pick project</li>
-        <li data-step="env" class="is-todo">Set environment</li>
-        <li data-step="remote" class="is-todo">Connect remote</li>
-      </ol>
     </section>
 
     <aside class="lesson is-included">
@@ -123,15 +136,70 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     font-size: 0.95rem;
   }
 
+  .demo-harness {
+    margin: 0 0 1rem;
+    padding: 0.85rem 1rem;
+    border: 1px dashed var(--line);
+    border-radius: 0.5rem;
+    font-family: var(--font-body);
+  }
+
+  .demo-harness h2 {
+    margin: 0 0 0.35rem;
+    font-size: 0.95rem;
+    font-weight: 650;
+  }
+
+  .demo-harness p {
+    margin: 0 0 0.65rem;
+    color: var(--paper-muted);
+    font-size: 0.95rem;
+  }
+
+  .facsimile-bezel {
+    border: 1px solid var(--line);
+    border-radius: 0.8rem;
+    overflow: hidden;
+    background: var(--ink);
+    box-shadow: 0 16px 40px color-mix(in srgb, var(--paper) 12%, transparent);
+  }
+
+  .window-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 2.5rem;
+    padding: 0 0.75rem;
+    background: color-mix(in srgb, var(--ink) 82%, var(--paper));
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+  }
+
+  .window-controls {
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  .window-controls i {
+    display: block;
+    width: 0.7rem;
+    height: 0.7rem;
+    border: 1px solid var(--paper-muted);
+    border-radius: 0.12rem;
+  }
+
+  .window-controls i:last-child {
+    background: #b91c1c;
+    border-color: #b91c1c;
+  }
+
   .desk {
     display: grid;
     gap: 1rem;
     padding: 1.25rem;
-    border: 1px solid var(--line);
-    border-radius: 0.5rem;
-    background:
-      linear-gradient(160deg, rgba(61, 155, 143, 0.08), transparent 45%),
-      rgba(255, 255, 255, 0.02);
+    background: var(--ink);
     animation: rise 0.7s ease both;
   }
 

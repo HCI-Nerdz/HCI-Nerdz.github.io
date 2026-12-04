@@ -1,0 +1,7 @@
+= 2026-12-04
+
+== Scoped UX window
+
+The Scoped UX desk was one band of controls, so the switch that exists only to collapse the tools looked like part of the product.
+
+The live desk now sits in a window titled Project shell, inside the DEMO band. The merge switch is in a dashed Demo controls strip above that window. The prologue and the lesson stay outside the band.

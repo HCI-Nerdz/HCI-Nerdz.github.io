@@ -1,5 +1,10 @@
 = Changelog
 
+== 2026-12-04 — Scoped UX window
+
+* The Scoped UX desk sits in a window frame. The switch that merges the three tools is labeled Demo controls and stays outside that window.
+* link:changelog-details/2026-12-04%20-%20scoped-ux-window.adoc[Details]
+
 == 2026-12-04 — Neutral controls inside demo zones
 
 * Inside a demo zone, the site's color and type tokens resolve to a neutral palette: white or zinc surface, near-black primary, system type. A color written as a literal stays. The DEMO bars stay the boundary.
