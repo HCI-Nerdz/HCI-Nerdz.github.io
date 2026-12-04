@@ -91,8 +91,8 @@ export const demoCategories: DemoCategory[] = [
           },
           {
             id: "edge-bar-path",
-            label: "Path Edge",
-            href: "https://hci-nerdz.github.io/context-edge/demos/path-edge/",
+            label: "Breadcrumb Edge",
+            href: "https://hci-nerdz.github.io/context-edge/demos/breadcrumb-edge/",
           },
         ],
         related: [

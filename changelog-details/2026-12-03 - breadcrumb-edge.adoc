@@ -1,0 +1,3 @@
+= 2026-12-03 — Breadcrumb Edge
+
+The third Context Edge variant is Breadcrumb Edge in the demo catalog and in the ecosystem essay. The card links to `https://hci-nerdz.github.io/context-edge/demos/breadcrumb-edge/`. The older path URL on that site redirects.

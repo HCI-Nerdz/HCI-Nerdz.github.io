@@ -41,15 +41,15 @@ Each platform gets its own base color wash applied as a subtle overlay across th
 
 ![Three shells with distinct duo-tone platform overlays](/images/context-edge/platform-overlay-colors.png)
 
-## Path as a color series
+## A breadcrumb as a color series
 
-A third variant uses a single edge (either top or side, never mirrored on both) to show the sequence of hops that brought you here. Instead of one uniform wash, the rail displays a series of distinct colors for a path like Home → Cloud → Console → Billing → Accounts. That color strip orients you faster than reading a text breadcrumb. Earlier hops can borrow primary org colors without reducing the design to one swatch per app, because the *ordered sequence* carries the identity.
+A third variant uses a single edge (either horizontal or vertical, never mirrored on both) to show the sequence of hops that brought you here. Instead of one uniform wash, the rail displays a series of distinct colors for a path like Home → Cloud → Console → Billing → Accounts. That color strip orients you faster than reading a text breadcrumb. Earlier hops can borrow primary org colors without reducing the design to one swatch per app, because the *ordered sequence* carries the identity.
 
-![Idle path edge striped with the path’s colors](/images/context-edge/path-edge-idle.png)
+![Idle breadcrumb edge striped with the path’s colors](/images/context-edge/path-edge-idle.png)
 
-Hovering expands that full-length edge. On the top rail, marks appear alongside quiet labels; on the side rail, each level gets a single mark with Home pinned at the start. When the trail grows past the available length, older hops tuck under Home where you can drag or swipe to reveal them. While traditional file explorers grow downward from a root, Path Edge keeps Home anchored while the active hop trails toward the far end of the rail.
+The rail is already a readable breadcrumb. On a desktop it zooms when you hover; on a phone it stays at that size. On the horizontal rail, marks sit a fixed distance past the join, beside the label. On the vertical rail, each level gets a single mark with Home pinned at the start. When the trail grows past the available length, older hops tuck under Home where you can drag or swipe to reveal them. While traditional file explorers grow downward from a root, Breadcrumb Edge keeps Home anchored while the active hop trails toward the far end of the rail.
 
-![Expanded path rail: top labels or side marks](/images/context-edge/path-edge-hover.png)
+![Expanded breadcrumb rail: horizontal labels or vertical marks](/images/context-edge/path-edge-hover.png)
 
 ## What has to be true underneath
 
@@ -66,6 +66,6 @@ You keep progressive disclosure working in your favor: the full ecosystem map st
 
 - **Docs:** [Context Edge](https://hci-nerdz.github.io/docs/hci-nerdz/context-edge/)
 - **Desk:** [Context Edge desk](/demos/context-edge/)
-- **Demos:** [Map / Modal / Path implementations](https://hci-nerdz.github.io/context-edge/) · [repo](https://github.com/HCI-Nerdz/context-edge)
-- **Path Edge:** [breadcrumb colors](https://hci-nerdz.github.io/context-edge/demos/path-edge/)
+- **Demos:** [Map / Modal / Breadcrumb implementations](https://hci-nerdz.github.io/context-edge/) · [repo](https://github.com/HCI-Nerdz/context-edge)
+- **Breadcrumb Edge:** [breadcrumb colors](https://hci-nerdz.github.io/context-edge/demos/breadcrumb-edge/)
 - **Sibling:** [Making settings follow the activity](/blog/making-settings-follow-the-activity/) (binds settings to activity; rails bind *platforms* to the shell)

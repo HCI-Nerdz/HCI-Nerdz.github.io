@@ -49,8 +49,8 @@
     },
     {
       "id": "edge-bar-path",
-      "label": "Path Edge",
-      "url": "https://hci-nerdz.github.io/context-edge/demos/path-edge/",
+      "label": "Breadcrumb Edge",
+      "url": "https://hci-nerdz.github.io/context-edge/demos/breadcrumb-edge/",
       "selector": "#rest-color .pe-stage, .pe-stage",
       "anchor": "start"
     },
