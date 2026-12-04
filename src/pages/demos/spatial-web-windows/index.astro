@@ -213,7 +213,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     margin-bottom: 0.75rem;
     font-size: 0.85rem;
   }
-  .panel input[type=range] { width: 100%; accent-color: #3D9B8F; }
+  .panel input[type=range] { width: 100%; accent-color: var(--honesty); }
   .btn {
     margin-top: 0.5rem;
     padding: 0.4rem 0.75rem;
@@ -222,11 +222,11 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     font-weight: 600;
     border: 1px solid var(--line);
     border-radius: 6px;
-    background: rgba(61, 155, 143, 0.15);
+    background: var(--honesty);
     color: var(--ink);
     cursor: pointer;
   }
-  .btn:hover { background: rgba(61, 155, 143, 0.3); }
+  .btn:hover { background: color-mix(in srgb, var(--honesty) 86%, var(--ink)); }
   .mobile-sheet {
     border-top: 1px solid var(--line);
     padding: 0.75rem 1rem 1rem;
@@ -238,10 +238,10 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     border: 1px solid var(--line);
     border-radius: 6px;
     background: transparent;
-    color: var(--ink);
+    color: var(--paper);
     cursor: pointer;
   }
-  .sheet-tab.is-active { background: rgba(232, 165, 75, 0.2); border-color: var(--honesty); }
+  .sheet-tab.is-active { background: var(--honesty); color: var(--ink); border-color: transparent; }
   .sheet-body { margin-top: 0.75rem; }
   .lesson {
     margin-top: 2rem;

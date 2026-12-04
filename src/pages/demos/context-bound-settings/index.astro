@@ -206,7 +206,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 
   .view-tab.is-active {
     border-color: var(--honesty);
-    background: rgba(61, 155, 143, 0.12);
+    background: color-mix(in srgb, var(--honesty) 12%, transparent);
     transform: translateY(-1px);
   }
 
@@ -274,7 +274,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 
   .row.is-selected {
     border-color: var(--honesty);
-    background: rgba(61, 155, 143, 0.14);
+    background: color-mix(in srgb, var(--honesty) 14%, transparent);
   }
 
   .avatar {
@@ -285,7 +285,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     place-items: center;
     font-size: 0.7rem;
     font-weight: 700;
-    background: rgba(61, 155, 143, 0.25);
+    background: color-mix(in srgb, var(--honesty) 16%, transparent);
     font-family: var(--font-body);
   }
 
@@ -380,9 +380,9 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     font-size: 0.75rem;
     font-family: var(--font-body);
     font-weight: 600;
-    background: rgba(61, 155, 143, 0.18);
+    background: color-mix(in srgb, var(--honesty) 14%, transparent);
     color: var(--honesty);
-    border: 1px solid rgba(61, 155, 143, 0.35);
+    border: 1px solid color-mix(in srgb, var(--honesty) 35%, transparent);
   }
 
   .setting-control {
@@ -450,10 +450,10 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     margin: 0;
     padding: 0.65rem 0.75rem;
     border-radius: 0.35rem;
-    border: 1px dashed rgba(61, 155, 143, 0.45);
+    border: 1px dashed color-mix(in srgb, var(--honesty) 45%, transparent);
     font-family: var(--font-mono, ui-monospace, monospace);
     font-size: 0.8rem;
-    background: rgba(61, 155, 143, 0.06);
+    background: color-mix(in srgb, var(--honesty) 6%, transparent);
     overflow-wrap: anywhere;
   }
 

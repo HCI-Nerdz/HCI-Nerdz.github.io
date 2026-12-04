@@ -190,7 +190,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     min-height: 3.2rem;
     padding: 0.85rem 1rem;
     border-left: 3px solid var(--honesty);
-    background: rgba(61, 155, 143, 0.1);
+    background: color-mix(in srgb, var(--honesty) 10%, transparent);
     color: var(--paper);
     font-size: 1rem;
     transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
@@ -198,7 +198,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 
   .feedforward.is-ready {
     border-left-color: var(--focus);
-    background: rgba(232, 165, 75, 0.12);
+    background: color-mix(in srgb, var(--focus) 14%, transparent);
   }
 
   .feedforward.is-warn {
@@ -329,7 +329,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
   .actions button.primary {
     background: var(--honesty);
     border-color: transparent;
-    color: #061512;
+    color: var(--ink);
   }
 
   .actions button:hover {
@@ -338,8 +338,8 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
   }
 
   .actions button.primary:hover {
-    color: #061512;
-    background: #4eb3a6;
+    color: var(--ink);
+    background: color-mix(in srgb, var(--honesty) 86%, var(--ink));
   }
 
   .mega-grid {
@@ -389,7 +389,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
   }
 
   .workflow li.is-done {
-    color: #061512;
+    color: var(--ink);
     background: var(--honesty);
   }
 

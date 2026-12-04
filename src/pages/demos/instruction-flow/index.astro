@@ -269,7 +269,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
   .choice.is-selected {
     background: var(--honesty);
     border-color: transparent;
-    color: #061512;
+    color: var(--ink);
   }
 
   .choice:disabled {
@@ -281,7 +281,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
   .continuation {
     margin: 0.85rem 0 0;
     padding: 0.75rem 0 0 0.85rem;
-    border-left: 3px solid rgba(61, 155, 143, 0.55);
+    border-left: 3px solid color-mix(in srgb, var(--honesty) 55%, transparent);
     display: grid;
     gap: 0.65rem;
   }
@@ -380,7 +380,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
   }
 
   .map-cell.is-selected {
-    border-color: #0f7a73;
+    border-color: var(--honesty);
   }
 
   .row-step.is-faded,
