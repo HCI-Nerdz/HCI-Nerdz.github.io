@@ -1,5 +1,10 @@
 = Changelog
 
+== 2026-12-04 — Demo zone inset
+
+* A demo zone keeps 50px above and below the live surface. The DEMO label and the window frame sit outside that space.
+* link:changelog-details/2026-12-04%20-%20demo-zone-inset.adoc[Details]
+
 == 2026-12-04 — Scoped UX spacing
 
 * The Scoped UX window lines up with the prologue. The name field fills its row, and the button sits below it with a gap.

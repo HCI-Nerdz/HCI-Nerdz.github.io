@@ -1,0 +1,7 @@
+= 2026-12-04
+
+== Demo zone inset
+
+The live surface sat against the DEMO label and the bottom bar. The window frame's own padding was the only air, and that is inside the product, not around it.
+
+A demo zone now keeps 50px above and below the live surface. The DEMO label and the window frame sit outside that space. When a page wraps the surface in `.demo-band-live`, that wrapper owns the inset.
