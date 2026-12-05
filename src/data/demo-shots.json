@@ -115,6 +115,12 @@
       "label": "Detecting AI lies",
       "url": "https://hci-nerdz.github.io/demos/grounded-tokens/",
       "selector": "main"
+    },
+    {
+      "id": "broken-links-after-a-url-rename",
+      "label": "URLs are brittle. Let's fix that",
+      "url": "https://hci-nerdz.github.io/demos/broken-links-after-a-url-rename/",
+      "selector": "main"
     }
   ]
 }

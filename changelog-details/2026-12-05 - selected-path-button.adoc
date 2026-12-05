@@ -1,0 +1,7 @@
+= 2026-12-05
+
+== Selected path button
+
+The selected path button on the URLs are brittle demo set its text to a literal white. Inside the dark demo zone the fill is the zone's near-white accent, so the label disappeared. The button now takes its text from the zone's ink token, the same pair the zone uses for its other selected controls.
+
+The demo also has a card preview, captured from the page with the fix in place.

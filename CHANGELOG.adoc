@@ -1,5 +1,10 @@
 = Changelog
 
+== 2026-12-05 — Selected path button
+
+* On the URLs are brittle demo, the selected path button is readable in the dark zone. It had white text on a white fill. The demo has a preview now too.
+* link:changelog-details/2026-12-05%20-%20selected-path-button.adoc[Details]
+
 == 2026-12-05 — Demo previews
 
 * The Piles, Actor-model agentic UI, and Detecting AI lies cards on the home page and the demos index show a preview now. The Piles and actor-model previews keep the left edge of the page.
