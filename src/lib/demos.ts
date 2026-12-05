@@ -655,6 +655,21 @@ export const demoCategories: DemoCategory[] = [
     description: "Previews, diagrams, and chrome that inherit the host theme — immersion as a contract, not a preference.",
     demos: [
       {
+        id: "theme-engine",
+        title: "Theme engine",
+        summary: "A theme starts from the colors you pick — a tint, an accent, or a few hues — and the rest of the palette follows. Any one derived color can still be changed. Light and dark are separate choices.",
+        viz: "settings",
+        href: "https://hci-nerdz.github.io/theme-engine/",
+        releasedAt: "2026-12-04",
+        modifiedAt: "2026-12-04",
+        related: [
+          {
+            label: "Repo",
+            href: "https://github.com/HCI-Nerdz/theme-engine",
+          },
+        ],
+      },
+      {
         id: "css-styles-chain",
         title: "CSS styles chain",
         summary: "Opens a DevTools window on a real sample page. Each property is a chain of the rules that tried to set it. A second window is that page alone, for Chrome’s Styles pane. An in-page layout keeps the earlier fixed example.",
