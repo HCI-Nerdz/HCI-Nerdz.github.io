@@ -3,191 +3,258 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title="Broken links after a URL rename · HCI Nerdz"
-  description="Symptom demo: renaming a pretty URL breaks string-wired docs; content hashes stay put while the human label moves."
+  title="URLs are brittle. Let's fix that · HCI Nerdz"
+  description="Interactive demo showing why renaming a URL breaks links across repos, and how separating readable paths from stable page IDs keeps them working."
   active="demos"
 >
-  <main class="shell page desk-page">
+  <main class="shell page desk-page url-demo-page">
     <p class="back-row">
       <a class="back" href="/demos/">← Demos</a>
     </p>
     <header class="desk-intro prologue">
-      <p class="eyebrow">Prologue</p>
-      <h1>Broken links after a URL rename</h1>
+      <p class="eyebrow">Demo</p>
+      <h1>URLs are brittle. Let's fix that</h1>
       <p class="lede">
-        You rename a page so the address reads better. The old URL 404s, and every doc that copied
-        the pretty string 404s with it. The page itself did not move. The wires did.
+        Suppose you have a docs page at <code>/docs/api</code>. Later, you reorganize your site and
+        rename it to <code>/docs/interfaces</code>. The page is still there, and the new name is
+        clearer, yet every README, sidebar menu, and blog post that pasted <code>/docs/api</code>
+        now hits a 404.
       </p>
       <p class="lede">
-        The stage runs that rename twice. Once the links are the pretty URL. Once they are a hash
-        of the page. The label can still change. The second wiring still finds the page. The essays
-        beside this demo say what that difference is for.
+        That happens because a normal URL has to do two jobs at once: it is the readable address
+        people see in the browser bar, and it is also the permanent key other pages use to link to
+        it. If you instead link by a stable ID or content hash (<code>#e3b0c442</code>) and treat
+        the path as a display label, you can rename the URL whenever you need to without breaking
+        existing links.
+      </p>
+      <p class="lede">
+        Pick a new path below and compare how standard path-based links hold up against links wired
+        to a stable content ID.
       </p>
       <p class="related-links">
-        <a href="/blog/broken-links-after-a-url-rename/">Symptom essay</a>
+        <a href="/blog/broken-links-after-a-url-rename/">Essay</a>
         ·
-        <a href="/blog/an-alternative-to-urls/">Diagnosis essay</a>
+        <a href="/blog/an-alternative-to-urls/">Technical design</a>
         ·
-        <a href="https://hci-nerdz.github.io/docs/hci-nerdz/an-alternative-to-urls/">Treatment docs</a>
+        <a href="https://hci-nerdz.github.io/docs/hci-nerdz/an-alternative-to-urls/">Docs</a>
       </p>
     </header>
 
-    <section class="stage demo-band" aria-label="Rename simulation">
+    <section class="stage demo-band" aria-label="URL rename simulation">
       <div class="toolbar">
         <fieldset class="mode">
-          <legend class="sr-only">Wiring mode</legend>
+          <legend class="sr-only">How links point to the page</legend>
           <label>
             <input type="radio" name="mode" value="strings" checked />
-            Wire on pretty URL
+            <span>Standard URLs (link by path)</span>
           </label>
           <label>
             <input type="radio" name="mode" value="content" />
-            Wire on content hash
+            <span>Stable IDs (link by content hash)</span>
           </label>
         </fieldset>
-        <button type="button" class="rename" id="rename-btn">Rename /docs/api → /docs/interfaces</button>
+        <div class="preset-row" role="group" aria-label="Choose page URL path">
+          <button type="button" class="path-btn is-active" data-path="/docs/api">/docs/api (original)</button>
+          <button type="button" class="path-btn" data-path="/docs/interfaces">/docs/interfaces</button>
+          <button type="button" class="path-btn" data-path="/docs/v2/interfaces">/docs/v2/interfaces</button>
+        </div>
       </div>
 
       <div class="panels">
         <article class="panel producer">
-          <h2>Producer</h2>
+          <h2>The page</h2>
           <div class="card">
-            <img class="icon" src="/images/an-alternative-to-urls/icon.svg" width="72" height="72" alt="" />
-            <p class="label">Human label</p>
+            <img class="icon" src="/images/an-alternative-to-urls/icon.svg" width="64" height="64" alt="" />
+            <p class="page-name">API Reference</p>
+            <p class="label">Current URL path (readable label)</p>
             <p class="path" id="path-label"><code>/docs/api</code></p>
-            <p class="label">Content identity</p>
-            <p class="hash"><code>#e3b0c442…</code></p>
+            <p class="label">Stable page ID (content hash)</p>
+            <p class="hash"><code>#e3b0c442</code></p>
           </div>
         </article>
 
         <article class="panel consumers">
-          <h2>Consumers</h2>
+          <h2>Places linking to it</h2>
           <ul class="consumer-list" id="consumers">
             <li data-ref="url" class="ok">
-              <span class="name">Sibling README</span>
-              <code class="ref url-ref">…/docs/api</code>
-              <span class="status" data-status>linked</span>
+              <span class="name">Another repo's README.md</span>
+              <span class="status" data-status>200 OK</span>
+              <span class="detail">
+                Stored: <code class="ref" data-stored>/docs/api</code>
+                <span class="arrow" aria-hidden="true">→</span>
+                <code class="resolved" data-resolved>/docs/api</code>
+              </span>
             </li>
             <li data-ref="url" class="ok">
-              <span class="name">Antora nav</span>
-              <code class="ref url-ref">…/docs/api</code>
-              <span class="status" data-status>linked</span>
+              <span class="name">Docs sidebar navigation</span>
+              <span class="status" data-status>200 OK</span>
+              <span class="detail">
+                Stored: <code class="ref" data-stored>/docs/api</code>
+                <span class="arrow" aria-hidden="true">→</span>
+                <code class="resolved" data-resolved>/docs/api</code>
+              </span>
+            </li>
+            <li data-ref="url" class="ok">
+              <span class="name">Blog post citation</span>
+              <span class="status" data-status>200 OK</span>
+              <span class="detail">
+                Stored: <code class="ref" data-stored>/docs/api</code>
+                <span class="arrow" aria-hidden="true">→</span>
+                <code class="resolved" data-resolved>/docs/api</code>
+              </span>
             </li>
             <li data-ref="hash" class="ok">
-              <span class="name">Agent cite</span>
-              <code class="ref">#e3b0c442…</code>
-              <span class="status" data-status>linked</span>
+              <span class="name">ID-pinned reference</span>
+              <span class="status" data-status>200 OK</span>
+              <span class="detail">
+                Stored: <code class="ref" data-stored>#e3b0c442</code>
+                <span class="arrow" aria-hidden="true">→</span>
+                <code class="resolved" data-resolved>/docs/api</code>
+              </span>
             </li>
           </ul>
         </article>
       </div>
 
-      <p class="caption" id="caption">
-        Pretty URL is both label and wire. A rename snaps every string consumer.
+      <p class="caption" id="caption" role="status">
+        All four links point to /docs/api. Pick one of the renamed paths above to see what happens.
       </p>
     </section>
   </main>
 </BaseLayout>
 
 <script>
-  const pathLabel = document.getElementById('path-label');
-  const caption = document.getElementById('caption');
-  const consumers = document.getElementById('consumers');
-  const renameBtn = document.getElementById('rename-btn');
-  let renamed = false;
+  const ORIGINAL_PATH = '/docs/api';
+  const PAGE_HASH = '#e3b0c442';
 
-  function mode() {
-    return /** @type {HTMLInputElement} */ (
-      document.querySelector('input[name="mode"]:checked')
-    ).value;
+  const pathLabel = document.getElementById('path-label')!;
+  const caption = document.getElementById('caption')!;
+  const consumers = document.getElementById('consumers')!;
+  const pathButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.path-btn'));
+
+  let currentPath = ORIGINAL_PATH;
+
+  function mode(): string {
+    const checked = document.querySelector<HTMLInputElement>('input[name="mode"]:checked');
+    return checked ? checked.value : 'strings';
   }
 
   function apply() {
     const m = mode();
-    const newPath = renamed ? '/docs/interfaces' : '/docs/api';
-    pathLabel.innerHTML = `<code>${newPath}</code>`;
+    const renamed = currentPath !== ORIGINAL_PATH;
+
+    const pathCode = pathLabel.querySelector('code');
+    if (pathCode) {
+      pathCode.textContent = currentPath;
+    } else {
+      pathLabel.textContent = currentPath;
+    }
+
+    pathButtons.forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.path === currentPath);
+    });
+
+    let brokenCount = 0;
 
     consumers.querySelectorAll('li').forEach((li) => {
-      const status = li.querySelector('[data-status]');
-      const urlRef = li.querySelector('.url-ref');
-      const isUrl = li.getAttribute('data-ref') === 'url';
+      const status = li.querySelector('[data-status]')!;
+      const storedEl = li.querySelector('[data-stored]')!;
+      const resolvedEl = li.querySelector('[data-resolved]')!;
+      const isUrlRef = li.getAttribute('data-ref') === 'url';
 
-      if (urlRef) {
-        // String-wired consumers keep the old path after rename; content mode updates the label display.
-        if (m === 'strings' && renamed) {
-          urlRef.textContent = '…/docs/api';
-        } else {
-          urlRef.textContent = `…${newPath}`;
-        }
-      }
+      const usesHash = m === 'content' || !isUrlRef;
+      storedEl.textContent = usesHash ? PAGE_HASH : ORIGINAL_PATH;
 
       li.classList.remove('ok', 'broken', 'pulse');
-      if (m === 'strings' && renamed && isUrl) {
+
+      if (!usesHash && renamed) {
+        brokenCount += 1;
         li.classList.add('broken', 'pulse');
-        status.textContent = '404 / rot';
+        status.textContent = '404 Not Found';
+        resolvedEl.textContent = `${ORIGINAL_PATH} (missing)`;
       } else {
         li.classList.add('ok');
-        status.textContent = 'linked';
+        status.textContent = '200 OK';
+        resolvedEl.textContent = currentPath;
         if (renamed) li.classList.add('pulse');
       }
     });
 
+    if (!renamed) {
+      caption.textContent =
+        m === 'strings'
+          ? 'Every link resolves while the path stays /docs/api. Click a renamed path above to test a move.'
+          : 'All four links now store #e3b0c442 instead of the URL path. Click a renamed path above to test a move.';
+      return;
+    }
+
     caption.textContent =
-      m === 'strings'
-        ? renamed
-          ? 'String consumers still hold /docs/api. The producer moved. Attention tax begins.'
-          : 'Pretty URL is both label and wire. A rename snaps every string consumer.'
-        : renamed
-          ? 'Hash consumers still resolve. The human label updated; identity did not.'
-          : 'Dependents wire on #hash. The pretty path is a detachable label.';
+      brokenCount > 0
+        ? `Renamed to ${currentPath}. ${brokenCount} path-based links still point at ${ORIGINAL_PATH} and return 404, while the ID-pinned reference still finds the page.`
+        : `Renamed to ${currentPath}. Every link stored ${PAGE_HASH}, so all four resolve to the new path with zero broken links.`;
   }
 
-  renameBtn.addEventListener('click', () => {
-    renamed = !renamed;
-    renameBtn.textContent = renamed
-      ? 'Undo rename'
-      : 'Rename /docs/api → /docs/interfaces';
-    apply();
+  pathButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      currentPath = btn.dataset.path || ORIGINAL_PATH;
+      apply();
+    });
   });
 
   document.querySelectorAll('input[name="mode"]').forEach((el) => {
-    el.addEventListener('change', () => {
-      renamed = false;
-      renameBtn.textContent = 'Rename /docs/api → /docs/interfaces';
-      apply();
-    });
+    el.addEventListener('change', apply);
   });
 
   apply();
 </script>
 
 <style>
-  .desk-intro .eyebrow {
-    font-family: Syne, sans-serif;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    font-size: 0.75rem;
-    opacity: 0.7;
+  .desk-page {
+    max-width: 64rem;
   }
+
+  .back-row {
+    margin: 0 0 0.5rem;
+  }
+
+  .desk-intro .eyebrow {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-body);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    color: var(--honesty);
+  }
+
+  .related-links {
+    margin: -0.5rem 0 1.75rem;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
   .stage {
     margin-top: 1.5rem;
     padding: 1.25rem;
-    border-radius: 0.75rem;
+    border-radius: 0.65rem;
     background:
-      radial-gradient(120% 80% at 10% 0%, color-mix(in srgb, #0c6b6e 14%, transparent), transparent 55%),
-      radial-gradient(90% 70% at 100% 20%, color-mix(in srgb, #d4568c 12%, transparent), transparent 50%),
-      color-mix(in srgb, CanvasText 4%, Canvas);
-    border: 1px solid color-mix(in srgb, CanvasText 12%, transparent);
+      linear-gradient(160deg, rgba(61, 155, 143, 0.08), transparent 45%),
+      color-mix(in srgb, var(--paper) 2%, transparent);
+    border: 1px solid var(--line);
   }
+
   .toolbar {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: 1rem 1.25rem;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1.15rem;
+    border-bottom: 1px solid var(--line);
   }
+
   .mode {
     border: 0;
     margin: 0;
@@ -195,56 +262,119 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem 1.25rem;
-  }
-  .rename {
-    font: inherit;
+    font-family: var(--font-body);
     font-weight: 600;
-    padding: 0.55rem 0.9rem;
-    border-radius: 0.4rem;
-    border: 1px solid color-mix(in srgb, #0c6b6e 45%, transparent);
-    background: #0c6b6e;
-    color: #f4fbfb;
+    font-size: 0.92rem;
+  }
+
+  .mode label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
     cursor: pointer;
   }
-  .rename:hover {
-    filter: brightness(1.08);
+
+  .preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
   }
+
+  .path-btn {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 0.45rem 0.75rem;
+    border-radius: 0.35rem;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--paper) 4%, transparent);
+    color: var(--paper);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+  }
+
+  .path-btn:hover {
+    border-color: var(--honesty);
+    color: var(--honesty);
+  }
+
+  .path-btn.is-active {
+    border-color: var(--honesty);
+    background: var(--honesty);
+    color: #ffffff;
+  }
+
   .panels {
     display: grid;
     gap: 1rem;
     grid-template-columns: 1fr;
   }
+
   @media (min-width: 840px) {
     .panels {
-      grid-template-columns: 1fr 1.2fr;
+      grid-template-columns: 0.9fr 1.35fr;
     }
   }
+
   .panel h2 {
-    font-family: Syne, sans-serif;
-    font-size: 1.05rem;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--paper-muted);
     margin: 0 0 0.65rem;
   }
+
   .card {
-    padding: 1rem;
+    padding: 1rem 1.1rem;
     border-radius: 0.5rem;
-    background: color-mix(in srgb, Canvas 88%, transparent);
-    border: 1px solid color-mix(in srgb, CanvasText 10%, transparent);
+    background: color-mix(in srgb, var(--paper) 3%, transparent);
+    border: 1px solid var(--line);
   }
+
   .icon {
     display: block;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.6rem;
   }
+
+  .page-name {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--paper);
+  }
+
   .label {
-    margin: 0.35rem 0 0.1rem;
+    margin: 0.55rem 0 0.15rem;
     font-size: 0.8rem;
-    opacity: 0.7;
+    color: var(--paper-muted);
   }
+
+  .path,
+  .hash {
+    margin: 0;
+  }
+
   .path code,
   .hash code,
-  .ref {
-    font-family: ui-monospace, monospace;
-    font-size: 0.9rem;
+  .ref,
+  .resolved {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.88rem;
   }
+
+  .path code {
+    color: var(--paper);
+    font-weight: 600;
+  }
+
+  .hash code {
+    color: var(--honesty);
+    font-weight: 600;
+  }
+
   .consumer-list {
     list-style: none;
     margin: 0;
@@ -252,60 +382,94 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     display: grid;
     gap: 0.55rem;
   }
+
   .consumer-list li {
     display: grid;
     grid-template-columns: 1fr auto;
     grid-template-rows: auto auto;
-    gap: 0.15rem 0.75rem;
-    padding: 0.7rem 0.8rem;
+    gap: 0.2rem 0.75rem;
+    padding: 0.7rem 0.85rem;
     border-radius: 0.45rem;
-    border: 1px solid color-mix(in srgb, CanvasText 10%, transparent);
-    background: color-mix(in srgb, Canvas 88%, transparent);
-    transition: border-color 0.35s ease, background 0.35s ease, transform 0.35s ease;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--paper) 3%, transparent);
+    transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
   }
+
   .consumer-list .name {
+    font-family: var(--font-body);
     font-weight: 600;
+    color: var(--paper);
   }
-  .consumer-list .ref {
+
+  .consumer-list .detail {
     grid-column: 1 / -1;
-    opacity: 0.85;
+    font-size: 0.85rem;
+    color: var(--paper-muted);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
   }
+
   .consumer-list .status {
+    font-family: var(--font-body);
     font-size: 0.75rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     align-self: start;
   }
+
   .consumer-list li.ok .status {
-    color: #0c6b6e;
+    color: var(--honesty);
   }
+
   .consumer-list li.broken {
-    border-color: color-mix(in srgb, #b42318 55%, transparent);
-    background: color-mix(in srgb, #b42318 10%, Canvas);
+    border-color: rgba(180, 35, 24, 0.55);
+    background: rgba(180, 35, 24, 0.08);
   }
-  .consumer-list li.broken .status {
+
+  .consumer-list li.broken .status,
+  .consumer-list li.broken .resolved {
     color: #b42318;
   }
-  .consumer-list li.pulse {
-    animation: settle 0.7s ease;
+
+  :global(html[data-theme='dark']) .consumer-list li.broken {
+    border-color: rgba(240, 128, 128, 0.55);
+    background: rgba(240, 128, 128, 0.12);
   }
+
+  :global(html[data-theme='dark']) .consumer-list li.broken .status,
+  :global(html[data-theme='dark']) .consumer-list li.broken .resolved {
+    color: #f3a6a6;
+  }
+
+  .consumer-list li.pulse {
+    animation: settle 0.45s ease;
+  }
+
   @keyframes settle {
     0% {
-      transform: translateY(2px) scale(0.99);
+      transform: translateY(2px);
     }
-    60% {
-      transform: translateY(-2px) scale(1.01);
+    55% {
+      transform: translateY(-1px);
     }
     100% {
       transform: none;
     }
   }
+
   .caption {
     margin: 1.1rem 0 0;
-    font-size: 0.95rem;
-    opacity: 0.85;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 0.35rem;
+    font-size: 0.88rem;
+    color: var(--paper-muted);
+    background: color-mix(in srgb, var(--paper) 3%, transparent);
   }
+
   .sr-only {
     position: absolute;
     width: 1px;

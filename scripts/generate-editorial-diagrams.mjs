@@ -3,7 +3,7 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { prepareThemedMermaidSvgDualOutput } from '@dev-centr/mermaid-svg-css-vars';
+import { prepareThemedMermaidSvgDualOutput } from '@devcentr/mermaid-svg-css-vars';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const images = join(root, 'public/images/an-alternative-to-urls');

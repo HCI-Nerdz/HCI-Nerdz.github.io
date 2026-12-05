@@ -71,6 +71,13 @@ const dateText = activeDate ? formatDemoDate(activeDate) : '';
           </span>
         )
       }
+      {
+        demo.viz === 'piles' && (
+          <span class="viz-piles-cards">
+            <i /><i /><i /><i />
+          </span>
+        )
+      }
     </span>
     {
       showMeta ? (

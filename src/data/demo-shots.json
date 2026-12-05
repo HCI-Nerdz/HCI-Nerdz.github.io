@@ -83,6 +83,36 @@
       "label": "Recalc & insert",
       "url": "https://hci-nerdz.github.io/plan-stack/recalc/",
       "selector": ".facsimile-bezel"
+    },
+    {
+      "id": "piles",
+      "label": "Landing canvas",
+      "url": "https://hci-nerdz.github.io/piles/",
+      "selector": "main"
+    },
+    {
+      "id": "piles-gmail",
+      "label": "Gmail chrome",
+      "url": "https://hci-nerdz.github.io/piles/gmail-chrome/",
+      "selector": "main"
+    },
+    {
+      "id": "piles-components",
+      "label": "Components",
+      "url": "https://hci-nerdz.github.io/piles/components/",
+      "selector": "main"
+    },
+    {
+      "id": "actor-model-agentic-ui",
+      "label": "Actor-model agentic UI desk",
+      "url": "https://hci-nerdz.github.io/demos/actor-model-agentic-ui/",
+      "selector": "#desk"
+    },
+    {
+      "id": "grounded-tokens",
+      "label": "Detecting AI lies",
+      "url": "https://hci-nerdz.github.io/demos/grounded-tokens/",
+      "selector": "main"
     }
   ]
 }

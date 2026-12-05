@@ -381,30 +381,30 @@ export const demoCategories: DemoCategory[] = [
     demos: [
       {
         id: "broken-links-after-a-url-rename",
-        title: "Broken links after a URL rename",
-        summary: "Symptom demo: flip between string-wired URLs and content hashes. Rename the pretty path and watch who breaks — or who doesn't.",
+        title: "URLs are brittle. Let's fix that",
+        summary: "Flip between string-wired URLs and content hashes. Rename the pretty path and watch which consumers break — and which stay linked.",
         viz: "rails",
         href: "/demos/broken-links-after-a-url-rename/",
         releasedAt: "2026-08-11",
-        modifiedAt: "2026-09-03",
+        modifiedAt: "2026-12-03",
         shots: [
           {
             id: "broken-links-after-a-url-rename",
-            label: "Broken links after a URL rename",
+            label: "URLs are brittle. Let's fix that",
             href: "/demos/broken-links-after-a-url-rename/",
           },
         ],
         related: [
           {
-            label: "Symptom essay",
+            label: "Essay",
             href: "/blog/broken-links-after-a-url-rename/",
           },
           {
-            label: "Diagnosis essay",
+            label: "Technical design",
             href: "/blog/an-alternative-to-urls/",
           },
           {
-            label: "Treatment docs",
+            label: "Docs",
             href: "https://hci-nerdz.github.io/docs/hci-nerdz/an-alternative-to-urls/",
           },
         ],
