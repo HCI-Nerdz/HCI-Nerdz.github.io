@@ -1,5 +1,10 @@
 = Changelog
 
+== 2026-12-05 — Demo previews
+
+* The Piles, Actor-model agentic UI, and Detecting AI lies cards on the home page and the demos index show a preview now. The Piles and actor-model previews keep the left edge of the page.
+* link:changelog-details/2026-12-05%20-%20demo-previews.adoc[Details]
+
 == 2026-12-04 — Demo zone window
 
 * The dashed demo controls and the window frame are part of the demo zone. Every zone inherits them. A product paints inside the frame.

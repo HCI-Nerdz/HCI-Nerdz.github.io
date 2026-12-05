@@ -1,0 +1,7 @@
+= 2026-12-05
+
+== Demo previews
+
+The preview files for the Piles landing page, the Piles Gmail mock, the Piles component catalog, the actor-model desk, and Detecting AI lies were named in the catalog but not in the repository. The cards showed an empty preview.
+
+The shots come from the live pages through `pnpm shots` and are baked to 400 and 800 pixel tiers like the others. The Piles landing page and the actor-model desk are wider than the 16:10 card, so their entries use `anchor: start` to keep the left edge instead of cropping the middle.

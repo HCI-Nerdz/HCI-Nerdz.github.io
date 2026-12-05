@@ -88,7 +88,8 @@
       "id": "piles",
       "label": "Landing canvas",
       "url": "https://hci-nerdz.github.io/piles/",
-      "selector": "main"
+      "selector": "main",
+      "anchor": "start"
     },
     {
       "id": "piles-gmail",
@@ -106,7 +107,8 @@
       "id": "actor-model-agentic-ui",
       "label": "Actor-model agentic UI desk",
       "url": "https://hci-nerdz.github.io/demos/actor-model-agentic-ui/",
-      "selector": "#desk"
+      "selector": "#desk",
+      "anchor": "start"
     },
     {
       "id": "grounded-tokens",
