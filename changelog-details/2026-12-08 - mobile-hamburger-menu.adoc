@@ -1,0 +1,7 @@
+= 2026-12-08
+
+== Mobile hamburger menu positioning
+
+On viewports `640px` and narrower, `.nav-drawer` used `right: 0` inside `.nav-collapse`, which sits beside the brand on the left side of the header. That pushed the `224px` drawer off the left edge of the screen (`left: -62px` on phones). In addition, `@media (max-width: 1100px)` showed the hamburger button even when no links had collapsed yet (`861px–1100px`).
+
+The mobile breakpoint now anchors `.nav-drawer` to the sticky header from `left: 0.75rem`, uses the solid `--ink-2` menu surface, and aligns the hamburger button visibility with the `860px` collapse breakpoint.

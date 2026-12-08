@@ -1,5 +1,10 @@
 = Changelog
 
+== 2026-12-08 — Mobile hamburger menu
+
+* Fixed the mobile navigation drawer rendering offscreen on the left edge (`<= 640px`), switched its surface to `--ink-2`, and aligned the hamburger toggle with the `860px` collapse breakpoint.
+* link:changelog-details/2026-12-08%20-%20mobile-hamburger-menu.adoc[Details]
+
 == 2026-12-08 — Actor-model CSS scoping and URLs workbench
 
 * Fixed Astro CSS scoping on the actor-model agentic UI desk so dynamically injected worker chips, tree cards, and task tiles render with their dark/light theme styles, and recaptured its preview.
