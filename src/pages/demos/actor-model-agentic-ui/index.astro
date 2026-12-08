@@ -193,12 +193,13 @@ import GitHubLink from '../../../components/GitHubLink.astro';
   </main>
 </BaseLayout>
 
-<style>
-  .desk-page {
+<style is:global>
+  /* is:global scoped under .pi-page: JS injects worker chips, linear nodes, tree/task cards, archive items, and transcript lines via innerHTML without Astro cid attributes. */
+  .pi-page.desk-page {
     max-width: 64rem;
   }
 
-  .identity-strip {
+  .pi-page .identity-strip {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
@@ -209,24 +210,24 @@ import GitHubLink from '../../../components/GitHubLink.astro';
     font-weight: 600;
   }
 
-  .identity-strip a {
+  .pi-page .identity-strip a {
     color: var(--paper-muted);
     text-decoration: none;
   }
 
-  .identity-strip a:hover {
+  .pi-page .identity-strip a:hover {
     color: var(--focus);
   }
 
-  .identity-sep {
+  .pi-page .identity-sep {
     opacity: 0.45;
   }
 
-  .vcs-row {
+  .pi-page .vcs-row {
     margin: 0 0 1rem;
   }
 
-  .desk-intro .eyebrow {
+  .pi-page .desk-intro .eyebrow {
     margin: 0 0 0.5rem;
     font-family: var(--font-body);
     font-size: 0.85rem;
@@ -236,61 +237,62 @@ import GitHubLink from '../../../components/GitHubLink.astro';
     color: var(--honesty);
   }
 
-  .related-links {
+  .pi-page .related-links {
     margin: -0.5rem 0 1.25rem;
     font-family: var(--font-body);
     font-weight: 600;
     font-size: 0.95rem;
   }
 
-  .lede-shot {
+  .pi-page .lede-shot {
     margin: 0 0 1.25rem;
   }
 
-  .lede-shot img {
+  .pi-page .lede-shot img {
     width: 100%;
     height: auto;
     border: 1px solid var(--line);
     border-radius: 0.35rem;
   }
 
-  .lede-shot figcaption {
+  .pi-page .lede-shot figcaption {
     margin-top: 0.5rem;
     font-size: 0.9rem;
     color: var(--paper-muted);
   }
 
-  .variant-switch {
+  .pi-page .variant-switch {
     display: flex;
     gap: 0.35rem;
     margin: 0 0 0.5rem;
   }
 
-  .variant-tab {
+  .pi-page .variant-tab {
     min-height: 2.35rem;
     padding: 0.35rem 0.95rem;
     border: 1px solid var(--line);
     border-radius: 0.35rem;
-    background: rgba(255, 255, 255, 0.03);
+    background: color-mix(in srgb, var(--paper) 4%, var(--ink));
     color: var(--paper-muted);
     font-family: var(--font-display);
     font-weight: 700;
     cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
   }
 
-  .variant-tab.is-active {
+  .pi-page .variant-tab.is-active {
     color: var(--paper);
-    border-color: var(--focus);
-    background: rgba(110, 181, 255, 0.12);
+    border-color: #6eb5ff;
+    background: rgba(110, 181, 255, 0.16);
   }
 
-  .variant-blurb {
+  .pi-page .variant-blurb {
     margin: 0 0 1rem;
     font-size: 0.92rem;
     color: var(--paper-muted);
   }
 
-  .desk {
+  .pi-page .desk {
     display: grid;
     gap: 1rem;
     padding: 1.25rem;
@@ -298,12 +300,12 @@ import GitHubLink from '../../../components/GitHubLink.astro';
     border-radius: 0.5rem;
     background:
       linear-gradient(160deg, rgba(61, 155, 143, 0.08), transparent 45%),
-      rgba(255, 255, 255, 0.02);
+      color-mix(in srgb, var(--paper) 2%, var(--ink));
     animation: rise 0.7s ease both;
     position: relative;
   }
 
-  .shell-bar {
+  .pi-page .shell-bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -313,14 +315,14 @@ import GitHubLink from '../../../components/GitHubLink.astro';
     border-bottom: 1px solid var(--line);
   }
 
-  .shell-identity {
+  .pi-page .shell-identity {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     gap: 0.5rem 1rem;
   }
 
-  .shell-label {
+  .pi-page .shell-label {
     font-family: var(--font-body);
     font-size: 0.75rem;
     letter-spacing: 0.05em;
@@ -328,27 +330,27 @@ import GitHubLink from '../../../components/GitHubLink.astro';
     opacity: 0.7;
   }
 
-  #run-chip {
+  .pi-page #run-chip {
     font-family: var(--font-body);
     font-size: 1rem;
     color: var(--honesty);
   }
 
-  .phase {
+  .pi-page .phase {
     font-size: 0.85rem;
     color: var(--paper-muted);
     font-family: var(--font-body);
     font-weight: 600;
   }
 
-  .shell-controls {
+  .pi-page .shell-controls {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.75rem 1rem;
   }
 
-  .temporal-hint {
+  .pi-page .temporal-hint {
     display: flex;
     align-items: center;
     gap: 0.55rem;
@@ -358,30 +360,40 @@ import GitHubLink from '../../../components/GitHubLink.astro';
     color: var(--paper-muted);
   }
 
-  .temporal-hint input[type='range'] {
+  .pi-page .temporal-hint input[type='range'] {
     width: 6rem;
-    accent-color: var(--focus);
+    accent-color: #6eb5ff;
   }
 
-  .epoch-btn,
-  .fork-action {
+  .pi-page .epoch-btn,
+  .pi-page .fork-action {
     min-height: 2.4rem;
     padding: 0.35rem 0.85rem;
     border: 1px solid var(--line);
     border-radius: 0.35rem;
-    background: rgba(255, 255, 255, 0.04);
+    background: var(--ink-2);
     color: var(--paper);
     font-family: var(--font-display);
     font-weight: 700;
     cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
   }
 
-  .epoch-btn:hover,
-  .fork-action:hover {
-    color: var(--focus);
+  .pi-page .epoch-btn:hover,
+  .pi-page .fork-action:hover {
+    border-color: #6eb5ff;
+    color: #6eb5ff;
   }
 
-  .status-legend {
+  .pi-page .lineage-strip {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--paper-muted);
+  }
+
+  .pi-page .status-legend {
     display: flex;
     flex-wrap: wrap;
     gap: 0.55rem 0.85rem;
@@ -391,157 +403,163 @@ import GitHubLink from '../../../components/GitHubLink.astro';
     color: var(--paper-muted);
   }
 
-  .status-legend.is-hidden {
+  .pi-page .status-legend.is-hidden {
     display: none;
   }
 
-  .leg {
+  .pi-page .leg {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
   }
 
-  .leg i {
+  .pi-page .leg i {
     width: 0.55rem;
     height: 0.55rem;
     border-radius: 50%;
     display: inline-block;
   }
 
-  .pm-working i,
-  .status-working .status-dot,
-  .worker-chip.status-working,
-  .linear-node.status-working {
+  .pi-page .pm-working i,
+  .pi-page .status-working .status-dot,
+  .pi-page .worker-chip.status-working,
+  .pi-page .linear-node.status-working {
     --pm: #e8a54b;
   }
-  .pm-waiting i,
-  .status-waiting .status-dot,
-  .worker-chip.status-waiting,
-  .linear-node.status-waiting {
+  .pi-page .pm-waiting i,
+  .pi-page .status-waiting .status-dot,
+  .pi-page .worker-chip.status-waiting,
+  .pi-page .linear-node.status-waiting {
     --pm: #8b9dc3;
   }
-  .pm-unread i,
-  .status-unread .status-dot,
-  .worker-chip.status-unread,
-  .linear-node.status-unread {
+  .pi-page .pm-unread i,
+  .pi-page .status-unread .status-dot,
+  .pi-page .worker-chip.status-unread,
+  .pi-page .linear-node.status-unread {
     --pm: #6eb5ff;
   }
-  .pm-read i,
-  .status-read .status-dot,
-  .worker-chip.status-read,
-  .linear-node.status-read {
+  .pi-page .pm-read i,
+  .pi-page .status-read .status-dot,
+  .pi-page .worker-chip.status-read,
+  .pi-page .linear-node.status-read {
     --pm: #9aa3ad;
   }
-  .pm-needs_you i,
-  .status-needs_you .status-dot,
-  .worker-chip.status-needs_you,
-  .linear-node.status-needs_you {
+  .pi-page .pm-needs_you i,
+  .pi-page .status-needs_you .status-dot,
+  .pi-page .worker-chip.status-needs_you,
+  .pi-page .linear-node.status-needs_you {
     --pm: #c97b7b;
   }
-  .pm-completed i,
-  .status-completed .status-dot,
-  .worker-chip.status-completed,
-  .linear-node.status-completed {
+  .pi-page .pm-completed i,
+  .pi-page .status-completed .status-dot,
+  .pi-page .worker-chip.status-completed,
+  .pi-page .linear-node.status-completed {
     --pm: #5ecf9a;
   }
 
-  .leg i {
+  .pi-page .leg i {
     background: var(--pm, #999);
   }
 
-  .inbox-region {
-    position: relative;
-    min-height: 16rem;
-    max-height: 22rem;
-    overflow: auto;
-    padding: 0.35rem;
-    border: 1px solid var(--line);
-    border-radius: 0.35rem;
-    background: rgba(0, 0, 0, 0.18);
-  }
-
-  .inbox-region.is-hidden {
-    display: none;
-  }
-
-  .inbox-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
-    gap: 0.65rem;
-  }
-
-  .inbox-grid.is-hidden,
-  .inbox-linear.is-hidden,
-  .inbox-tree.is-hidden,
-  .archive-bin.is-hidden,
-  .worker-strip.is-hidden {
-    display: none;
-  }
-
-  .worker-strip {
+  .pi-page .worker-strip {
     display: flex;
     flex-wrap: wrap;
     gap: 0.45rem;
     padding: 0.55rem 0.65rem;
     border: 1px solid var(--line);
     border-radius: 0.35rem;
-    background: rgba(0, 0, 0, 0.12);
+    background: var(--ink-2);
   }
 
-  .worker-chip {
+  .pi-page .worker-strip.is-hidden {
+    display: none;
+  }
+
+  .pi-page .worker-chip {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    padding: 0.3rem 0.55rem;
+    padding: 0.3rem 0.6rem;
     border: 1px solid var(--line);
     border-left: 3px solid var(--pm, var(--line));
     border-radius: 0.3rem;
     font-family: var(--font-display);
-    font-size: 0.72rem;
+    font-size: 0.74rem;
     font-weight: 600;
-    background: rgba(255, 255, 255, 0.03);
+    background: var(--ink-3);
     cursor: pointer;
-    color: inherit;
+    color: var(--paper);
+    transition: border-color 0.15s ease, background 0.15s ease;
   }
 
-  .worker-chip:hover,
-  .worker-chip.is-selected {
-    border-color: var(--focus);
+  .pi-page .worker-chip:hover,
+  .pi-page .worker-chip.is-selected {
+    border-color: #6eb5ff;
+    background: color-mix(in srgb, #6eb5ff 14%, var(--ink-3));
   }
 
-  .inbox-linear {
+  .pi-page .inbox-region {
+    position: relative;
+    min-height: 16rem;
+    max-height: 22rem;
+    overflow: auto;
+    padding: 0.55rem;
+    border: 1px solid var(--line);
+    border-radius: 0.35rem;
+    background: var(--ink-2);
+  }
+
+  .pi-page .inbox-region.is-hidden {
+    display: none;
+  }
+
+  .pi-page .inbox-grid {
     display: grid;
-    grid-template-columns: minmax(9rem, 12rem) 1fr;
+    grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+    gap: 0.65rem;
+  }
+
+  .pi-page .inbox-grid.is-hidden,
+  .pi-page .inbox-linear.is-hidden,
+  .pi-page .inbox-tree.is-hidden,
+  .pi-page .archive-bin.is-hidden {
+    display: none;
+  }
+
+  .pi-page .inbox-linear {
+    display: grid;
+    grid-template-columns: minmax(9rem, 13.5rem) 1fr;
     gap: 0.75rem;
     min-height: 8rem;
   }
 
-  .linear-nodes {
+  .pi-page .linear-nodes {
     display: grid;
     gap: 0.45rem;
     align-content: start;
   }
 
-  .linear-node {
+  .pi-page .linear-node {
     display: grid;
     gap: 0.2rem;
     padding: 0.55rem 0.65rem;
     border: 1px solid var(--line);
     border-left: 3px solid var(--pm, var(--line));
     border-radius: 0.35rem;
-    background: rgba(255, 255, 255, 0.03);
+    background: var(--ink-3);
     text-align: left;
     cursor: pointer;
-    color: inherit;
+    color: var(--paper);
     font: inherit;
+    transition: border-color 0.15s ease, background 0.15s ease;
   }
 
-  .linear-node.is-active {
-    border-color: var(--focus);
-    background: rgba(110, 181, 255, 0.1);
+  .pi-page .linear-node.is-active {
+    border-color: #6eb5ff;
+    background: color-mix(in srgb, #6eb5ff 14%, var(--ink-3));
   }
 
-  .linear-node-kind {
+  .pi-page .linear-node-kind {
     font-family: var(--font-body);
     font-size: 0.65rem;
     font-weight: 700;
@@ -550,14 +568,14 @@ import GitHubLink from '../../../components/GitHubLink.astro';
     opacity: 0.65;
   }
 
-  .linear-node-title {
+  .pi-page .linear-node-title {
     font-family: var(--font-body);
     font-weight: 700;
     font-size: 0.82rem;
     line-height: 1.25;
   }
 
-  .inbox-tree {
+  .pi-page .inbox-tree {
     display: flex;
     align-items: flex-start;
     gap: 1.25rem;
@@ -566,20 +584,20 @@ import GitHubLink from '../../../components/GitHubLink.astro';
     padding: 0.5rem 0.25rem;
   }
 
-  .tree-col {
+  .pi-page .tree-col {
     display: flex;
     flex-direction: column;
     gap: 0.65rem;
     flex-shrink: 0;
   }
 
-  .tree-node-wrap {
+  .pi-page .tree-node-wrap {
     display: flex;
     align-items: center;
     gap: 0.5rem;
   }
 
-  .tree-card {
+  .pi-page .tree-card {
     display: grid;
     gap: 0.25rem;
     min-width: 9rem;
@@ -587,18 +605,20 @@ import GitHubLink from '../../../components/GitHubLink.astro';
     padding: 0.55rem 0.65rem;
     border: 1px solid var(--line);
     border-radius: 0.35rem;
-    background: rgba(255, 255, 255, 0.04);
+    background: var(--ink-3);
     cursor: pointer;
     text-align: left;
-    color: inherit;
+    color: var(--paper);
     font: inherit;
+    transition: border-color 0.15s ease, background 0.15s ease;
   }
 
-  .tree-card.is-selected {
-    border-color: var(--focus);
+  .pi-page .tree-card.is-selected {
+    border-color: #6eb5ff;
+    background: color-mix(in srgb, #6eb5ff 14%, var(--ink-3));
   }
 
-  .tree-card-kind {
+  .pi-page .tree-card-kind {
     font-family: var(--font-body);
     font-size: 0.62rem;
     font-weight: 700;
@@ -607,71 +627,73 @@ import GitHubLink from '../../../components/GitHubLink.astro';
     opacity: 0.6;
   }
 
-  .tree-card-title {
+  .pi-page .tree-card-title {
     font-family: var(--font-body);
     font-weight: 700;
     font-size: 0.78rem;
     line-height: 1.25;
   }
 
-  .tree-card-status {
+  .pi-page .tree-card-status {
     font-size: 0.68rem;
     color: var(--paper-muted);
   }
 
-  .tree-add {
+  .pi-page .tree-add {
     min-width: 1.75rem;
     min-height: 1.75rem;
     padding: 0;
     border: 1px dashed var(--line);
     border-radius: 0.3rem;
     background: transparent;
-    color: var(--focus);
+    color: var(--paper);
     font-size: 1.1rem;
     line-height: 1;
     cursor: pointer;
     flex-shrink: 0;
   }
 
-  .tree-add:hover {
-    border-color: var(--focus);
-    background: rgba(110, 181, 255, 0.08);
+  .pi-page .tree-add:hover {
+    border-color: #6eb5ff;
+    color: #6eb5ff;
+    background: rgba(110, 181, 255, 0.1);
   }
 
-  .tree-connector {
+  .pi-page .tree-connector {
     width: 1.25rem;
     height: 2px;
     background: var(--line);
     flex-shrink: 0;
   }
 
-  .task-card {
+  .pi-page .task-card {
     display: grid;
     gap: 0.4rem;
     padding: 0.7rem;
     border: 1px solid var(--line);
     border-radius: 0.45rem;
-    background: rgba(255, 255, 255, 0.04);
+    background: var(--ink-3);
     cursor: pointer;
     text-align: left;
-    color: inherit;
+    color: var(--paper);
     font: inherit;
-    transition: border-color 0.15s ease;
+    transition: border-color 0.15s ease, background 0.15s ease;
   }
 
-  .task-card:hover,
-  .task-card.is-selected {
-    border-color: var(--focus);
+  .pi-page .task-card:hover,
+  .pi-page .task-card.is-selected {
+    border-color: #6eb5ff;
+    background: color-mix(in srgb, #6eb5ff 12%, var(--ink-3));
   }
 
-  .task-title {
+  .pi-page .task-title {
     font-family: var(--font-body);
     font-weight: 700;
     font-size: 0.86rem;
     line-height: 1.3;
   }
 
-  .task-summary {
+  .pi-page .task-summary {
     font-size: 0.76rem;
     color: var(--paper-muted);
     line-height: 1.35;
@@ -681,7 +703,7 @@ import GitHubLink from '../../../components/GitHubLink.astro';
     overflow: hidden;
   }
 
-  .task-foot {
+  .pi-page .task-foot {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -691,7 +713,7 @@ import GitHubLink from '../../../components/GitHubLink.astro';
     font-weight: 600;
   }
 
-  .status-dot {
+  .pi-page .status-dot {
     width: 0.55rem;
     height: 0.55rem;
     border-radius: 50%;
@@ -701,21 +723,21 @@ import GitHubLink from '../../../components/GitHubLink.astro';
     margin-right: 0.3rem;
   }
 
-  .status-working .status-dot {
+  .pi-page .status-working .status-dot {
     animation: pulse 1.2s ease infinite;
   }
 
-  .status-done .status-dot {
+  .pi-page .status-done .status-dot {
     background: #5ecf9a;
   }
-  .status-running .status-dot {
+  .pi-page .status-running .status-dot {
     background: #e8a54b;
     animation: pulse 1.2s ease infinite;
   }
-  .status-blocked .status-dot {
+  .pi-page .status-blocked .status-dot {
     background: #c97b7b;
   }
-  .status-failed .status-dot {
+  .pi-page .status-failed .status-dot {
     background: #e05a5a;
   }
 
@@ -729,20 +751,19 @@ import GitHubLink from '../../../components/GitHubLink.astro';
     }
   }
 
-  .task-action {
+  .pi-page .task-action {
     font-size: 0.72rem;
-    color: var(--focus);
-    opacity: 0.85;
+    color: var(--paper-muted);
   }
 
-  .archive-bin {
+  .pi-page .archive-bin {
     border: 1px dashed var(--line);
     border-radius: 0.35rem;
     padding: 0.65rem 0.75rem;
-    background: rgba(0, 0, 0, 0.12);
+    background: var(--ink-2);
   }
 
-  .archive-head {
+  .pi-page .archive-head {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -752,13 +773,13 @@ import GitHubLink from '../../../components/GitHubLink.astro';
     margin-bottom: 0.45rem;
   }
 
-  .archive-meta {
+  .pi-page .archive-meta {
     color: var(--paper-muted);
     font-weight: 600;
     font-size: 0.78rem;
   }
 
-  .archive-list {
+  .pi-page .archive-list {
     margin: 0;
     padding: 0;
     list-style: none;
@@ -767,7 +788,7 @@ import GitHubLink from '../../../components/GitHubLink.astro';
     gap: 0.45rem;
   }
 
-  .archive-list li {
+  .pi-page .archive-list li {
     display: flex;
     align-items: center;
     gap: 0.45rem;
@@ -775,13 +796,13 @@ import GitHubLink from '../../../components/GitHubLink.astro';
     border: 1px solid var(--line);
     border-radius: 0.3rem;
     font-size: 0.78rem;
-    background: rgba(255, 255, 255, 0.03);
+    background: var(--ink-3);
   }
 
-  .archive-list button {
+  .pi-page .archive-list button {
     border: none;
     background: transparent;
-    color: var(--focus);
+    color: #6eb5ff;
     font-family: var(--font-display);
     font-weight: 700;
     font-size: 0.72rem;
@@ -789,18 +810,18 @@ import GitHubLink from '../../../components/GitHubLink.astro';
     padding: 0;
   }
 
-  .fork-panel {
+  .pi-page .fork-panel {
     border: 1px solid var(--line);
     border-radius: 0.35rem;
-    background: rgba(255, 255, 255, 0.02);
+    background: var(--ink-2);
     overflow: hidden;
   }
 
-  .fork-panel.is-hidden {
+  .pi-page .fork-panel.is-hidden {
     display: none;
   }
 
-  .fork-header {
+  .pi-page .fork-header {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
@@ -809,7 +830,7 @@ import GitHubLink from '../../../components/GitHubLink.astro';
     border-bottom: 1px solid var(--line);
   }
 
-  .fork-close {
+  .pi-page .fork-close {
     border: none;
     background: transparent;
     color: var(--paper-muted);
@@ -819,21 +840,21 @@ import GitHubLink from '../../../components/GitHubLink.astro';
     padding: 0 0.25rem;
   }
 
-  .fork-meta {
+  .pi-page .fork-meta {
     display: block;
     font-size: 0.82rem;
     color: var(--paper-muted);
     margin-top: 0.15rem;
   }
 
-  .fork-actions {
+  .pi-page .fork-actions {
     margin-left: auto;
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
   }
 
-  .title-index {
+  .pi-page .title-index {
     margin: 0;
     padding: 0.55rem 0.85rem;
     list-style: none;
@@ -845,16 +866,16 @@ import GitHubLink from '../../../components/GitHubLink.astro';
     font-family: var(--font-body);
   }
 
-  .title-index:empty {
+  .pi-page .title-index:empty {
     display: none;
   }
 
-  .title-index li:first-child {
+  .pi-page .title-index li:first-child {
     color: var(--paper);
     font-weight: 700;
   }
 
-  .fork-lines {
+  .pi-page .fork-lines {
     margin: 0;
     padding: 0.85rem 1rem;
     list-style: none;
@@ -866,52 +887,53 @@ import GitHubLink from '../../../components/GitHubLink.astro';
     color: var(--paper-muted);
   }
 
-  .fork-lines li.is-agent {
+  .pi-page .fork-lines li.is-agent {
     color: var(--paper);
   }
 
-  .fork-lines li.is-user {
+  .pi-page .fork-lines li.is-user {
     color: var(--focus);
     font-weight: 600;
   }
 
-  .fork-compose {
+  .pi-page .fork-compose {
     display: flex;
     gap: 0.5rem;
     padding: 0.65rem 0.85rem;
     border-top: 1px solid var(--line);
   }
 
-  .fork-compose input {
+  .pi-page .fork-compose input {
     flex: 1;
     min-height: 2.2rem;
     padding: 0.35rem 0.65rem;
     border: 1px solid var(--line);
     border-radius: 0.35rem;
-    background: rgba(0, 0, 0, 0.2);
+    background: var(--ink);
     color: var(--paper);
     font: inherit;
   }
 
-  .fork-compose button {
+  .pi-page .fork-compose button {
     min-height: 2.2rem;
     padding: 0.35rem 0.75rem;
     border: 1px solid var(--line);
     border-radius: 0.35rem;
-    background: rgba(255, 255, 255, 0.04);
+    background: var(--ink-3);
     color: var(--paper);
     font-family: var(--font-display);
     font-weight: 700;
     cursor: pointer;
   }
 
-  .main-thread {
+  .pi-page .main-thread {
     border: 1px solid var(--line);
     border-radius: 0.5rem;
     overflow: hidden;
+    background: var(--ink-2);
   }
 
-  .chat-header {
+  .pi-page .chat-header {
     display: flex;
     justify-content: space-between;
     padding: 0.65rem 1rem;
@@ -921,12 +943,12 @@ import GitHubLink from '../../../components/GitHubLink.astro';
     font-size: 0.9rem;
   }
 
-  .chat-meta {
+  .pi-page .chat-meta {
     color: var(--paper-muted);
     font-weight: 600;
   }
 
-  .chat-lines {
+  .pi-page .chat-lines {
     margin: 0;
     padding: 1rem 1.1rem 1.25rem;
     list-style: none;
@@ -939,40 +961,40 @@ import GitHubLink from '../../../components/GitHubLink.astro';
     color: var(--paper-muted);
   }
 
-  .chat-lines li.is-coordinator {
+  .pi-page .chat-lines li.is-coordinator {
     color: var(--paper);
     font-family: var(--font-body);
     font-weight: 600;
   }
 
-  .chat-lines li.is-user {
+  .pi-page .chat-lines li.is-user {
     color: var(--focus);
     font-weight: 600;
   }
 
-  .bus-strip {
+  .pi-page .bus-strip {
     margin: 0;
     padding: 0.65rem 0.75rem;
     border: 1px solid var(--line);
     border-radius: 0.35rem;
     font-size: 0.85rem;
     color: var(--paper-muted);
-    background: rgba(255, 255, 255, 0.03);
+    background: var(--ink-2);
   }
 
-  .lesson {
+  .pi-page .lesson {
     margin-top: 2.5rem;
     padding-top: 1.5rem;
     border-top: 1px solid var(--line);
   }
 
-  .lesson h2 {
+  .pi-page .lesson h2 {
     margin: 0 0 0.85rem;
     font-family: var(--font-body);
     font-size: 1.35rem;
   }
 
-  .lesson ul {
+  .pi-page .lesson ul {
     margin: 0;
     padding: 0;
     list-style: none;
@@ -980,13 +1002,13 @@ import GitHubLink from '../../../components/GitHubLink.astro';
     gap: 0.85rem;
   }
 
-  .lesson li {
+  .pi-page .lesson li {
     padding-top: 0.75rem;
     border-top: 1px solid var(--line);
     color: var(--paper-muted);
   }
 
-  .lesson strong {
+  .pi-page .lesson strong {
     color: var(--focus);
     font-family: var(--font-body);
   }
