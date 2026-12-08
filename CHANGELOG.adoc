@@ -1,5 +1,11 @@
 = Changelog
 
+== 2026-12-08 — Actor-model CSS scoping and URLs workbench
+
+* Fixed Astro CSS scoping on the actor-model agentic UI desk so dynamically injected worker chips, tree cards, and task tiles render with their dark/light theme styles, and recaptured its preview.
+* Rebuilt the URLs demo at `/demos/an-alternative-to-urls/` as a four-layer workbench (CAS hash, mutable pointer, `CONSUMERS.md` sweep, and 301 absorb layer) and redirected `/demos/broken-links-after-a-url-rename/` there.
+* link:changelog-details/2026-12-08%20-%20actor-model-css-and-urls-workbench.adoc[Details]
+
 == 2026-12-05 — Selected path button
 
 * On the URLs are brittle demo, the selected path button is readable in the dark zone. It had white text on a white fill. The demo has a preview now too.

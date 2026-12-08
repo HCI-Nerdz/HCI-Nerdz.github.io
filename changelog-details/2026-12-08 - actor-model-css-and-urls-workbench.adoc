@@ -1,0 +1,7 @@
+= 2026-12-08
+
+== Actor-model CSS scoping and URLs resolution workbench
+
+The actor-model agentic UI desk injected worker chips, linear nodes, tree cards, task cards, and transcript lines through `innerHTML` while its stylesheet was scoped by Astro, so those controls fell back to browser-default gray buttons. Scoping those rules under `.pi-page` inside `<style is:global>` restores the intended styling, and its preview image was recaptured.
+
+The URLs demo was rebuilt as a four-layer solution workbench at `/demos/an-alternative-to-urls/`: renaming a readable path without changing bytes, publishing a new byte revision while keeping pinned CAS hashes immutable, sweeping tracked repositories listed in `CONSUMERS.md`, and toggling 301 redirects for external links. `/demos/broken-links-after-a-url-rename/` now redirects to `/demos/an-alternative-to-urls/`.

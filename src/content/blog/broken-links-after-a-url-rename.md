@@ -40,6 +40,6 @@ With that split in place, renaming a page becomes a routine edit instead of a br
 
 ## Try it and read further
 
-- Interactive demo: [URLs are brittle. Let's fix that](/demos/broken-links-after-a-url-rename/)
+- Interactive demo: [An alternative to URLs](/demos/an-alternative-to-urls/)
 - Full technical design: [An alternative to URLs](/blog/an-alternative-to-urls/) · [Docs](https://hci-nerdz.github.io/docs/hci-nerdz/an-alternative-to-urls/)
 - Filesystem exploration of the same idea: [connectome-fs](https://github.com/connectome-fs/connectome-fs)

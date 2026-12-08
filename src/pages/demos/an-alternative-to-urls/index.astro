@@ -1,0 +1,1076 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { lessonHeading } from '../../../lib/lesson-heading';
+import LessonIcon from '../../../components/LessonIcon.astro';
+---
+
+<BaseLayout
+  title="An alternative to URLs · HCI Nerdz"
+  description="Interactive four-layer workbench: content hashes, mutable pointers, reverse consumer manifests (CONSUMERS.md), and 301 redirects."
+  active="demos"
+>
+  <main class="shell page desk-page alt-urls-page">
+    <p class="back-row">
+      <a class="back" href="/demos/">← Demos</a>
+    </p>
+    <header class="desk-intro prologue">
+      <p class="eyebrow">Prologue</p>
+      <h1>An alternative to URLs</h1>
+      <p class="lede">
+        Everyone already knows that renaming <code>/docs/api</code> to
+        <code>/docs/interfaces</code> breaks hardcoded links. The real design problem is keeping
+        links working across both path renames and content edits.
+      </p>
+      <p class="lede">
+        This workbench runs the four-layer stack together: a content hash (CAS) for immutable
+        bytes, a mutable pointer for the latest revision, a producer-owned
+        <code>CONSUMERS.md</code> list for sweeping known repos, and a 301 redirect layer for
+        external sites you do not control.
+      </p>
+      <p class="related-links">
+        <a href="/blog/an-alternative-to-urls/">Technical essay</a>
+        ·
+        <a href="/blog/broken-links-after-a-url-rename/">Why URLs break</a>
+        ·
+        <a href="https://hci-nerdz.github.io/docs/hci-nerdz/an-alternative-to-urls/">Docs</a>
+      </p>
+    </header>
+
+    <section class="desk demo-band" id="desk" aria-label="An alternative to URLs workbench">
+      <div class="demo-controls">
+        <h2>Controls</h2>
+        <p>
+          Rename the readable path, publish new document bytes, sweep tracked repos in
+          <code>CONSUMERS.md</code>, or toggle edge 301 redirects to see which links survive and
+          which need attention.
+        </p>
+
+        <div class="control-grid">
+          <div class="control-group">
+            <span class="control-label">1. Human path (rename without changing bytes)</span>
+            <div class="preset-row" role="group" aria-label="Human URL path">
+              <button type="button" class="path-btn is-active" data-path="/docs/api">/docs/api</button>
+              <button type="button" class="path-btn" data-path="/docs/interfaces">/docs/interfaces</button>
+              <button type="button" class="path-btn" data-path="/docs/v2/interfaces">/docs/v2/interfaces</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">2. Document content &amp; reverse sweep</span>
+            <div class="actions">
+              <button type="button" class="primary" id="btn-edit">Publish edit (new bytes)</button>
+              <button type="button" id="btn-sweep">Run CONSUMERS.md sweep</button>
+              <button type="button" id="btn-reset">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <label class="mode-toggle">
+          <input type="checkbox" id="absorb-redirects" />
+          <span>Keep 301 redirects for old paths (absorb layer)</span>
+        </label>
+      </div>
+
+      <div class="facsimile-bezel">
+        <div class="window-caption">
+          <span>Resolution stack · api-guide</span>
+          <span class="window-controls" aria-hidden="true"><i /><i /><i /></span>
+        </div>
+
+        <div class="workbench-body">
+          <div class="stack-col" aria-label="Producer and four-layer resolution stack">
+            <div class="col-head">
+              <h2>Producer &amp; 4-layer stack</h2>
+              <span class="col-meta">api-guide</span>
+            </div>
+
+            <div class="layer-list">
+              <article class="layer-card">
+                <div class="layer-top">
+                  <span class="layer-num">Layer 1</span>
+                  <h3>Human label (mutable path)</h3>
+                  <span class="badge badge-neutral" id="rename-badge">original</span>
+                </div>
+                <p class="layer-value"><code id="current-path-val">/docs/api</code></p>
+                <p class="layer-note" id="rename-note">
+                  Display address for people. Changing it does not alter file bytes.
+                </p>
+              </article>
+
+              <article class="layer-card">
+                <div class="layer-top">
+                  <span class="layer-num">Layer 2</span>
+                  <h3>Mutable pointer (<code>ptr:api-guide</code>)</h3>
+                  <span class="badge badge-ok" id="pointer-badge">v1</span>
+                </div>
+                <p class="layer-value">
+                  <code>ptr:api-guide</code> → <code id="pointer-target">#e3b0c442</code>
+                </p>
+                <p class="layer-note">
+                  Advances to the newest hash when bytes change so live docs stay current.
+                </p>
+              </article>
+
+              <article class="layer-card">
+                <div class="layer-top">
+                  <span class="layer-num">Layer 3</span>
+                  <h3>Content store (CAS)</h3>
+                </div>
+                <div class="cas-pills" id="cas-pills"></div>
+                <p class="layer-note" id="cas-note">
+                  Rename: Hash(Bytes_old) = Hash(Bytes_new). Edit: Hash(Bytes_v1) ≠ Hash(Bytes_v2).
+                </p>
+              </article>
+
+              <article class="layer-card">
+                <div class="layer-top">
+                  <span class="layer-num">Layer 4</span>
+                  <h3>Absorb layer (301 aliases)</h3>
+                  <span class="badge" id="absorb-badge">off</span>
+                </div>
+                <div class="redirect-list" id="redirect-list"></div>
+              </article>
+            </div>
+          </div>
+
+          <div class="consumers-col" aria-label="Inbound consumers">
+            <div class="col-head">
+              <h2>Inbound consumers</h2>
+              <span class="col-meta" id="consumers-summary">4/4 resolving</span>
+            </div>
+
+            <ul class="consumer-list" id="consumer-list"></ul>
+          </div>
+        </div>
+
+        <div class="manifest-panel" aria-label="Producer CONSUMERS.md manifest">
+          <div class="manifest-head">
+            <strong><code>CONSUMERS.md</code> (producer-owned reverse dependency list)</strong>
+            <span class="manifest-note" id="manifest-note">
+              3 tracked repos · <code>partner-blog</code> is external and untracked
+            </span>
+          </div>
+          <div class="manifest-table-wrap">
+            <table class="manifest-table">
+              <thead>
+                <tr>
+                  <th>Consumer</th>
+                  <th>Tree / file</th>
+                  <th>Coupling</th>
+                  <th>State</th>
+                </tr>
+              </thead>
+              <tbody id="manifest-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <p class="status-strip" id="status-strip" role="status">
+          Ready at /docs/api (v1 #e3b0c442). Rename the path or publish an edit to test all four layers.
+        </p>
+      </div>
+    </section>
+
+    <aside class="lesson is-included">
+      <h2>{lessonHeading}</h2>
+      <ul>
+        <li>
+          <LessonIcon name="named-bind" />
+          <strong>CAS survives moves</strong> — renaming a path does not change <code>Hash(Bytes)</code>, so hash-pinned references stay valid.
+        </li>
+        <li>
+          <LessonIcon name="upgrade-in-place" />
+          <strong>Mutable pointers track edits</strong> — new bytes get a new hash; pointers advance forward while pinned citations stay reproducible at <code>v1</code>.
+        </li>
+        <li>
+          <LessonIcon name="hub" />
+          <strong>Reverse consumers replace guesswork</strong> — <code>CONSUMERS.md</code> records which repos depend on a page and how, so updates target known trees.
+        </li>
+        <li>
+          <LessonIcon name="workaround" />
+          <strong>Redirects cover the open web</strong> — external pages you do not track still rely on permanent 301 aliases.
+        </li>
+      </ul>
+    </aside>
+  </main>
+</BaseLayout>
+
+<script>
+  interface Revision {
+    version: number;
+    hash: string;
+    label: string;
+  }
+
+  type Coupling = 'mutable-pointer' | 'pinned-cas' | 'hardcoded-url';
+
+  interface ConsumerSpec {
+    id: string;
+    name: string;
+    location: string;
+    tracked: boolean;
+    coupling: Coupling;
+    couplingLabel: string;
+    targetLabel: string;
+  }
+
+  const ORIGINAL_PATH = '/docs/api';
+
+  const revisions: Revision[] = [
+    { version: 1, hash: 'e3b0c442', label: 'v1 · initial API guide' },
+    { version: 2, hash: '9f4c210b', label: 'v2 · updated auth params' },
+    { version: 3, hash: '4a8d71fe', label: 'v3 · streaming examples' },
+  ];
+
+  const consumerSpecs: ConsumerSpec[] = [
+    {
+      id: 'docs-hub',
+      name: 'docs-hub',
+      location: 'Antora nav',
+      tracked: true,
+      coupling: 'mutable-pointer',
+      couplingLabel: 'mutable pointer',
+      targetLabel: 'ptr:api-guide',
+    },
+    {
+      id: 'compliance-audit',
+      name: 'compliance-audit',
+      location: 'Security report',
+      tracked: true,
+      coupling: 'pinned-cas',
+      couplingLabel: 'pinned CAS hash',
+      targetLabel: '#e3b0c442',
+    },
+    {
+      id: 'sdk-repo',
+      name: 'sdk-repo',
+      location: 'README.md',
+      tracked: true,
+      coupling: 'hardcoded-url',
+      couplingLabel: 'hardcoded URL',
+      targetLabel: ORIGINAL_PATH,
+    },
+    {
+      id: 'partner-blog',
+      name: 'partner-blog',
+      location: 'External post (untracked)',
+      tracked: false,
+      coupling: 'hardcoded-url',
+      couplingLabel: 'hardcoded URL',
+      targetLabel: ORIGINAL_PATH,
+    },
+  ];
+
+  let currentPath = ORIGINAL_PATH;
+  let revisionIdx = 0;
+  let absorbRedirects = false;
+  let sdkStoredPath = ORIGINAL_PATH;
+  let sdkSwept = false;
+  let partnerStoredPath = ORIGINAL_PATH;
+  let lastStatus =
+    'Ready at /docs/api (v1 #e3b0c442). Rename the path or publish an edit to test all four layers.';
+
+  const pathButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.path-btn'));
+  const editBtn = document.getElementById('btn-edit') as HTMLButtonElement;
+  const sweepBtn = document.getElementById('btn-sweep') as HTMLButtonElement;
+  const resetBtn = document.getElementById('btn-reset') as HTMLButtonElement;
+  const absorbCheckbox = document.getElementById('absorb-redirects') as HTMLInputElement;
+
+  const currentPathValEl = document.getElementById('current-path-val')!;
+  const renameBadgeEl = document.getElementById('rename-badge')!;
+  const renameNoteEl = document.getElementById('rename-note')!;
+  const pointerBadgeEl = document.getElementById('pointer-badge')!;
+  const pointerTargetEl = document.getElementById('pointer-target')!;
+  const casPillsEl = document.getElementById('cas-pills')!;
+  const casNoteEl = document.getElementById('cas-note')!;
+  const absorbBadgeEl = document.getElementById('absorb-badge')!;
+  const redirectListEl = document.getElementById('redirect-list')!;
+  const consumersSummaryEl = document.getElementById('consumers-summary')!;
+  const consumerListEl = document.getElementById('consumer-list')!;
+  const manifestBodyEl = document.getElementById('manifest-body')!;
+  const manifestNoteEl = document.getElementById('manifest-note')!;
+  const statusStripEl = document.getElementById('status-strip')!;
+
+  function escapeHtml(value: string): string {
+    return value
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;');
+  }
+
+  interface ResolvedConsumer {
+    spec: ConsumerSpec;
+    stored: string;
+    statusKind: 'ok' | 'pinned' | 'redirect' | 'broken';
+    statusText: string;
+    detailText: string;
+    needsSweep: boolean;
+  }
+
+  function resolveConsumer(spec: ConsumerSpec): ResolvedConsumer {
+    const rev = revisions[revisionIdx];
+    const v1 = revisions[0];
+
+    if (spec.coupling === 'mutable-pointer') {
+      return {
+        spec,
+        stored: spec.targetLabel,
+        statusKind: 'ok',
+        statusText: `200 OK · v${rev.version}`,
+        detailText: `Resolves via pointer → #${rev.hash} at ${currentPath}`,
+        needsSweep: false,
+      };
+    }
+
+    if (spec.coupling === 'pinned-cas') {
+      const movedNote =
+        revisionIdx > 0
+          ? `Stays pinned at v1 #${v1.hash} (newer v${rev.version} available)`
+          : `Matches #${v1.hash} at ${currentPath}`;
+      return {
+        spec,
+        stored: `#${v1.hash}`,
+        statusKind: revisionIdx > 0 ? 'pinned' : 'ok',
+        statusText: `200 OK · pinned v1`,
+        detailText: movedNote,
+        needsSweep: false,
+      };
+    }
+
+    const stored = spec.id === 'sdk-repo' ? sdkStoredPath : partnerStoredPath;
+    const isStale = stored !== currentPath;
+
+    if (!isStale) {
+      return {
+        spec,
+        stored,
+        statusKind: 'ok',
+        statusText: spec.id === 'sdk-repo' && sdkSwept ? '200 OK · updated via PR' : '200 OK',
+        detailText: `Matches ${currentPath} (serving v${rev.version} #${rev.hash})`,
+        needsSweep: false,
+      };
+    }
+
+    if (absorbRedirects) {
+      return {
+        spec,
+        stored,
+        statusKind: 'redirect',
+        statusText: '301 → 200',
+        detailText: `Old path ${stored} redirects to ${currentPath} (v${rev.version})`,
+        needsSweep: spec.tracked,
+      };
+    }
+
+    return {
+      spec,
+      stored,
+      statusKind: 'broken',
+      statusText: '404 Not Found',
+      detailText: spec.tracked
+        ? `Still holds ${stored} — listed in CONSUMERS.md, ready for sweep`
+        : `Still holds ${stored} — external site outside CONSUMERS.md`,
+      needsSweep: spec.tracked,
+    };
+  }
+
+  function render() {
+    const rev = revisions[revisionIdx];
+    const renamed = currentPath !== ORIGINAL_PATH;
+
+    pathButtons.forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.path === currentPath);
+    });
+    absorbCheckbox.checked = absorbRedirects;
+
+    currentPathValEl.textContent = currentPath;
+    renameBadgeEl.textContent = renamed ? 'renamed · bytes unchanged' : 'original';
+    renameBadgeEl.className = `badge ${renamed ? 'badge-pinned' : 'badge-neutral'}`;
+    renameNoteEl.textContent = renamed
+      ? `Path moved to ${currentPath}. Content hash stays #${rev.hash} because the bytes did not change.`
+      : 'Display address for people. Changing it does not alter file bytes.';
+
+    pointerBadgeEl.textContent = `v${rev.version}`;
+    pointerTargetEl.textContent = `#${rev.hash}`;
+
+    casPillsEl.innerHTML = revisions
+      .map((item, idx) => {
+        const isCurrent = idx === revisionIdx;
+        const isV1 = idx === 0;
+        const cls = isCurrent ? 'cas-pill is-current' : 'cas-pill';
+        const tag = isCurrent ? 'current' : isV1 ? 'pinned by audit' : 'older';
+        return `<span class="${cls}"><code>v${item.version} #${item.hash}</code><small>${tag}</small></span>`;
+      })
+      .join('');
+
+    casNoteEl.textContent =
+      revisionIdx === 0
+        ? 'Hash(Bytes_old) = Hash(Bytes_new) across renames. Publishing an edit mints a new hash.'
+        : `Published v${rev.version}: Hash(Bytes_v1) ≠ Hash(Bytes_v${rev.version}), so ptr:api-guide moved to #${rev.hash} while v1 #e3b0c442 stays immutable.`;
+
+    absorbBadgeEl.textContent = absorbRedirects ? 'on' : 'off';
+    absorbBadgeEl.className = `badge ${absorbRedirects ? 'badge-redirect' : 'badge-neutral'}`;
+
+    const stalePaths = Array.from(
+      new Set(['/docs/api', '/docs/interfaces', '/docs/v2/interfaces'].filter((p) => p !== currentPath)),
+    );
+    if (!absorbRedirects) {
+      redirectListEl.innerHTML = `<p class="layer-note">Off — requests to old paths like <code>${escapeHtml(stalePaths[0])}</code> return 404 unless updated.</p>`;
+    } else {
+      redirectListEl.innerHTML = stalePaths
+        .map(
+          (oldP) =>
+            `<div class="redirect-row"><code>${escapeHtml(oldP)}</code> → <code>${escapeHtml(currentPath)}</code> <span class="badge badge-redirect">301</span></div>`,
+        )
+        .join('');
+    }
+
+    const resolved = consumerSpecs.map(resolveConsumer);
+    const resolvingCount = resolved.filter((r) => r.statusKind !== 'broken').length;
+    const sweepNeeded = resolved.some((r) => r.needsSweep);
+
+    consumersSummaryEl.textContent = `${resolvingCount}/${resolved.length} resolving`;
+    sweepBtn.disabled = !sweepNeeded;
+
+    consumerListEl.innerHTML = resolved
+      .map((item) => {
+        const trackTag = item.spec.tracked
+          ? '<span class="track-tag is-tracked">in CONSUMERS.md</span>'
+          : '<span class="track-tag is-untracked">untracked</span>';
+        return `
+          <li class="consumer-item is-${item.statusKind}">
+            <div class="consumer-top">
+              <span class="consumer-name">
+                <strong>${escapeHtml(item.spec.name)}</strong>
+                <span class="consumer-loc">${escapeHtml(item.spec.location)}</span>
+              </span>
+              <span class="badge badge-${item.statusKind}">${escapeHtml(item.statusText)}</span>
+            </div>
+            <div class="consumer-meta">
+              <span class="coupling-pill">${escapeHtml(item.spec.couplingLabel)}</span>
+              ${trackTag}
+              <span class="stored-ref">Stored: <code>${escapeHtml(item.stored)}</code></span>
+            </div>
+            <p class="consumer-detail">${escapeHtml(item.detailText)}</p>
+          </li>
+        `;
+      })
+      .join('');
+
+    manifestBodyEl.innerHTML = resolved
+      .filter((r) => r.spec.tracked)
+      .map((item) => {
+        const stateText = item.needsSweep
+          ? `stale (${item.stored}) — open PR`
+          : item.statusKind === 'pinned'
+            ? 'pinned at v1'
+            : 'in sync';
+        const stateCls = item.needsSweep ? 'is-stale' : 'is-sync';
+        return `
+          <tr>
+            <td><code>${escapeHtml(item.spec.name)}</code></td>
+            <td>${escapeHtml(item.spec.location)}</td>
+            <td><code>${escapeHtml(item.spec.couplingLabel)}</code></td>
+            <td class="${stateCls}">${escapeHtml(stateText)}</td>
+          </tr>
+        `;
+      })
+      .join('');
+
+    manifestNoteEl.textContent = sweepNeeded
+      ? 'sdk-repo holds an old path — click Run CONSUMERS.md sweep to update it'
+      : 'All tracked consumers in sync · partner-blog remains external';
+
+    statusStripEl.textContent = lastStatus;
+  }
+
+  function renamePath(nextPath: string) {
+    if (nextPath === currentPath) return;
+    currentPath = nextPath;
+    const rev = revisions[revisionIdx];
+    lastStatus = `Renamed path to ${currentPath}. Content hash stayed #${rev.hash}; ptr:api-guide and #e3b0c442 kept resolving.`;
+    render();
+  }
+
+  function publishEdit() {
+    revisionIdx = (revisionIdx + 1) % revisions.length;
+    const rev = revisions[revisionIdx];
+    lastStatus = `Published ${rev.label} (#${rev.hash}). Mutable pointer ptr:api-guide advanced; compliance-audit stayed pinned to v1 #e3b0c442.`;
+    render();
+  }
+
+  function runSweep() {
+    if (sdkStoredPath === currentPath) return;
+    sdkStoredPath = currentPath;
+    sdkSwept = true;
+    lastStatus = `Swept CONSUMERS.md: updated sdk-repo README.md to ${currentPath}. Untracked partner-blog still needs a 301 redirect.`;
+    render();
+  }
+
+  function toggleRedirects(enabled: boolean) {
+    absorbRedirects = enabled;
+    lastStatus = enabled
+      ? `301 absorb layer enabled: old paths redirect to ${currentPath}, catching untracked external links.`
+      : '301 absorb layer turned off: un-swept hardcoded paths return 404.';
+    render();
+  }
+
+  function resetAll() {
+    currentPath = ORIGINAL_PATH;
+    revisionIdx = 0;
+    absorbRedirects = false;
+    sdkStoredPath = ORIGINAL_PATH;
+    sdkSwept = false;
+    partnerStoredPath = ORIGINAL_PATH;
+    lastStatus =
+      'Reset to /docs/api (v1 #e3b0c442). Rename the path or publish an edit to test all four layers.';
+    render();
+  }
+
+  pathButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      renamePath(btn.dataset.path || ORIGINAL_PATH);
+    });
+  });
+
+  editBtn.addEventListener('click', publishEdit);
+  sweepBtn.addEventListener('click', runSweep);
+  resetBtn.addEventListener('click', resetAll);
+  absorbCheckbox.addEventListener('change', () => {
+    toggleRedirects(absorbCheckbox.checked);
+  });
+
+  // WebMCP Band A: register workbench tool when document.modelContext is available.
+  type WebMcp = {
+    registerTool: (tool: {
+      name: string;
+      description: string;
+      inputSchema: Record<string, unknown>;
+      execute: (args: Record<string, unknown>) => unknown;
+    }) => void;
+  };
+  const modelContext = (document as Document & { modelContext?: WebMcp }).modelContext;
+  if (modelContext) {
+    modelContext.registerTool({
+      name: 'alternative_to_urls_action',
+      description:
+        'Drive the An alternative to URLs workbench: rename the path, publish a byte edit, run the CONSUMERS.md sweep, toggle 301 redirects, or reset.',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          action: {
+            type: 'string',
+            enum: ['rename', 'edit', 'sweep', 'toggle_redirects', 'reset'],
+          },
+          path: {
+            type: 'string',
+            enum: ['/docs/api', '/docs/interfaces', '/docs/v2/interfaces'],
+          },
+          redirects: { type: 'boolean' },
+        },
+        required: ['action'],
+      },
+      execute: (args) => {
+        const action = String(args.action || '');
+        if (action === 'rename' && typeof args.path === 'string') renamePath(args.path);
+        else if (action === 'edit') publishEdit();
+        else if (action === 'sweep') runSweep();
+        else if (action === 'toggle_redirects') toggleRedirects(Boolean(args.redirects));
+        else if (action === 'reset') resetAll();
+        return {
+          currentPath,
+          revision: revisions[revisionIdx],
+          absorbRedirects,
+          consumers: consumerSpecs.map(resolveConsumer).map((r) => ({
+            id: r.spec.id,
+            status: r.statusText,
+            stored: r.stored,
+          })),
+        };
+      },
+    });
+  }
+
+  render();
+</script>
+
+<style is:global>
+  /* is:global scoped under .alt-urls-page: JS renders CAS pills, redirect rows, consumer cards, and CONSUMERS.md rows via innerHTML. */
+  .alt-urls-page.desk-page {
+    max-width: 64rem;
+  }
+
+  .alt-urls-page .back-row {
+    margin: 0 0 0.5rem;
+  }
+
+  .alt-urls-page .desk-intro .eyebrow {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-body);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    color: var(--honesty);
+  }
+
+  .alt-urls-page .related-links {
+    margin: -0.5rem 0 1.75rem;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .alt-urls-page .desk {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .alt-urls-page .control-grid {
+    display: grid;
+    gap: 0.85rem 1.25rem;
+    margin-bottom: 0.85rem;
+  }
+
+  @media (min-width: 820px) {
+    .alt-urls-page .control-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .alt-urls-page .control-group {
+    display: grid;
+    gap: 0.45rem;
+    align-content: start;
+  }
+
+  .alt-urls-page .control-label {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--paper-muted);
+  }
+
+  .alt-urls-page .preset-row,
+  .alt-urls-page .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .alt-urls-page .path-btn {
+    min-height: 2.25rem;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 0.375rem;
+    background: transparent;
+    color: var(--paper);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+  }
+
+  .alt-urls-page .path-btn:hover {
+    border-color: var(--honesty);
+  }
+
+  .alt-urls-page .path-btn.is-active {
+    background: var(--honesty);
+    color: var(--ink);
+    border-color: transparent;
+  }
+
+  .alt-urls-page .actions button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .alt-urls-page .workbench-body {
+    display: grid;
+    gap: 1rem;
+    padding: 1rem 1.1rem;
+  }
+
+  @media (min-width: 860px) {
+    .alt-urls-page .workbench-body {
+      grid-template-columns: 1fr 1.15fr;
+    }
+  }
+
+  .alt-urls-page .col-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .alt-urls-page .col-head h2 {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--paper-muted);
+  }
+
+  .alt-urls-page .col-meta {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.78rem;
+    color: var(--paper-muted);
+  }
+
+  .alt-urls-page .layer-list {
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .alt-urls-page .layer-card {
+    padding: 0.75rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 0.45rem;
+    background: var(--ink-2);
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .alt-urls-page .layer-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .alt-urls-page .layer-num {
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--paper-muted);
+  }
+
+  .alt-urls-page .layer-top h3 {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--paper);
+  }
+
+  .alt-urls-page .layer-top .badge {
+    margin-left: auto;
+  }
+
+  .alt-urls-page .layer-value {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--paper);
+  }
+
+  .alt-urls-page .layer-note {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--paper-muted);
+  }
+
+  .alt-urls-page .cas-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .alt-urls-page .cas-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.3rem;
+    background: var(--ink);
+    font-size: 0.75rem;
+    color: var(--paper-muted);
+  }
+
+  .alt-urls-page .cas-pill.is-current {
+    border-color: #0f7a73;
+    color: #0f7a73;
+    background: rgba(15, 122, 115, 0.1);
+  }
+
+  html[data-theme='dark'] .alt-urls-page .cas-pill.is-current {
+    border-color: #5ecf9a;
+    color: #5ecf9a;
+    background: rgba(94, 207, 154, 0.12);
+  }
+
+  .alt-urls-page .cas-pill small {
+    font-size: 0.7rem;
+    opacity: 0.85;
+  }
+
+  .alt-urls-page .redirect-list {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .alt-urls-page .redirect-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    color: var(--paper);
+  }
+
+  .alt-urls-page .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.14rem 0.48rem;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .alt-urls-page .badge-neutral {
+    border: 1px solid var(--line);
+    color: var(--paper-muted);
+    background: var(--ink);
+  }
+
+  .alt-urls-page .badge-ok {
+    color: #0f7a73;
+    border: 1px solid rgba(15, 122, 115, 0.45);
+    background: rgba(15, 122, 115, 0.12);
+  }
+
+  .alt-urls-page .badge-pinned {
+    color: #1d4ed8;
+    border: 1px solid rgba(29, 78, 216, 0.4);
+    background: rgba(29, 78, 216, 0.1);
+  }
+
+  .alt-urls-page .badge-redirect {
+    color: #b45309;
+    border: 1px solid rgba(180, 83, 9, 0.45);
+    background: rgba(180, 83, 9, 0.12);
+  }
+
+  .alt-urls-page .badge-broken {
+    color: #b42318;
+    border: 1px solid rgba(180, 35, 24, 0.5);
+    background: rgba(180, 35, 24, 0.12);
+  }
+
+  html[data-theme='dark'] .alt-urls-page .badge-ok {
+    color: #5ecf9a;
+    border-color: rgba(94, 207, 154, 0.45);
+    background: rgba(94, 207, 154, 0.14);
+  }
+
+  html[data-theme='dark'] .alt-urls-page .badge-pinned {
+    color: #7dd3fc;
+    border-color: rgba(125, 211, 252, 0.45);
+    background: rgba(125, 211, 252, 0.14);
+  }
+
+  html[data-theme='dark'] .alt-urls-page .badge-redirect {
+    color: #f59e0b;
+    border-color: rgba(245, 158, 11, 0.45);
+    background: rgba(245, 158, 11, 0.14);
+  }
+
+  html[data-theme='dark'] .alt-urls-page .badge-broken {
+    color: #f87171;
+    border-color: rgba(248, 113, 113, 0.5);
+    background: rgba(248, 113, 113, 0.15);
+  }
+
+  .alt-urls-page .consumer-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .alt-urls-page .consumer-item {
+    padding: 0.75rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 0.45rem;
+    background: var(--ink-2);
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .alt-urls-page .consumer-item.is-broken {
+    border-color: rgba(180, 35, 24, 0.5);
+  }
+
+  html[data-theme='dark'] .alt-urls-page .consumer-item.is-broken {
+    border-color: rgba(248, 113, 113, 0.5);
+  }
+
+  .alt-urls-page .consumer-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+  }
+
+  .alt-urls-page .consumer-name {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.45rem;
+    color: var(--paper);
+  }
+
+  .alt-urls-page .consumer-loc {
+    font-size: 0.78rem;
+    color: var(--paper-muted);
+  }
+
+  .alt-urls-page .consumer-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.76rem;
+    color: var(--paper-muted);
+  }
+
+  .alt-urls-page .coupling-pill,
+  .alt-urls-page .track-tag {
+    padding: 0.1rem 0.4rem;
+    border-radius: 0.25rem;
+    border: 1px solid var(--line);
+    background: var(--ink);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.72rem;
+  }
+
+  .alt-urls-page .track-tag.is-untracked {
+    border-style: dashed;
+  }
+
+  .alt-urls-page .consumer-detail {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--paper-muted);
+  }
+
+  .alt-urls-page .manifest-panel {
+    margin: 0 1.1rem 0.9rem;
+    padding: 0.75rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 0.45rem;
+    background: var(--ink-2);
+  }
+
+  .alt-urls-page .manifest-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+    margin-bottom: 0.55rem;
+    font-size: 0.82rem;
+    color: var(--paper);
+  }
+
+  .alt-urls-page .manifest-note {
+    font-size: 0.78rem;
+    color: var(--paper-muted);
+  }
+
+  .alt-urls-page .manifest-table-wrap {
+    overflow-x: auto;
+  }
+
+  .alt-urls-page .manifest-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+  }
+
+  .alt-urls-page .manifest-table th,
+  .alt-urls-page .manifest-table td {
+    text-align: left;
+    padding: 0.35rem 0.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .alt-urls-page .manifest-table th {
+    border-top: none;
+    color: var(--paper-muted);
+    font-weight: 600;
+  }
+
+  .alt-urls-page .manifest-table td.is-stale {
+    color: #b42318;
+    font-weight: 600;
+  }
+
+  html[data-theme='dark'] .alt-urls-page .manifest-table td.is-stale {
+    color: #f87171;
+  }
+
+  .alt-urls-page .manifest-table td.is-sync {
+    color: #0f7a73;
+    font-weight: 600;
+  }
+
+  html[data-theme='dark'] .alt-urls-page .manifest-table td.is-sync {
+    color: #5ecf9a;
+  }
+
+  .alt-urls-page .status-strip {
+    margin: 0 1.1rem 1rem;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 0.35rem;
+    font-size: 0.84rem;
+    color: var(--paper-muted);
+    background: var(--ink-2);
+  }
+
+  .alt-urls-page .lesson {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .alt-urls-page .lesson h2 {
+    margin: 0 0 0.85rem;
+    font-family: var(--font-body);
+    font-size: 1.35rem;
+  }
+
+  .alt-urls-page .lesson ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .alt-urls-page .lesson li {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+    color: var(--paper-muted);
+  }
+
+  .alt-urls-page .lesson strong {
+    color: var(--focus);
+    font-family: var(--font-body);
+  }
+</style>

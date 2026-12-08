@@ -117,10 +117,11 @@
       "selector": "main"
     },
     {
-      "id": "broken-links-after-a-url-rename",
-      "label": "URLs are brittle. Let's fix that",
-      "url": "https://hci-nerdz.github.io/demos/broken-links-after-a-url-rename/",
-      "selector": "main"
+      "id": "an-alternative-to-urls",
+      "label": "An alternative to URLs",
+      "url": "https://hci-nerdz.github.io/demos/an-alternative-to-urls/",
+      "selector": "#desk",
+      "anchor": "start"
     }
   ]
 }

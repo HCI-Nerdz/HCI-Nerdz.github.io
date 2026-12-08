@@ -9,7 +9,7 @@ image: ../../assets/article-thumbs/an-alternative-to-urls.svg
 
 Move a documentation page from `/docs/v1` to `/docs/v2` and watch how fast things break. Every README, CI config, blog post, and downstream repo that copied the string now points at a 404. The web taught us a bad habit: treating a human-readable path as the canonical identity of the thing itself. Pretty URLs work well for people typing or sharing a link, and they work terribly as the sole address for software systems.
 
-For the day-to-day symptom of this problem, see [Broken links after a URL rename](/blog/broken-links-after-a-url-rename/) and its [demo](/demos/broken-links-after-a-url-rename/). This post looks at why it keeps happening and what we can layer underneath URLs instead. Full diagrams and the treatment ladder live in the docs: [An alternative to URLs](https://hci-nerdz.github.io/docs/hci-nerdz/an-alternative-to-urls/).
+For the day-to-day symptom of this problem, see [URLs are brittle. Let's fix that](/blog/broken-links-after-a-url-rename/) and try the [interactive workbench](/demos/an-alternative-to-urls/). This post looks at why it keeps happening and what we can layer underneath URLs instead. Full diagrams and the treatment ladder live in the docs: [An alternative to URLs](https://hci-nerdz.github.io/docs/hci-nerdz/an-alternative-to-urls/).
 
 <img class="concept-icon" src="/images/an-alternative-to-urls/icon.svg" width="168" height="128" alt="Hash core with detachable /docs/api label" />
 

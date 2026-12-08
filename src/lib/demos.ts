@@ -380,28 +380,28 @@ export const demoCategories: DemoCategory[] = [
     description: "How content is labeled, typed, and composed — identity vs pretty paths, peelable types, and sequence maps.",
     demos: [
       {
-        id: "broken-links-after-a-url-rename",
-        title: "URLs are brittle. Let's fix that",
-        summary: "Flip between string-wired URLs and content hashes. Rename the pretty path and watch which consumers break — and which stay linked.",
+        id: "an-alternative-to-urls",
+        title: "An alternative to URLs",
+        summary: "Interactive four-layer workbench: rename a path, edit document bytes, sweep tracked repos via CONSUMERS.md, and toggle 301 redirects for external links.",
         viz: "rails",
-        href: "/demos/broken-links-after-a-url-rename/",
+        href: "/demos/an-alternative-to-urls/",
         releasedAt: "2026-08-11",
-        modifiedAt: "2026-12-03",
+        modifiedAt: "2026-12-08",
         shots: [
           {
-            id: "broken-links-after-a-url-rename",
-            label: "URLs are brittle. Let's fix that",
-            href: "/demos/broken-links-after-a-url-rename/",
+            id: "an-alternative-to-urls",
+            label: "An alternative to URLs",
+            href: "/demos/an-alternative-to-urls/",
           },
         ],
         related: [
           {
-            label: "Essay",
-            href: "/blog/broken-links-after-a-url-rename/",
+            label: "Technical essay",
+            href: "/blog/an-alternative-to-urls/",
           },
           {
-            label: "Technical design",
-            href: "/blog/an-alternative-to-urls/",
+            label: "Why URLs break",
+            href: "/blog/broken-links-after-a-url-rename/",
           },
           {
             label: "Docs",
