@@ -647,6 +647,29 @@ export const demoCategories: DemoCategory[] = [
           },
         ],
       },
+      {
+        id: "loading-placeholders",
+        title: "Content-slot loading placeholders",
+        summary: "Static headings, tabs, filter chips, metric labels, and table headers render immediately from cached HTML while monochromatic, surface-relative light-sheen shapes fill only the dynamic database or microservice slots inside them.",
+        viz: "flow",
+        href: "https://jobtangent.com/demo/skeletons",
+        releasedAt: "2026-12-09",
+        modifiedAt: "2026-12-09",
+        related: [
+          {
+            label: "Docs",
+            href: "https://hci-nerdz.github.io/docs/hci-nerdz/loading-placeholders/",
+          },
+          {
+            label: "Overview preview",
+            href: "https://jobtangent.com/demo/skeletons/overview",
+          },
+          {
+            label: "Spreadsheet preview",
+            href: "https://jobtangent.com/demo/skeletons/applications",
+          },
+        ],
+      },
     ],
   },
   {
