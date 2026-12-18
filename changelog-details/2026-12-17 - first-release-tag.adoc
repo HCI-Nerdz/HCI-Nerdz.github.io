@@ -1,0 +1,5 @@
+= 2026-12-17
+
+== First release tag
+
+The site had no tags. Deploys are now marked with `yyyy.mm.dd` tags, starting with the annotated tag `v2026.12.17` on the current `main`.

@@ -1,6 +1,11 @@
 = Changelog
 
-== 2026-12-08 — Mobile hamburger menu
+== 2026-12-17 - First release tag
+
+* The site starts tagging deploys by date. The annotated tag `v2026.12.17` marks the current deploy of `main`.
+* link:changelog-details/2026-12-17%20-%20first-release-tag.adoc[Details]
+
+== 2026-12-08 - Mobile hamburger menu
 
 * Fixed the mobile navigation drawer rendering offscreen on the left edge (`<= 640px`), switched its surface to `--ink-2`, and aligned the hamburger toggle with the `860px` collapse breakpoint.
 * link:changelog-details/2026-12-08%20-%20mobile-hamburger-menu.adoc[Details]
