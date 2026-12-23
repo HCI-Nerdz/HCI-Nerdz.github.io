@@ -1,0 +1,44 @@
+---
+import '../../../../styles/demo-theme.css';
+import '../../../../styles/decision-flow.css';
+---
+<!doctype html>
+<html lang="en" class="demo-theme">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Decision Flow — Tipped Back (3D Stage) · HCI Nerdz</title>
+    <script is:inline>
+      (function () {
+        try {
+          const saved = localStorage.getItem('theme-mode');
+          const eff = saved === 'light' || saved === 'dark' ? saved : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.dataset.theme = eff;
+          document.documentElement.style.colorScheme = eff;
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body>
+    <main class="df-popup-page df-root">
+      <header class="df-popup-header">
+        <div>
+          <h1>Decision Flow — Tipped Back</h1>
+          <p>Real HTML/CSS 3D perspective stage. Click any station card to lift it upright and answer its question.</p>
+        </div>
+        <div class="df-launcher" style="margin:0;">
+          <a class="df-pop-link" href="/demos/instruction-flow/flat/">Flat</a>
+          <a class="df-pop-link" href="/demos/instruction-flow/nested/">Nested</a>
+          <a class="df-pop-link" href="/demos/instruction-flow/row/">Row</a>
+          <a class="df-pop-link" href="/demos/instruction-flow/map/">Map</a>
+          <a class="df-pop-link is-primary" href="/demos/instruction-flow/tipped/">Tipped back</a>
+        </div>
+      </header>
+      <div id="df-mount"></div>
+    </main>
+    <script>
+      import { mountDecisionFlow } from '../../../../lib/decision-flow-demo';
+      mountDecisionFlow(document.getElementById('df-mount')!, 'tipped');
+    </script>
+  </body>
+</html>

@@ -14,7 +14,7 @@ export const I18N: Record<Lang, Record<string, string>> = {
     'hero.tagline':
       'Human-Computer Interaction, User Interface, and User Experience think tank.',
     'hero.note_prefix': 'Shell UI/UX and CLI standards live at',
-    'hero.note_org': 'openshellorg',
+    'hero.note_org': 'FreeCLI',
     'principles.heading': 'Principles',
     'principles.intro':
       'We advocate for and invest in demonstrating discoverable surfaces that lower cognitive tax. Human-Computer Interaction (HCI) and User Interface/User Experience (UI/UX) design are foundational to how computers fit into our lives: software should respect our cognitive limits and attentional resources, lean on mental models people already have or teach better ones, and keep features and usage on the path of discoverability and least surprise.',
@@ -36,7 +36,7 @@ export const I18N: Record<Lang, Record<string, string>> = {
     'hero.tagline':
       'Think tank de interacción persona-computadora, interfaz de usuario y experiencia de usuario.',
     'hero.note_prefix': 'Los estándares de UI/UX de Shell y de CLI viven en',
-    'hero.note_org': 'openshellorg',
+    'hero.note_org': 'FreeCLI',
     'principles.heading': 'Principios',
     'principles.intro':
       'Abogamos por — e invertimos en demostrar — superficies descubribles que bajan la carga cognitiva. La interacción persona-computadora (HCI) y el diseño de interfaz y experiencia de usuario (UI/UX) son la base de cómo encajan las computadoras en nuestras vidas: el software debería respetar nuestros límites cognitivos y atencionales, apoyarse en modelos mentales que ya existen o enseñar mejores, y mantener funciones y uso en el camino de la descubribilidad y la mínima sorpresa.',
@@ -58,7 +58,7 @@ export const I18N: Record<Lang, Record<string, string>> = {
     'hero.tagline':
       'Think tank en interaction humain-ordinateur, interface utilisateur et expérience utilisateur.',
     'hero.note_prefix': 'Les standards d’UI/UX Shell et de CLI vivent chez',
-    'hero.note_org': 'openshellorg',
+    'hero.note_org': 'FreeCLI',
     'principles.heading': 'Principes',
     'principles.intro':
       'Nous défendons et investissons dans la démonstration de surfaces découvrables qui réduisent la charge cognitive. L’interaction humain-ordinateur (HCI) et la conception d’interface et d’expérience utilisateur (UI/UX) sont fondamentales dans la façon dont les ordinateurs s’insèrent dans nos vies : les logiciels devraient respecter nos limites cognitives et attentionnelles, s’appuyer sur les modèles mentaux déjà présents ou en enseigner de meilleurs, et garder fonctions et usage sur la voie de la découvrabilité et de la moindre surprise.',

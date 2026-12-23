@@ -190,6 +190,21 @@ export const demoCategories: DemoCategory[] = [
     description: "Multi-window and desk layouts — lite palettes, torn-off tools, and session surfaces that stay spatially separate.",
     demos: [
       {
+        id: "coupled-companion-windows",
+        title: "Coupled companion windows",
+        summary: "Piped side-window follow-up decisions that slide out from behind the parent without blocking parent controls, plus warm-cached detachable panels.",
+        viz: "spatial",
+        href: "/demos/coupled-companion-windows/",
+        releasedAt: "2026-12-23",
+        modifiedAt: "2026-12-23",
+        related: [
+          {
+            label: "DUI windowing",
+            href: "https://github.com/dlang-supplemental/dui",
+          },
+        ],
+      },
+      {
         id: "spatial-web-windows",
         title: "Spatial web windows desk",
         summary: "Photo-grade desk with torn-off histogram (Document PiP) and curves remote (chromeless popup). Toggle monolith vs spatial vs mobile intent.",
@@ -271,8 +286,8 @@ export const demoCategories: DemoCategory[] = [
             href: "https://hci-nerdz.github.io/shell-context-demo/#/manager",
           },
           {
-            label: "OpenShellOrg host",
-            href: "https://opensh.org/docs/shell-architecture/open-terminal-host.html",
+            label: "FreeCLI host",
+            href: "https://freecli.org/docs/shell-architecture/open-terminal-host.html",
           },
           {
             label: "Repo",

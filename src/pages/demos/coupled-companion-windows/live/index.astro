@@ -1,0 +1,137 @@
+---
+import '../../../../styles/demo-theme.css';
+---
+<!doctype html>
+<html lang="en" class="demo-theme">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Coupled Companion Windows — Live · HCI Nerdz</title>
+    <script is:inline>
+      (function () {
+        try {
+          const saved = localStorage.getItem('theme-mode');
+          const eff = saved === 'light' || saved === 'dark' ? saved : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.dataset.theme = eff;
+          document.documentElement.style.colorScheme = eff;
+        } catch {}
+      })();
+    </script>
+    <style>
+      .cc-wrap { max-width: 68rem; margin: 0 auto; padding: 1.25rem; font-family: var(--font-body); color: var(--paper); }
+      .cc-toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; align-items: center; }
+      .cc-btn { min-height: 2.2rem; padding: 0.38rem 0.85rem; border: 1px solid var(--line); border-radius: 0.375rem; background: var(--ink-2); color: var(--paper); font: 600 0.86rem var(--font-body); cursor: pointer; }
+      .cc-btn.is-primary { background: var(--honesty); color: var(--ink); border-color: var(--honesty); }
+      .cc-btn:hover { border-color: var(--demo-bar); }
+      .cc-stage { position: relative; display: flex; align-items: center; min-height: 330px; padding: 1.5rem; border: 1px dashed var(--line); border-radius: 0.6rem; background: var(--ink-2); overflow: hidden; }
+      .cc-parent { position: relative; z-index: 2; width: min(100%, 420px); min-height: 240px; border: 1px solid var(--line); border-radius: 0.55rem; background: var(--ink); box-shadow: 0 12px 32px color-mix(in srgb, var(--paper) 12%, transparent); display: flex; flex-direction: column; }
+      .cc-titlebar { display: flex; justify-content: space-between; align-items: center; padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--line); background: var(--ink-3); border-radius: 0.55rem 0.55rem 0 0; font-size: 0.86rem; font-weight: 700; }
+      .cc-body { padding: 1rem; display: grid; gap: 0.7rem; flex: 1; }
+      .cc-pipes { position: relative; width: 22px; height: 150px; display: flex; flex-direction: column; justify-content: space-evenly; align-items: stretch; z-index: 1; transition: opacity 220ms ease, width 260ms cubic-bezier(0.22,1,0.36,1); }
+      .cc-pipe { height: 6px; background: var(--line); box-shadow: inset 0 1px 0 rgba(255,255,255,0.28); transition: background 200ms ease; }
+      .cc-stage.is-pulsing .cc-pipe { background: var(--demo-bar); }
+      .cc-companion { position: relative; z-index: 1; width: 280px; min-height: 190px; border: 1px solid var(--line); border-radius: 0.55rem; background: var(--ink); box-shadow: 0 10px 26px color-mix(in srgb, var(--paper) 14%, transparent); padding: 1rem; display: grid; gap: 0.65rem; transition: transform 280ms cubic-bezier(0.22,1,0.36,1), opacity 220ms ease, border-color 180ms ease; }
+      .cc-stage:not(.is-open) .cc-companion { transform: translateX(-302px); opacity: 0; pointer-events: none; }
+      .cc-stage:not(.is-open) .cc-pipes { width: 0; opacity: 0; }
+      .cc-stage.is-pulsing .cc-companion { border-color: var(--demo-bar); box-shadow: 0 0 0 2px var(--demo-bar), 0 16px 36px color-mix(in srgb, var(--paper) 20%, transparent); }
+      .cc-muted { margin: 0; font-size: 0.86rem; color: var(--paper-muted); line-height: 1.45; }
+      .cc-status { font-size: 0.85rem; color: var(--demo-bar); font-weight: 600; min-height: 1.3em; }
+      .cc-dock { margin-top: 1.25rem; border: 1px solid var(--line); border-radius: 0.55rem; padding: 0.9rem 1rem; background: var(--ink); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
+      @media (max-width: 760px) { .cc-stage { flex-direction: column; gap: 0.75rem; } .cc-pipes { width: 120px; height: 18px; flex-direction: row; } .cc-pipe { width: 6px; height: 18px; } .cc-stage:not(.is-open) .cc-companion { transform: translateY(-20px); } }
+    </style>
+  </head>
+  <body>
+    <main class="cc-wrap">
+      <div class="cc-toolbar">
+        <button type="button" class="cc-btn is-primary" id="btn-open">Simulate Upgrade Complete</button>
+        <button type="button" class="cc-btn" id="btn-close-parent">Try Closing Parent (×)</button>
+        <span class="cc-status" id="cc-status">Parent idle — companion hidden.</span>
+      </div>
+
+      <div class="cc-stage" id="cc-stage">
+        <section class="cc-parent" aria-label="Parent installer window">
+          <div class="cc-titlebar">
+            <span>Ibex Installer — v0.5.0</span>
+            <button type="button" class="cc-btn" id="btn-x" style="min-height:1.6rem;padding:0.1rem 0.5rem;">×</button>
+          </div>
+          <div class="cc-body">
+            <strong>Install finished cleanly</strong>
+            <p class="cc-muted">Parent controls stay interactive while the coupled companion asks about the older installation. Try clicking the note button below while the companion is open.</p>
+            <div style="display:flex;gap:0.5rem;align-items:center;">
+              <button type="button" class="cc-btn" id="btn-ping">Parent control (interactive)</button>
+              <span class="cc-muted" id="ping-count">Clicks: 0</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="cc-pipes" aria-hidden="true">
+          <div class="cc-pipe"></div>
+          <div class="cc-pipe"></div>
+        </div>
+
+        <aside class="cc-companion" aria-label="Old installation cleanup companion">
+          <strong style="font-size:0.98rem;">Previous install detected (v0.4.0)</strong>
+          <p class="cc-muted">No separate window controls. Choose an outcome below to return control and unlock closing the parent window.</p>
+          <div style="display:grid;gap:0.45rem;">
+            <button type="button" class="cc-btn is-primary" id="btn-delete">Delete old installation</button>
+            <button type="button" class="cc-btn" id="btn-keep">Keep side-by-side</button>
+          </div>
+        </aside>
+      </div>
+
+      <section class="cc-dock" aria-label="Warm-cached detachable panel">
+        <div>
+          <strong>Warm-Cached Detachable Panel</strong>
+          <p class="cc-muted" id="dock-status">State: warmHidden (pre-warmed GDI host, 0ms cold start on open) · Mode: docked</p>
+        </div>
+        <button type="button" class="cc-btn" id="btn-detach">Detach to Window ↗</button>
+      </section>
+    </main>
+
+    <script is:inline>
+      const stage = document.getElementById('cc-stage');
+      const status = document.getElementById('cc-status');
+      const pingCount = document.getElementById('ping-count');
+      const dockStatus = document.getElementById('dock-status');
+      const btnDetach = document.getElementById('btn-detach');
+      let open = false;
+      let clicks = 0;
+      let detached = false;
+
+      function setOpen(next, msg) {
+        open = next;
+        stage.classList.toggle('is-open', next);
+        stage.classList.remove('is-pulsing');
+        status.textContent = msg;
+      }
+
+      function tryCloseParent() {
+        if (!open) {
+          status.textContent = 'Parent closed cleanly (no active companion).';
+          return;
+        }
+        stage.classList.remove('is-pulsing');
+        void stage.offsetWidth;
+        stage.classList.add('is-pulsing');
+        status.textContent = 'Blocked exit: answer the coupled companion first (pipes pulsed).';
+      }
+
+      document.getElementById('btn-open').addEventListener('click', () => setOpen(true, 'Companion emerged on the right — parent stays interactive.'));
+      document.getElementById('btn-close-parent').addEventListener('click', tryCloseParent);
+      document.getElementById('btn-x').addEventListener('click', tryCloseParent);
+      document.getElementById('btn-ping').addEventListener('click', () => {
+        clicks++;
+        pingCount.textContent = 'Clicks: ' + clicks;
+      });
+      document.getElementById('btn-delete').addEventListener('click', () => setOpen(false, 'Old installation removed. Parent close unlocked.'));
+      document.getElementById('btn-keep').addEventListener('click', () => setOpen(false, 'Kept side-by-side. Parent close unlocked.'));
+      btnDetach.addEventListener('click', () => {
+        detached = !detached;
+        btnDetach.textContent = detached ? 'Dock Back Inside' : 'Detach to Window ↗';
+        dockStatus.textContent = detached
+          ? 'State: shown (standalone window) · Mode: detached'
+          : 'State: warmHidden (pre-warmed GDI host, 0ms cold start on open) · Mode: docked';
+      });
+    </script>
+  </body>
+</html>

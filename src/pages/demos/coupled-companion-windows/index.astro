@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import '../../../styles/demo-theme.css';
+---
+
+<BaseLayout
+  title="Coupled Companion Windows · HCI Nerdz"
+  description="Piped side-window follow-up decisions that never block the parent window, plus warm-cached detachable panels."
+  active="demos"
+>
+  <main class="shell page cc-page">
+    <p class="back-row"><a class="back" href="/demos/">← Demos</a></p>
+    <header class="prologue">
+      <p class="eyebrow">Windowing &amp; spatial UI</p>
+      <h1>Coupled Companion Windows</h1>
+      <p class="lede">
+        Modal dialogs freeze the parent window while asking a follow-up question. A piped coupled
+        companion slides out from behind the parent's right edge with two evenly-spaced pipes,
+        carries no separate window controls, keeps the parent interactive, and only guards exiting
+        the parent until the decision returns.
+      </p>
+      <p class="related-links">
+        <a class="site-demo" data-window="coupled-companion-live" href="/demos/coupled-companion-windows/live/">Open live demo in window ↗</a>
+        ·
+        <a href="https://github.com/dlang-supplemental/dui">DUI windowing module</a>
+      </p>
+    </header>
+
+    <div class="demo-band">
+      <div class="demo-band-live">
+        <iframe
+          src="/demos/coupled-companion-windows/live/"
+          title="Coupled Companion Windows live demo"
+          style="width:100%;height:500px;border:1px solid var(--line);border-radius:0.5rem;background:var(--ink);"
+        ></iframe>
+      </div>
+    </div>
+  </main>
+</BaseLayout>
+
+<style is:global>
+  .cc-page { max-width: 58rem; }
+  .back-row { margin: 0 0 0.5rem; }
+</style>

@@ -76,8 +76,16 @@ const dateText = activeDate ? formatDemoDate(activeDate) : '';
                 <a href={link.href}>{link.label}</a>
               </span>
             ))}
+            <span>
+              {' · '}
+              <a class="site-demo" data-window={`demo-${demo.id}`} href={demo.href}>Open in window ↗</a>
+            </span>
           </p>
-        ) : null
+        ) : (
+          <p class="demo-related-inline">
+            <a class="site-demo" data-window={`demo-${demo.id}`} href={demo.href}>Open in window ↗</a>
+          </p>
+        )
       }
     </article>
   ) : (
@@ -107,8 +115,16 @@ const dateText = activeDate ? formatDemoDate(activeDate) : '';
                 <a href={link.href}>{link.label}</a>
               </span>
             ))}
+            <span>
+              {' · '}
+              <a class="site-demo" data-window={`demo-${demo.id}`} href={demo.href}>Open in window ↗</a>
+            </span>
           </p>
-        ) : null
+        ) : (
+          <p class="demo-related-inline">
+            <a class="site-demo" data-window={`demo-${demo.id}`} href={demo.href}>Open in window ↗</a>
+          </p>
+        )
       }
     </article>
   )
